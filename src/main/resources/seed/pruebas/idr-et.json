@@ -1,0 +1,301 @@
+{
+  "id": "idr-et-v1",
+  "pruebaId": "idr-et",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/idr-et",
+  "shortName": "IDR-ET",
+  "sidebarLabel": "Empatía Multidimensional",
+  "title": "Test de Empatía Multidimensional — IDRlabs (IDR-ET)",
+  "subtitle": "Basado en el modelo del Dr. Daniel Goleman y el Cociente de Empatía del Dr. Simon Baron-Cohen",
+  "description": "Evalúa distintas facetas de la empatía a partir de una entrevista guiada por el profesional.",
+  "ageLabel": "A partir de los 14 años sin deficiencia intelectual",
+  "ageRange": {
+    "min": 14,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "35 ítems",
+    "5 dimensiones"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 14 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 14
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 14 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Muy en desacuerdo"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "En desacuerdo"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Neutral"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "De acuerdo"
+    },
+    {
+      "valor": 5,
+      "etiqueta": "Muy de acuerdo"
+    }
+  ],
+  "subescalas": [
+    {
+      "nombre": "Espectro de Empatía",
+      "descripcion": null
+    },
+    {
+      "nombre": "Excitación de Empatía",
+      "descripcion": null
+    },
+    {
+      "nombre": "Empatía Emocional",
+      "descripcion": null
+    },
+    {
+      "nombre": "Empatía Cognitiva",
+      "descripcion": null
+    },
+    {
+      "nombre": "Acciones Empáticas",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Nunca podría ponerme en la piel del autor de un delito grave.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 2,
+      "enunciado": "Me resulta difícil sentir empatía por personas cuyas decisiones morales van en contra de mis valores.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 3,
+      "enunciado": "Puedo llegar a comprender la situación emocional de casi cualquier persona, incluso si ha cometido errores graves.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 4,
+      "enunciado": "Cuando alguien atraviesa un problema que me recuerda demasiado a mi propia vida, me bloqueo y me cuesta empatizar.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 5,
+      "enunciado": "Soy capaz de empatizar con personas de culturas, contextos o formas de pensar muy distintos a los míos.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 6,
+      "enunciado": "Tiendo a retirar mi compasión cuando considero que la otra persona tiene parte de culpa en su problema.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 7,
+      "enunciado": "Me resulta natural escuchar sin juzgar historias difíciles o poco convencionales de otras personas.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 8,
+      "enunciado": "Mis reacciones empáticas suelen ser muy intensas y profundas cuando veo a alguien sufrir.",
+      "subescala": "EX",
+      "invertido": false
+    },
+    {
+      "numero": 9,
+      "enunciado": "Rara vez siento una sacudida emocional fuerte ante los problemas de las personas que me rodean.",
+      "subescala": "EX",
+      "invertido": true
+    },
+    {
+      "numero": 10,
+      "enunciado": "Las escenas de dolor o injusticia me provocan una respuesta emocional inmediata y difícil de ignorar.",
+      "subescala": "EX",
+      "invertido": false
+    },
+    {
+      "numero": 11,
+      "enunciado": "Incluso cuando entiendo que alguien lo está pasando mal, mi reacción emocional interna suele ser bastante moderada o tenue.",
+      "subescala": "EX",
+      "invertido": true
+    },
+    {
+      "numero": 12,
+      "enunciado": "Cuando alguien cercano está angustiado, siento una activación emocional muy intensa en mi interior.",
+      "subescala": "EX",
+      "invertido": false
+    },
+    {
+      "numero": 13,
+      "enunciado": "Las noticias sobre catástrofes o sufrimiento humano me afectan con mucha fuerza durante horas.",
+      "subescala": "EX",
+      "invertido": false
+    },
+    {
+      "numero": 14,
+      "enunciado": "Me cuesta sentir una conmoción profunda por situaciones ajenas que no me afectan directamente.",
+      "subescala": "EX",
+      "invertido": true
+    },
+    {
+      "numero": 15,
+      "enunciado": "Siento un eco emocional directo de lo que sienten las personas que están a mi lado (si están tristes, me entristezco; si están alegres, me alegro).",
+      "subescala": "EE",
+      "invertido": false
+    },
+    {
+      "numero": 16,
+      "enunciado": "Me resulta fácil compartir de forma vicaria las emociones de los demás como si fueran propias.",
+      "subescala": "EE",
+      "invertido": false
+    },
+    {
+      "numero": 17,
+      "enunciado": "Puedo estar rodeado/a de personas muy alteradas o llorando sin contagiarme de su estado emocional.",
+      "subescala": "EE",
+      "invertido": true
+    },
+    {
+      "numero": 18,
+      "enunciado": "La compasión me surge de manera automática y natural cuando percibo que alguien está sufriendo.",
+      "subescala": "EE",
+      "invertido": false
+    },
+    {
+      "numero": 19,
+      "enunciado": "Absorbo con facilidad el clima emocional de las personas con las que converso.",
+      "subescala": "EE",
+      "invertido": false
+    },
+    {
+      "numero": 20,
+      "enunciado": "A menudo siento que participo emocionalmente en las alegrías y penas de mis amigos.",
+      "subescala": "EE",
+      "invertido": false
+    },
+    {
+      "numero": 21,
+      "enunciado": "Me cuesta reflejar o sentir en mí mismo/a el estado de ánimo de otra persona.",
+      "subescala": "EE",
+      "invertido": true
+    },
+    {
+      "numero": 22,
+      "enunciado": "Puedo imaginar intelectualmente cómo es estar en la situación de otra persona y predecir cómo reaccionará.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 23,
+      "enunciado": "Comprendo con facilidad lo que otra persona está pensando o sintiendo, incluso sin necesidad de experimentar sus mismas emociones.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 24,
+      "enunciado": "A menudo me cuesta entender por qué alguien se siente de determinada manera ante una situación.",
+      "subescala": "EC",
+      "invertido": true
+    },
+    {
+      "numero": 25,
+      "enunciado": "Soy bueno/a anticipando cómo se sentirá alguien si recibe una determinada noticia o comentario.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 26,
+      "enunciado": "En un conflicto, puedo analizar y comprender con claridad el punto de vista intelectual de todas las partes.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 27,
+      "enunciado": "Me resulta difícil ponerme mentalmente en el lugar de los demás para entender sus intenciones.",
+      "subescala": "EC",
+      "invertido": true
+    },
+    {
+      "numero": 28,
+      "enunciado": "Suelo darme cuenta rápidamente de lo que otra persona necesita o espera en una interacción social.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 29,
+      "enunciado": "Cuando veo que alguien está pasando por un momento difícil, paso de las palabras a los hechos ofreciéndole ayuda concreta.",
+      "subescala": "AE",
+      "invertido": false
+    },
+    {
+      "numero": 30,
+      "enunciado": "Suelo realizar actos de servicio o favores específicos para aliviar el estrés de las personas que me importan.",
+      "subescala": "AE",
+      "invertido": false
+    },
+    {
+      "numero": 31,
+      "enunciado": "Aunque comprenda el problema de alguien, rara vez tomo la iniciativa de hacer algo práctico para ayudarle.",
+      "subescala": "AE",
+      "invertido": true
+    },
+    {
+      "numero": 32,
+      "enunciado": "No me limito a escuchar a quien sufre; busco activamente soluciones o formas tangibles de apoyarle.",
+      "subescala": "AE",
+      "invertido": false
+    },
+    {
+      "numero": 33,
+      "enunciado": "Cuando un amigo o compañero está desbordado, me ofrezco a asumir tareas o gestiones para quitarle carga.",
+      "subescala": "AE",
+      "invertido": false
+    },
+    {
+      "numero": 34,
+      "enunciado": "Prefiero dar apoyo únicamente escuchando, sin involucrarme en acciones concretas para resolver el problema del otro.",
+      "subescala": "AE",
+      "invertido": true
+    },
+    {
+      "numero": 35,
+      "enunciado": "Expreso mi empatía principalmente a través de gestos prácticos y ayuda directa en la vida cotidiana.",
+      "subescala": "AE",
+      "invertido": false
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": []
+  },
+  "configuracion": {}
+}

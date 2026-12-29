@@ -1,0 +1,1683 @@
+{
+  "id": "srs2-adultos-v1",
+  "pruebaId": "srs2-adultos",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/srs2-adultos",
+  "shortName": "SRS-2",
+  "sidebarLabel": "Adultos y niños · Respuesta social",
+  "title": "SRS-2: Escala de Respuesta Social (Adultos y niños)",
+  "subtitle": "Escala de Respuesta Social – Segunda Edición | Adultos y niños",
+  "description": "Cuestionario de 65 ítems (últimos 6 meses). Entre 4 y 18 años aplica Informe de otro con baremos escolares por sexo; desde los 19 años permite Autoinforme o Informe de otro.",
+  "ageLabel": "Desde los 4 años (4–18 solo informante · 19+ ambas modalidades)",
+  "ageRange": {
+    "min": 4,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "65 ítems",
+    "Adultos y niños",
+    "Bruto 0–195"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 4 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 4
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 4 años."
+      }
+    },
+    {
+      "id": "srs2-norma-adulto-auto",
+      "tipo": "seleccionNorma",
+      "descripcion": "Autoinforme adultos (>= 19 años)",
+      "si": {
+        "todas": [
+          {
+            "campo": "mode",
+            "op": "==",
+            "valor": "self"
+          },
+          {
+            "campo": "edadAnios",
+            "op": ">=",
+            "valor": 19
+          }
+        ]
+      },
+      "entonces": {
+        "norma": "adult_self"
+      }
+    },
+    {
+      "id": "srs2-norma-adulto-informante",
+      "tipo": "seleccionNorma",
+      "descripcion": "Heteroinforme adultos (>= 19 años)",
+      "si": {
+        "todas": [
+          {
+            "campo": "mode",
+            "op": "==",
+            "valor": "other"
+          },
+          {
+            "campo": "edadAnios",
+            "op": ">=",
+            "valor": 19
+          }
+        ]
+      },
+      "entonces": {
+        "norma": "adult_other"
+      }
+    },
+    {
+      "id": "srs2-norma-escolar-femenino",
+      "tipo": "seleccionNorma",
+      "descripcion": "Escolar femenino (4 a 18 años)",
+      "si": {
+        "todas": [
+          {
+            "campo": "edadAnios",
+            "op": "<",
+            "valor": 19
+          },
+          {
+            "campo": "sex",
+            "op": "==",
+            "valor": "Femenino"
+          }
+        ]
+      },
+      "entonces": {
+        "norma": "school_female"
+      }
+    },
+    {
+      "id": "srs2-norma-escolar-masculino",
+      "tipo": "seleccionNorma",
+      "descripcion": "Escolar masculino (4 a 18 años)",
+      "si": {
+        "todas": [
+          {
+            "campo": "edadAnios",
+            "op": "<",
+            "valor": 19
+          },
+          {
+            "campo": "sex",
+            "op": "==",
+            "valor": "Masculino"
+          }
+        ]
+      },
+      "entonces": {
+        "norma": "school_male"
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "No es cierto",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "A veces es cierto",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "A menudo es cierto",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Casi siempre es cierto",
+      "descripcion": "Código: 4"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "CS",
+      "nombre": "Conciencia Social",
+      "descripcion": null
+    },
+    {
+      "codigo": "CGS",
+      "nombre": "Cognición Social",
+      "descripcion": null
+    },
+    {
+      "codigo": "CMS",
+      "nombre": "Comunicación Social",
+      "descripcion": null
+    },
+    {
+      "codigo": "MS",
+      "nombre": "Motivación Social",
+      "descripcion": null
+    },
+    {
+      "codigo": "IRR",
+      "nombre": "Intereses Restringidos y Conductas Repetitivas",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Me siento mucho más inquieto/a o incómodo/a en situaciones sociales que cuando estoy solo/a.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Me han dicho que mis expresiones faciales no coinciden con lo que estoy diciendo.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Me siento seguro/a de mí mismo/a cuando interactúo con otras personas.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Cuando estoy bajo estrés, muestro patrones rígidos o inflexibles de conducta que a otros les parecen extraños.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Me cuesta darme cuenta cuando otras personas intentan aprovecharse de mí.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Prefiero estar solo/a que acompañado/a de otras personas.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Suelo ser consciente de lo que los demás están pensando o sintiendo.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "A veces me comporto de maneras que los demás consideran extrañas o raras.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Dependo demasiado de otras personas para manejar situaciones cotidianas.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Tomo las cosas demasiado literalmente y me cuesta captar el doble sentido en una conversación.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Tengo buena confianza en mí mismo/a.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Soy capaz de comunicar mis sentimientos a los demás.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Me siento torpe en las interacciones de turno (me cuesta captar el ritmo de ida y vuelta en una conversación).",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "No tengo buena coordinación motora.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Comprendo con facilidad el significado del tono de voz y las expresiones faciales de los demás.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Evito el contacto visual o me han dicho que mi contacto visual es inusual.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Reconozco rápidamente cuando algo es injusto.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Tengo dificultad para hacer amigos o mantener amistades, incluso cuando lo intento.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Me frustro al intentar expresar mis ideas en las conversaciones.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Tengo intereses sensoriales intensos o inusuales (texturas, luces, sonidos) o me fijo repetitivamente en partes de objetos.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Soy capaz de adaptar mi comportamiento a las normas sociales de cada situación.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Interactúo y socializo con comodidad con personas de mi misma edad.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Evito participar en actividades grupales a menos que me lo pidan o insistan.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Tengo más dificultad que otras personas para aceptar cambios en mi rutina.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "No me importa estar fuera de sintonía o en una 'onda' distinta a la de los demás.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Suelo ofrecer consuelo a otras personas cuando están tristes.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Evito iniciar interacciones sociales con compañeros/as o conocidos/as.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Pienso o hablo sobre los mismos temas una y otra vez.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "Otras personas me consideran raro/a o excéntrico/a.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "Me altero o me abrumo en situaciones en las que pasan muchas cosas a la vez.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "No puedo dejar de pensar en algo una vez que empiezo a darle vueltas.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Mantengo buenos hábitos de higiene y cuidado personal.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Me siento socialmente torpe, incluso cuando me esfuerzo por ser educado/a.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "Evito a las personas que intentan acercarse emocionalmente a mí.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "Tengo dificultad para seguir el flujo de una conversación normal.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "Tengo dificultad para relacionarme con figuras de autoridad o superiores.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Tengo dificultad para relacionarme con mis pares o compañeros/as.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Respondo adecuadamente a los cambios de estado de ánimo de los demás.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "Tengo un rango de intereses muy limitado o focalizado en pocos temas.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Tengo buena imaginación y flexibilidad mental.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 41,
+      "enunciado": "Paso de una actividad a otra sin un propósito claro.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 42,
+      "enunciado": "Soy excesivamente sensible a los sonidos, texturas, luces u olores.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 43,
+      "enunciado": "Me adapto con facilidad a entornos o situaciones nuevas.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 44,
+      "enunciado": "Me cuesta entender cómo se relacionan los acontecimientos entre sí (causa y efecto) como lo hacen otros.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 45,
+      "enunciado": "Dirijo mi atención hacia donde miran o señalan los demás.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 46,
+      "enunciado": "Me dicen que tengo expresiones faciales demasiado serias o inexpresivas.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 47,
+      "enunciado": "A veces hago comentarios fuera de lugar o me río en momentos inapropiados.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 48,
+      "enunciado": "Tengo buen sentido del humor y entiendo fácilmente las bromas o el sarcasmo.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 49,
+      "enunciado": "Soy extraordinariamente hábil en unas pocas tareas intelectuales o de memoria, pero tengo dificultades en otras áreas cotidianas.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 50,
+      "enunciado": "Realizo movimientos repetitivos (mover manos/dedos, balancearme, dar golpecitos) para regularme o concentrarme.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 51,
+      "enunciado": "Me cuesta responder preguntas directamente y termino dando muchos rodeos.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 52,
+      "enunciado": "Me doy cuenta cuando estoy hablando demasiado alto o haciendo demasiado ruido.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 53,
+      "enunciado": "Me han dicho que tengo un tono de voz inusual (monótono, formal o como dando una conferencia).",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 54,
+      "enunciado": "A veces trato o percibo a las personas de manera distante o funcional.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 55,
+      "enunciado": "Me doy cuenta cuando estoy demasiado cerca de alguien o invadiendo su espacio personal.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "self",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 56,
+      "enunciado": "A veces interrumpo o paso entre dos personas que están conversando sin darme cuenta.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 57,
+      "enunciado": "Tiendo a aislarme; me cuesta abrirme a los demás.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 58,
+      "enunciado": "Me concentro tanto en los detalles que a veces pierdo de vista el panorama completo.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 59,
+      "enunciado": "Soy demasiado desconfiado/a o suspicaz con las intenciones de los demás.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 60,
+      "enunciado": "Soy emocionalmente distante y me cuesta expresar mis sentimientos.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 61,
+      "enunciado": "Soy inflexible y me cuesta cambiar de opinión o de plan.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 62,
+      "enunciado": "A los demás les parecen inusuales o poco lógicas mis explicaciones sobre por qué hago las cosas.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 63,
+      "enunciado": "Toco o saludo a los demás de una manera que otros consideran inusual o incómoda.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 64,
+      "enunciado": "Me siento demasiado tenso/a o ansioso/a en entornos sociales.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 65,
+      "enunciado": "Me quedo mirando al vacío o me desconecto mentalmente del entorno.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "self",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 1,
+      "enunciado": "Parece mucho más inquieto/a o incómodo/a en situaciones sociales que cuando está solo/a.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Sus expresiones faciales no coinciden con lo que está diciendo.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Parece seguro/a de sí mismo/a cuando interactúa con otras personas.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Cuando está bajo estrés, muestra patrones rígidos o inflexibles de conducta que parecen extraños.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "No se da cuenta cuando otras personas intentan aprovecharse de él/ella.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Preferiría estar solo/a que acompañado/a de otras personas.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Es consciente de lo que los demás están pensando o sintiendo.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Se comporta de maneras que parecen extrañas o raras.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Depende excesivamente de otras personas para resolver situaciones cotidianas.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Toma las cosas demasiado literalmente y no capta el verdadero significado de una conversación.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Tiene buena confianza en sí mismo/a.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Es capaz de comunicar sus sentimientos a los demás.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Es torpe en las interacciones de turno con los demás (no parece captar el ir y venir de una conversación).",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "No tiene buena coordinación motora.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Es capaz de comprender el significado del tono de voz y las expresiones faciales de los demás.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Evita el contacto visual o tiene un contacto visual inusual.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Reconoce cuando algo es injusto.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Tiene dificultad para hacer amigos o mantener amistades, incluso cuando lo intenta.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Se frustra al intentar expresar sus ideas en las conversaciones.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Muestra intereses sensoriales inusuales (p. ej., fijación con texturas, luces, sonidos) o manipula repetitivamente partes de objetos.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Es capaz de adaptar su comportamiento e imitar normas sociales cuando es apropiado.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Interactúa y socializa de forma apropiada con personas de su misma edad.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "No participa en actividades grupales o reuniones sociales a menos que se le pida o insista.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Tiene más dificultad que otros para aceptar cambios en su rutina.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "No parece importarle estar fuera de sintonía o en una 'onda' distinta a la de los demás.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Ofrece consuelo a otras personas cuando están tristes.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Evita iniciar interacciones sociales con compañeros/as o conocidos/as.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Piensa o habla sobre lo mismo una y otra vez.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "Otras personas lo/a consideran raro/a o excéntrico/a.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "Se altera o abruma en situaciones en las que pasan muchas cosas a la vez.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "No puede dejar de pensar en algo una vez que empieza a pensar en ello.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Tiene buena higiene y cuidado personal.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Es socialmente torpe, incluso cuando intenta ser educado/a.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "Evita a las personas que quieren acercarse emocionalmente a él/ella.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "Tiene dificultad para seguir el flujo de una conversación normal.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "Tiene dificultad para relacionarse con figuras de autoridad o superiores.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Tiene dificultad para relacionarse con sus pares o compañeros/as de trabajo/estudio.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Responde adecuadamente a los cambios de estado de ánimo de los demás (p. ej., cuando alguien pasa de estar feliz a triste).",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "Tiene un rango de intereses extraordinariamente limitado o estrecho.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Tiene buena imaginación y flexibilidad mental sin perder el sentido de la realidad.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 41,
+      "enunciado": "Cambia de una actividad a otra sin un propósito claro.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 42,
+      "enunciado": "Parece excesivamente sensible a los sonidos, texturas, luces u olores.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 43,
+      "enunciado": "Se adapta con facilidad a nuevas situaciones o entornos sin necesitar apoyo constante.",
+      "subescala": "MS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 44,
+      "enunciado": "No entiende cómo se relacionan los acontecimientos entre sí (causa y efecto) como lo hacen otros adultos.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 45,
+      "enunciado": "Dirige su atención hacia donde miran o señalan los demás.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 46,
+      "enunciado": "Tiene expresiones faciales demasiado serias o inexpresivas.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 47,
+      "enunciado": "Hace comentarios fuera de lugar o se ríe en momentos inapropiados.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 48,
+      "enunciado": "Tiene buen sentido del humor y entiende fácilmente las bromas o el sarcasmo.",
+      "subescala": "CGS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 49,
+      "enunciado": "Es extraordinariamente hábil en unas pocas tareas intelectuales o de memoria, pero tiene dificultades notables en otras áreas cotidianas.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 50,
+      "enunciado": "Tiene conductas motoras repetitivas (p. ej., mover manos/dedos, balancearse, dar golpecitos repetitivos).",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 51,
+      "enunciado": "Tiene dificultad para responder preguntas directamente y termina hablando alrededor del tema.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 52,
+      "enunciado": "Sabe cuándo está hablando demasiado alto o haciendo demasiado ruido.",
+      "subescala": "CS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 53,
+      "enunciado": "Habla con las personas con un tono de voz inusual (p. ej., monótono, pedante o como dando una conferencia).",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 54,
+      "enunciado": "Parece reaccionar ante las personas como si fueran objetos o medios para un fin.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 55,
+      "enunciado": "Sabe cuándo está demasiado cerca de alguien o invadiendo el espacio personal de otra persona.",
+      "subescala": "CMS",
+      "invertido": true,
+      "variante": "other",
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 56,
+      "enunciado": "Interrumpe o pasa entre dos personas que están conversando sin darse cuenta.",
+      "subescala": "CS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 57,
+      "enunciado": "Se aísla socialmente; le cuesta abrirse a los demás.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 58,
+      "enunciado": "Se concentra demasiado en los detalles o partes de las cosas en lugar de ver el panorama completo.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 59,
+      "enunciado": "Es demasiado desconfiado/a o suspicaz.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 60,
+      "enunciado": "Es emocionalmente distante y le cuesta mostrar sus sentimientos.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 61,
+      "enunciado": "Es inflexible y le cuesta cambiar de opinión o de plan.",
+      "subescala": "CMS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 62,
+      "enunciado": "Da explicaciones inusuales o poco lógicas sobre por qué hace las cosas.",
+      "subescala": "CGS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 63,
+      "enunciado": "Toca o saluda a los demás de una manera inusual o incómoda.",
+      "subescala": "IRR",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 64,
+      "enunciado": "Está demasiado tenso/a o ansioso/a en entornos sociales.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 65,
+      "enunciado": "Se queda mirando al vacío o parece desconectado/a del entorno.",
+      "subescala": "MS",
+      "invertido": false,
+      "variante": "other",
+      "metadata": {
+        "direction": "direct"
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {
+      "maxUnanswered": 6,
+      "adultAge": 19
+    },
+    "niveles": [
+      {
+        "min": 0,
+        "max": 67,
+        "tLabel": "T ≤ 59",
+        "rawLabel": "≤ 67 pts (Autoinforme)",
+        "rangeName": "Dentro de los límites normales",
+        "interpretation": "Percepción propia de reciprocidad social dentro de límites normativos; no sugiere sintomatología autista significativa.",
+        "tone": "normal",
+        "norma": "adult_self"
+      },
+      {
+        "min": 68,
+        "max": 87,
+        "tLabel": "T = 60 a 65",
+        "rawLabel": "68 – 87 pts",
+        "rangeName": "Rango Leve (Ligeramente elevado)",
+        "interpretation": "Dificultades leves/moderadas percibidas en la interacción social. Muy frecuente en diagnósticos tardíos de TEA Nivel 1 y mujeres con alto masking.",
+        "tone": "mild",
+        "norma": "adult_self"
+      },
+      {
+        "min": 88,
+        "max": 116,
+        "tLabel": "T = 66 a 75",
+        "rawLabel": "88 – 116 pts",
+        "rangeName": "Rango Moderado (Elevado)",
+        "interpretation": "Dificultades clínicamente significativas en cognición, comunicación y flexibilidad; fuertemente compatible con diagnóstico de TEA en adultez.",
+        "tone": "moderate",
+        "norma": "adult_self"
+      },
+      {
+        "min": 117,
+        "max": 195,
+        "tLabel": "T ≥ 76",
+        "rawLabel": "≥ 117 pts",
+        "rangeName": "Rango Severo (Altamente elevado)",
+        "interpretation": "Malestar y alteración severa percibida en la reciprocidad social y rigidez; requiere evaluación diagnóstica integral y apoyos especializados.",
+        "tone": "severe",
+        "norma": "adult_self"
+      },
+      {
+        "min": 0,
+        "max": 56,
+        "tLabel": "T ≤ 59",
+        "rawLabel": "≤ 56 pts (Baremo Adulto)",
+        "rangeName": "Dentro de los límites normales",
+        "interpretation": "Conducta social recíproca dentro de parámetros típicos según el observador externo; baja probabilidad de TEA.",
+        "tone": "normal",
+        "norma": "adult_other"
+      },
+      {
+        "min": 57,
+        "max": 75,
+        "tLabel": "T = 60 a 65",
+        "rawLabel": "57 – 75 pts",
+        "rangeName": "Rango Leve (Ligeramente elevado)",
+        "interpretation": "Dificultades leves en reciprocidad social observadas por terceros. Compatible con TEA Nivel 1 de apoyo o perfiles con compensación social.",
+        "tone": "mild",
+        "norma": "adult_other"
+      },
+      {
+        "min": 76,
+        "max": 104,
+        "tLabel": "T = 66 a 75",
+        "rawLabel": "76 – 104 pts",
+        "rangeName": "Rango Moderado (Elevado)",
+        "interpretation": "Deficiencias clínicamente significativas en comunicación e interacción social observables en la vida diaria; fuertemente compatible con TEA.",
+        "tone": "moderate",
+        "norma": "adult_other"
+      },
+      {
+        "min": 105,
+        "max": 195,
+        "tLabel": "T ≥ 76",
+        "rawLabel": "≥ 105 pts",
+        "rangeName": "Rango Severo (Altamente elevado)",
+        "interpretation": "Alteraciones graves y generalizadas en la reciprocidad social y conductas repetitivas; consistente con TEA Nivel 2 o 3.",
+        "tone": "severe",
+        "norma": "adult_other"
+      },
+      {
+        "min": 0,
+        "max": 49,
+        "tLabel": "T ≤ 59",
+        "rawLabel": "Mujeres: ≤ 49 pts",
+        "rangeName": "Dentro de los límites normales",
+        "interpretation": "Conducta social recíproca típica; generalmente no se asocia con Trastorno del Espectro Autista clínicamente significativo.",
+        "tone": "normal",
+        "norma": "school_female"
+      },
+      {
+        "min": 50,
+        "max": 66,
+        "tLabel": "T = 60 a 65",
+        "rawLabel": "Mujeres: 50 – 66 pts",
+        "rangeName": "Rango Leve (Ligeramente elevado)",
+        "interpretation": "Dificultades leves/moderadas en reciprocidad social. Frecuente en TEA Nivel 1 de apoyo, fenotipo ampliado o niñas/adolescentes con alto camuflaje social (masking).",
+        "tone": "mild",
+        "norma": "school_female"
+      },
+      {
+        "min": 67,
+        "max": 93,
+        "tLabel": "T = 66 a 75",
+        "rawLabel": "Mujeres: 67 – 93 pts",
+        "rangeName": "Rango Moderado (Elevado)",
+        "interpretation": "Deficiencias clínicamente significativas en comunicación e interacción social con interferencia cotidiana notable; fuertemente compatible con diagnóstico de TEA.",
+        "tone": "moderate",
+        "norma": "school_female"
+      },
+      {
+        "min": 94,
+        "max": 195,
+        "tLabel": "T ≥ 76",
+        "rawLabel": "Mujeres: ≥ 94 pts",
+        "rangeName": "Rango Severo (Altamente elevado)",
+        "interpretation": "Alteraciones graves y generalizadas en la reciprocidad social y conductas repetitivas; consistente con sintomatología autista marcada (TEA Nivel 2 o 3).",
+        "tone": "severe",
+        "norma": "school_female"
+      },
+      {
+        "min": 0,
+        "max": 57,
+        "tLabel": "T ≤ 59",
+        "rawLabel": "Varones: ≤ 57 pts",
+        "rangeName": "Dentro de los límites normales",
+        "interpretation": "Conducta social recíproca típica; generalmente no se asocia con Trastorno del Espectro Autista clínicamente significativo.",
+        "tone": "normal",
+        "norma": "school_male"
+      },
+      {
+        "min": 58,
+        "max": 75,
+        "tLabel": "T = 60 a 65",
+        "rawLabel": "Varones: 58 – 75 pts",
+        "rangeName": "Rango Leve (Ligeramente elevado)",
+        "interpretation": "Dificultades leves/moderadas en reciprocidad social. Frecuente en TEA Nivel 1 de apoyo, fenotipo ampliado o niñas/adolescentes con alto camuflaje social (masking).",
+        "tone": "mild",
+        "norma": "school_male"
+      },
+      {
+        "min": 76,
+        "max": 102,
+        "tLabel": "T = 66 a 75",
+        "rawLabel": "Varones: 76 – 102 pts",
+        "rangeName": "Rango Moderado (Elevado)",
+        "interpretation": "Deficiencias clínicamente significativas en comunicación e interacción social con interferencia cotidiana notable; fuertemente compatible con diagnóstico de TEA.",
+        "tone": "moderate",
+        "norma": "school_male"
+      },
+      {
+        "min": 103,
+        "max": 195,
+        "tLabel": "T ≥ 76",
+        "rawLabel": "Varones: ≥ 103 pts",
+        "rangeName": "Rango Severo (Altamente elevado)",
+        "interpretation": "Alteraciones graves y generalizadas en la reciprocidad social y conductas repetitivas; consistente con sintomatología autista marcada (TEA Nivel 2 o 3).",
+        "tone": "severe",
+        "norma": "school_male"
+      }
+    ]
+  },
+  "configuracion": {
+    "modeMeta": {
+      "self": {
+        "id": "self",
+        "label": "Autoinforme",
+        "shortLabel": "Autoinforme",
+        "description": "La propia persona evaluada responde sobre su experiencia habitual.",
+        "questionnaireTitle": "Autoinforme — Últimos 6 meses",
+        "questionnaireInstructions": "Lea cada afirmación pensando en su propia experiencia y comportamiento habitual durante los últimos 6 meses."
+      },
+      "other": {
+        "id": "other",
+        "label": "Informe de otro",
+        "shortLabel": "Informe de otro",
+        "description": "Un informante (pareja, familiar, cuidador, etc.) responde sobre la persona evaluada.",
+        "questionnaireTitle": "Informe de otro — Últimos 6 meses",
+        "questionnaireInstructions": "Lea cada afirmación pensando en el comportamiento habitual de la persona evaluada durante los últimos 6 meses."
+      }
+    },
+    "informantRelationships": [
+      "Pareja / Cónyuge",
+      "Madre",
+      "Padre",
+      "Hermano/a",
+      "Hijo/a",
+      "Otro familiar",
+      "Amigo/a cercano/a",
+      "Cuidador/a",
+      "Otro"
+    ],
+    "sexOptions": [
+      "Femenino",
+      "Masculino"
+    ]
+  }
+}

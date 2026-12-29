@@ -1,0 +1,259 @@
+{
+  "id": "gq-asc-v1",
+  "pruebaId": "gq-asc",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/gq-asc",
+  "shortName": "GQ-ASC",
+  "sidebarLabel": "Adolescentes en el Espectro",
+  "title": "GQ-ASC: Cuestionario para Adolescentes en el Espectro Autista",
+  "subtitle": "Versión Autoinforme Adolescente • Protocolo, Subescalas y Calificación",
+  "description": "Autoinforme orientado a identificar rasgos del espectro autista en población adolescente.",
+  "ageLabel": "13 a 19 años",
+  "ageRange": {
+    "min": 13,
+    "max": 19,
+    "unit": "years"
+  },
+  "details": [
+    "21 ítems",
+    "Autoinforme",
+    "5 subescalas"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 13 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 13
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 13 años."
+      }
+    },
+    {
+      "id": "edad-maxima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad máxima permitida: 19 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": ">",
+        "valor": 19
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica hasta 19 años."
+      }
+    },
+    {
+      "id": "gq-asc-alerta-masculino",
+      "tipo": "alerta",
+      "descripcion": "Especificidad de fenotipo femenino",
+      "si": {
+        "campo": "sex",
+        "op": "==",
+        "valor": "Masculino"
+      },
+      "entonces": {
+        "alerta": "Esta prueba sólo tiene especificidad para fenotipo femenino."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Totalmente en desacuerdo",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Parcialmente en desacuerdo",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Parcialmente de acuerdo",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Totalmente de acuerdo",
+      "descripcion": "Código: 4"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "JI",
+      "nombre": "Juego Imaginativo",
+      "metadata": {
+        "cutoff": 14
+      }
+    },
+    {
+      "codigo": "CAM",
+      "nombre": "Camuflaje Social",
+      "metadata": {}
+    },
+    {
+      "codigo": "SEN",
+      "nombre": "Sensibilidad Sensorial",
+      "metadata": {}
+    },
+    {
+      "codigo": "SOC",
+      "nombre": "Socialización",
+      "metadata": {}
+    },
+    {
+      "codigo": "INT",
+      "nombre": "Intereses",
+      "metadata": {}
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Disfruto creando mundos imaginarios complejos, escenarios ficticios o historias elaboradas en mi mente.",
+      "subescala": "JI"
+    },
+    {
+      "numero": 2,
+      "enunciado": "Suelo hablar sola en voz alta, ensayar conversaciones en mi cabeza o meterme en el papel de personajes cuando estoy a solas.",
+      "subescala": "JI"
+    },
+    {
+      "numero": 3,
+      "enunciado": "Prefiero escribir historias, dibujar o sumergirme en libros/series de ficción antes que participar en actividades sociales o deportes en grupo.",
+      "subescala": "JI"
+    },
+    {
+      "numero": 4,
+      "enunciado": "Cuando colaboro o comparto actividades con otras personas, prefiero que se sigan mis ideas o me frustro si cambian el plan que yo había estructurado.",
+      "subescala": "JI"
+    },
+    {
+      "numero": 5,
+      "enunciado": "Siento una conexión emocional muy profunda con personajes de ficción, animales o historias imaginarias.",
+      "subescala": "JI"
+    },
+    {
+      "numero": 6,
+      "enunciado": "Copio o imito consciente o inconscientemente los gestos, expresiones faciales, tono de voz o estilo de otras personas para encajar.",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 7,
+      "enunciado": "Observo atentamente cómo interactúan los demás antes de hablar o participar para saber qué se espera de mí.",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 8,
+      "enunciado": "Utilizo frases preparadas, guiones o siento que pongo una 'máscara' o personaje social cuando estoy en el instituto o en grupo.",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 9,
+      "enunciado": "Después de socializar o tras la jornada escolar, llego a casa completamente agotada mentalmente y necesito estar sola para recargarme.",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 10,
+      "enunciado": "Me molestan mucho ciertas texturas de ropa, etiquetas, costuras, tejidos ajustados o el roce de determinadas prendas.",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 11,
+      "enunciado": "Me altero o me saturo con ruidos fuertes, agudos o múltiples sonidos a la vez (murmullos, timbres, tráfico) que a otros no parecen afectar.",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 12,
+      "enunciado": "Soy muy selectiva con la comida debido a la textura, el olor, la temperatura o la mezcla de los alimentos.",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 13,
+      "enunciado": "Tengo una sensibilidad muy marcada (o inusualmente baja) a las luces brillantes, los olores fuertes o el dolor físico.",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 14,
+      "enunciado": "Me resulta difícil encajar en grupos grandes de chicas de mi edad o comprender las reglas sociales implícitas entre amigas.",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 15,
+      "enunciado": "Prefiero tener una sola amistad muy cercana, o me siento más cómoda hablando con personas mayores, niños más pequeños o con animales.",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 16,
+      "enunciado": "A veces digo cosas demasiado sinceras o directas sin intención de ofender, y luego me doy cuenta de que a otros les molestó.",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 17,
+      "enunciado": "Me resulta incómodo mantener el contacto visual (tiendo a evitarlo o tengo que esforzarme conscientemente para mirar a los ojos).",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 18,
+      "enunciado": "Tengo intereses muy intensos y absorbentes (p. ej., animales, lectura, arte, música, psicología, series o personajes) que ocupan gran parte de mi tiempo.",
+      "subescala": "INT"
+    },
+    {
+      "numero": 19,
+      "enunciado": "Me encanta recopilar información detallada, listas o colecciones relacionadas con mis temas favoritos.",
+      "subescala": "INT"
+    },
+    {
+      "numero": 20,
+      "enunciado": "Me cuesta mucho cambiar de tarea o detenerme cuando estoy concentrada en algo que me interesa profundamente.",
+      "subescala": "INT"
+    },
+    {
+      "numero": 21,
+      "enunciado": "Necesito que mis rutinas y planes sean predecibles; los cambios de última hora me generan mucha ansiedad o frustración.",
+      "subescala": "INT"
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": [
+      {
+        "min": 21,
+        "name": "Rango no clínico (baja probabilidad)",
+        "rangeLabel": "21 a 49 puntos",
+        "severity": "none",
+        "interpretation": "Presencia normativa de rasgos; baja probabilidad de expresión femenina del Trastorno del Espectro Autista."
+      },
+      {
+        "min": 50,
+        "name": "Rango limítrofe / Alerta clínica",
+        "rangeLabel": "50 a 56 puntos",
+        "severity": "mild",
+        "interpretation": "Presencia moderada de rasgos asociados al fenotipo femenino. Se recomienda explorar cualitativamente las subescalas de Camuflaje Social (CAM) y Socialización (SOC), y triangular con entrevista clínica o CAT-Q."
+      },
+      {
+        "min": 57,
+        "name": "Punto de corte positivo (alta sensibilidad TEA femenino)",
+        "rangeLabel": "57 a 84 puntos (corte oficial ≥ 57)",
+        "severity": "severe",
+        "interpretation": "Puntuación clínicamente significativa (~80 % de sensibilidad y ~86 % de especificidad en validación psicométrica, Brown et al., 2020). Justifica derivación a evaluación diagnóstica integral (ADOS-2 y ADI-R con enfoque de género)."
+      }
+    ]
+  },
+  "configuracion": {
+    "sexOptions": [
+      "Femenino",
+      "Masculino"
+    ],
+    "educationLabel": "Instrucción educativa / Curso"
+  }
+}

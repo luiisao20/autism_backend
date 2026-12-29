@@ -1,0 +1,1325 @@
+{
+  "id": "cars-v1",
+  "pruebaId": "cars",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/cars",
+  "shortName": "CARS-2 / CARS-2 HF",
+  "sidebarLabel": "Valoración del Autismo Infantil",
+  "title": "Escala de Valoración del Autismo Infantil (CARS / CARS-2 y CARS-2 HF)",
+  "subtitle": "Childhood Autism Rating Scale — Versión estándar y Versión Alto Funcionamiento. La versión se determina según la edad y el CI del paciente.",
+  "description": "Escala de observación clínica para valorar la presencia y severidad de rasgos del espectro autista. Incluye la versión de alto funcionamiento (≥ 6 años, CI ≥ 80).",
+  "ageLabel": "A partir de los 2 años",
+  "ageRange": {
+    "min": 2,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "15 ítems",
+    "Versión estándar y alto funcionamiento",
+    "Calificación clínica"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 2 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 2
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 2 años."
+      }
+    },
+    {
+      "id": "cars-version-st-menor-6",
+      "tipo": "seleccionVersion",
+      "descripcion": "Menores de 6 años usan versión Estándar (ST)",
+      "si": {
+        "todas": [
+          {
+            "campo": "edadAnios",
+            "op": ">=",
+            "valor": 2
+          },
+          {
+            "campo": "edadAnios",
+            "op": "<",
+            "valor": 6
+          }
+        ]
+      },
+      "entonces": {
+        "version": "st"
+      }
+    },
+    {
+      "id": "cars-version-hf",
+      "tipo": "seleccionVersion",
+      "descripcion": "6 años o más con CI >= 80 usan versión Alto Funcionamiento (HF)",
+      "si": {
+        "todas": [
+          {
+            "campo": "edadAnios",
+            "op": ">=",
+            "valor": 6
+          },
+          {
+            "campo": "ci",
+            "op": ">=",
+            "valor": 80
+          }
+        ]
+      },
+      "entonces": {
+        "version": "hf"
+      }
+    },
+    {
+      "id": "cars-version-st-ci-bajo",
+      "tipo": "seleccionVersion",
+      "descripcion": "6 años o más con CI < 80 usan versión Estándar (ST)",
+      "si": {
+        "todas": [
+          {
+            "campo": "edadAnios",
+            "op": ">=",
+            "valor": 6
+          },
+          {
+            "campo": "ci",
+            "op": "<",
+            "valor": 80
+          }
+        ]
+      },
+      "entonces": {
+        "version": "st"
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Dentro de los límites normales",
+      "descripcion": "Conducta apropiada para la edad cronológica; no se observan signos de alteración cualitativa en el área evaluada."
+    },
+    {
+      "valor": 1.5,
+      "etiqueta": "Muy leve desviación"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Levemente anormal",
+      "descripcion": "Conducta ligeramente inusual o inmadura para su edad, pero de intensidad leve o intermitente."
+    },
+    {
+      "valor": 2.5,
+      "etiqueta": "Entre leve y moderado"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Moderadamente anormal",
+      "descripcion": "Conducta claramente atípica, frecuente y persistente que interfiere en su funcionamiento diario."
+    },
+    {
+      "valor": 3.5,
+      "etiqueta": "Entre moderado y severo"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Severamente anormal",
+      "descripcion": "Conducta extremadamente inusual, persistente e incapacitante, marcadamente desviada de lo esperado para su edad."
+    }
+  ],
+  "subescalas": [],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Relación con las personas",
+      "variante": "st",
+      "metadata": {
+        "description": "Interacción social, reciprocidad, timidez extrema, indiferencia, evitación o dificultad para establecer vínculo con adultos y pares.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Busca consuelo, comparte juegos o responde con sonrisa cuando usted o sus hermanos se acercan?"
+            },
+            {
+              "text": "¿Parece ignorar a otros niños en el parque o guardería, o los trata como si fueran objetos/obstáculos?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Muestra interés en interactuar con compañeros del colegio o prefiere aislarse completamente en los recreos?"
+            },
+            {
+              "text": "¿Se muestra extremadamente tímido, indiferente o invasivo al acercarse a adultos o pares?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Establece algún tipo de vínculo recíproco con familiares, cuidadores o compañeros en centros ocupacionales/hogar?"
+            },
+            {
+              "text": "¿Evita el contacto interpersonal o requiere insistencia constante para responder a un saludo o interacción?"
+            }
+          ]
+        },
+        "riskIndicators": "Indiferencia social marcada, evitación persistente del contacto, falta de reciprocidad socioemocional o trato instrumental hacia otras personas."
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Imitación",
+      "variante": "st",
+      "metadata": {
+        "description": "Capacidad para imitar conductas verbales (sonidos, palabras) y motoras (gestos, acciones con objetos) de forma espontánea o diferida.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Imita gestos simples (decir adiós, aplaudir), sonidos, palabras o acciones cotidianas (barrer, hablar por teléfono)?"
+            },
+            {
+              "text": "¿Copia lo que hacen otros niños durante el juego?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Imita conductas prácticas observadas en casa o en clase (ej. seguir pasos de una rutina motora o deportiva tras ver a otro hacerlo)?"
+            },
+            {
+              "text": "¿Repite frases o gestos fuera de contexto en lugar de imitar de forma funcional?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Logra imitar acciones motoras sencillas o tareas de autocuidado/trabajo cuando un instructor le sirve de modelo?"
+            },
+            {
+              "text": "¿Presenta ausencia de imitación espontánea o ecolalia/ecopraxia mecánica?"
+            }
+          ]
+        },
+        "riskIndicators": "Incapacidad para imitar conductas motoras o verbales simples, o imitación únicamente tardía/mecánica sin intención comunicativa."
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Respuesta emocional",
+      "variante": "st",
+      "metadata": {
+        "description": "Adecuación (tipo e intensidad) de las reacciones afectivas ante situaciones; labilidad, afecto plano, risas o llanto sin motivo aparente.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Llora, ríe o hace berrinches intensos sin motivo aparente o difíciles de calmar?"
+            },
+            {
+              "text": "¿Muestra escasa expresión facial de alegría, tristeza o sorpresa frente a juegos o regalos?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Sus reacciones emocionales (ira, risa, angustia) son desproporcionadas o incongruentes con lo que ocurre alrededor?"
+            },
+            {
+              "text": "¿Mantiene una expresión facial neutra o plana ante situaciones que emocionarían a otros jóvenes?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Presenta cambios bruscos de humor, risas inmotivadas o episodios de agitación emocional sin desencadenante claro?"
+            },
+            {
+              "text": "¿Muestra indiferencia afectiva ante eventos significativos en su entorno familiar?"
+            }
+          ]
+        },
+        "riskIndicators": "Afecto plano o rígido; reacciones emocionales extremas, incongruentes o difíciles de modular ante estímulos mínimos."
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Uso del cuerpo",
+      "variante": "st",
+      "metadata": {
+        "description": "Coordinación motora, postura, presencia de estereotipias motoras (aleteo, balanceo, giros, caminar de puntillas) o autoagresiones.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Aletea con las manos, se balancea, gira sobre sí mismo, camina de puntillas o adopta posturas raras con los dedos?"
+            },
+            {
+              "text": "¿Presenta torpeza marcada al caminar, correr o manipular piezas pequeñas?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Persisten estereotipias motoras (balanceo del tronco, sacudir manos, tensar brazos) especialmente cuando está emocionado o ansioso?"
+            },
+            {
+              "text": "¿Muestra marcha rígida, encorvada o dificultades de coordinación motora gruesa/fina?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Realiza movimientos repetitivos continuos (balanceo sentado, frotarse las manos, golpetearse) o conductas autoagresivas?"
+            },
+            {
+              "text": "¿Presenta rigidez postural o lentitud/torpeza motriz significativa en actividades diarias?"
+            }
+          ]
+        },
+        "riskIndicators": "Estereotipias motoras frecuentes, posturas peculiares, caminar de puntillas persistente o coordinación motriz gravemente alterada."
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Uso de objetos",
+      "variante": "st",
+      "metadata": {
+        "description": "Interés y juego funcional con juguetes; uso repetitivo, alineación, giro de piezas o fijación por partes no funcionales de los objetos.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿En lugar de jugar con los juguetes según su función, los alinea, los hace girar, los golpea o los huele/lame?"
+            },
+            {
+              "text": "¿Se queda fascinado mirando girar las ruedas de un carrito o abriendo y cerrando puertas?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Se enfoca en manipular partes específicas de objetos (cordones, tapas, interruptores, papeles) de forma repetitiva?"
+            },
+            {
+              "text": "¿Muestra escaso interés por actividades recreativas propias de su edad, prefiriendo manipular objetos simples?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Mantiene apego rígido a objetos específicos (llevar siempre un trozo de tela, botella o revista) y se angustia si se los quitan?"
+            },
+            {
+              "text": "¿Realiza manipulaciones repetitivas y no funcionales con materiales cotidianos?"
+            }
+          ]
+        },
+        "riskIndicators": "Uso repetitivo, estereotipado o sensorial de objetos; alineación rígida; fijación por partes no funcionales o apego inusual a objetos."
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Adaptación al cambio",
+      "variante": "st",
+      "metadata": {
+        "description": "Reacción ante modificaciones en la rutina, el entorno o transiciones de actividad; rigidez conductual o resistencia marcada.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Hace crisis de llanto o gritos si cambian el recorrido habitual, la ropa, el plato de comida o el orden de sus juguetes?"
+            },
+            {
+              "text": "¿Le cuesta mucho pasar de una actividad a otra (ej. dejar de ver televisión para ir a bañarse)?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Se altera intensamente ante cambios en el horario escolar, cambio de docente, cambio de asiento o imprevistos familiares?"
+            },
+            {
+              "text": "¿Exige cumplir rituales exactos antes de dormir, comer o salir de casa?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Muestra fuerte resistencia, ansiedad o conductas disruptivas cuando se modifica su rutina diaria, mobiliario o cuidador?"
+            },
+            {
+              "text": "¿Insiste en realizar tareas siempre en la misma secuencia inflexible?"
+            }
+          ]
+        },
+        "riskIndicators": "Rigidez conductual severa; angustia extrema o desorganización ante cambios mínimos en el entorno, horarios o rutinas."
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Respuesta visual",
+      "variante": "st",
+      "metadata": {
+        "description": "Uso funcional del contacto ocular, seguimiento visual, evitación de la mirada, mirada periférica o fascinación por luces/reflejos.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Evita mirar a los ojos cuando le hablan o le dan un objeto?"
+            },
+            {
+              "text": "¿Mira los objetos de reojo, acerca mucho las cosas a sus ojos o se queda mirando fijamente luces y sombras?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Desvía la mirada sistemáticamente durante interacciones o mira a través de las personas sin enfocar?"
+            },
+            {
+              "text": "¿Muestra fascinación visual por objetos en movimiento, brillos o patrones repetitivos?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Presenta evitación visual marcada o mirada fija/perdida durante las actividades de cuidado o comunicación?"
+            },
+            {
+              "text": "¿Inspecciona visualmente objetos desde ángulos inusuales o muy cerca del rostro?"
+            }
+          ]
+        },
+        "riskIndicators": "Evitación persistente del contacto ocular, mirada periférica/atípica o absorción visual en estímulos luminosos o en movimiento."
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Respuesta auditiva",
+      "variante": "st",
+      "metadata": {
+        "description": "Reacción ante sonidos y voz humana; aparente sordera selectiva frente al llamado o hipersensibilidad/pánico ante ruidos cotidianos.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿A veces parece sordo cuando lo llaman por su nombre, pero reacciona al instante ante el sonido de un envoltorio o caricatura?"
+            },
+            {
+              "text": "¿Se tapa los oídos o llora ante ruidos cotidianos (licuadora, aspiradora, secador, lluvia, cohetes)?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Reacciona con pánico, gritos o agresividad ante timbres escolares, murmullos del aula, música o electrodomésticos?"
+            },
+            {
+              "text": "¿Parece no registrar instrucciones verbales directas pese a tener audición normal?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Presenta hipersensibilidad marcada ante ruidos ambientales (voces altas, tráfico, alarmas) o produce vocalizaciones repetitivas para autoestimularse?"
+            },
+            {
+              "text": "¿Ignora sistemáticamente llamados verbales en su entorno?"
+            }
+          ]
+        },
+        "riskIndicators": "Discrepancia extrema en la respuesta auditiva (aparente sordera selectiva frente a hipersensibilidad/pánico ante ruidos cotidianos)."
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Respuesta y uso del gusto, olfato y tacto",
+      "variante": "st",
+      "metadata": {
+        "description": "Exploración sensorial atípica (oler o lamer objetos), hipersensibilidad táctil/alimentaria o umbral alterado al dolor.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Lame, chupa o huele objetos no comestibles (juguetes, paredes, manos de otras personas)?"
+            },
+            {
+              "text": "¿Rechaza alimentos por textura o tolera golpes y caídas sin llorar?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Muestra rechazo extremo al corte de cabello, uñas, cepillado de dientes o ciertas telas/etiquetas?"
+            },
+            {
+              "text": "¿Mantiene selectividad alimentaria estricta (solo come ciertos colores/texturas) o busca presión táctil fuerte?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Continúa explorando objetos llevándolos a la boca u oliéndolos, o presenta rechazo táctil intenso durante el aseo y vestido?"
+            },
+            {
+              "text": "¿Muestra umbral muy elevado al dolor (no expresa malestar ante lesiones o infecciones)?"
+            }
+          ]
+        },
+        "riskIndicators": "Exploración sensorial oral/olfativa persistente, defensividad táctil/alimentaria severa o hiporreactividad marcada al dolor."
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Miedo o nerviosismo",
+      "variante": "st",
+      "metadata": {
+        "description": "Temores irracionales o desproporcionados ante estímulos inofensivos, o ausencia total de percepción de peligro real.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Siente pánico inexplicable ante objetos o lugares inofensivos (ej. un peluche, escaleras, globos, bañera)?"
+            },
+            {
+              "text": "¿Carece de miedo ante peligros reales (cruzar la calle, alturas, enchufes)?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Presenta episodios intensos de ansiedad, agitación o fobias atípicas ante situaciones nuevas o estímulos cotidianos?"
+            },
+            {
+              "text": "¿Requiere supervisión constante porque no reconoce situaciones de riesgo físico?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Manifiesta crisis de angustia o temor desproporcionado ante cambios ambientales, visitas médicas o ruidos?"
+            },
+            {
+              "text": "¿Expone su integridad física por ausencia de noción de peligro?"
+            }
+          ]
+        },
+        "riskIndicators": "Miedos irracionales e intensos difíciles de consolar, o ausencia total de cautela frente a peligros reales."
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Comunicación verbal",
+      "variante": "st",
+      "metadata": {
+        "description": "Desarrollo y uso funcional del lenguaje hablado; mutismo, ecolalia inmediata o diferida, inversión pronominal o prosodia peculiar.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Presenta ausencia de habla, pérdida de palabras que antes decía, o repite exactamente lo que escucha (ecolalia)?"
+            },
+            {
+              "text": "¿Usa palabras sueltas o frases memorizadas sin intención de conversar?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Su lenguaje es muy limitado, repetitivo, con ecolalia inmediata/diferida o inversión de pronombres (hablar de sí mismo en tercera persona)?"
+            },
+            {
+              "text": "¿Tiene entonación monótona, cantarina o volumen inadecuado?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Se comunica principalmente mediante palabras aisladas, frases estereotipadas, ecolalia o vocalizaciones sin lenguaje funcional?"
+            },
+            {
+              "text": "¿Si posee habla, su discurso es repetitivo y no logra sostener un intercambio básico?"
+            }
+          ]
+        },
+        "riskIndicators": "Mutismo funcional, ecolalia persistente, jerga ininteligible o prosodia y uso del lenguaje marcadamente atípicos."
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Comunicación no verbal",
+      "variante": "st",
+      "metadata": {
+        "description": "Uso y comprensión de gestos comunicativos (señalar protoimperativo/protodeclarativo), expresiones faciales y lenguaje corporal.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Señala con el dedo índice para pedir algo o para mostrarle algo interesante?"
+            },
+            {
+              "text": "¿Asiente o niega con la cabeza, o toma su mano como herramienta para llevarla hacia lo que quiere?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Carece de gestos comunicativos espontáneos (señalar, saludar, encogerse de hombros) y no comprende gestos de otros?"
+            },
+            {
+              "text": "¿Su expresión facial es inexpresiva o no acompaña sus intentos de comunicación?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Utiliza únicamente conductas instrumentales (tirar de la mano del cuidador) o conductas disruptivas para expresar necesidades?"
+            },
+            {
+              "text": "¿No responde a gestos simples como señalar o hacer señas de acercarse?"
+            }
+          ]
+        },
+        "riskIndicators": "Ausencia o uso muy limitado de gestos convencionales y expresiones faciales; uso instrumental del cuerpo del otro."
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Nivel de actividad",
+      "variante": "st",
+      "metadata": {
+        "description": "Grado de movimiento físico en situaciones libres y estructuradas; hiperactividad constante o hipoactividad/letargia marcada.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Es incesantemente inquieto (corre, trepa, salta sin parar) o, por el contrario, excesivamente pasivo y quieto durante horas?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Presenta hiperactividad motora constante que impide mantenerlo sentado incluso brevemente, o letargia y pasividad marcada?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Deambula de forma continua sin propósito claro, o permanece inmóvil/apático requiriendo estimulación constante para moverse?"
+            }
+          ]
+        },
+        "riskIndicators": "Extremos marcados en el nivel de actividad motora (hiperactividad incontrolable o hipoactividad/letargia severa) que interfieren con la evaluación."
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Nivel y consistencia de la respuesta intelectual",
+      "variante": "st",
+      "metadata": {
+        "description": "Funcionamiento cognitivo global y homogeneidad entre habilidades; presencia de islotes de capacidad frente a déficits marcados.",
+        "prompts": {
+          "children": [
+            {
+              "text": "¿Muestra retraso generalizado en habilidades cognitivas y adaptativas, pero con habilidades aisladas llamativas (ej. armar rompecabezas complejos, memoria musical o visual)?"
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "¿Presenta funcionamiento intelectual por debajo de lo esperado para su edad con discrepancias marcadas entre áreas (ej. buena memoria mecánica pero nula comprensión abstracta)?"
+            }
+          ],
+          "adults": [
+            {
+              "text": "¿Evidencia discapacidad intelectual asociada con habilidades muy desiguales (islotes de habilidad en cálculo, fechas, memoria o armado frente a déficits adaptativos severos)?"
+            }
+          ]
+        },
+        "riskIndicators": "Funcionamiento intelectual disminuido o marcadamente disarmónico con habilidades aisladas inusuales frente a déficits globales."
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Impresión general",
+      "variante": "st",
+      "metadata": {
+        "description": "Valoración clínica global integradora del grado de sintomatología compatible con Trastorno del Espectro Autista observada.",
+        "prompts": {
+          "children": [
+            {
+              "text": "Valoración clínica global del evaluador sobre el grado de sintomatología de TEA observada en la primera infancia."
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "Valoración clínica global integrando la historia evolutiva y las manifestaciones actuales en la adolescencia."
+            }
+          ],
+          "adults": [
+            {
+              "text": "Valoración clínica global integrando la trayectoria del desarrollo desde la infancia y el cuadro clínico actual en la adultez (18+ años)."
+            }
+          ]
+        },
+        "riskIndicators": "Juicio clínico integrador (1 = Sin síntomas; 2 = Leve; 3 = Moderado; 4 = Severo). Corte CARS-2 ST: ≥ 30 (2–12 años) | ≥ 28 (13+ años)."
+      }
+    },
+    {
+      "numero": 1,
+      "enunciado": "Comprensión socio-emocional",
+      "variante": "hf",
+      "metadata": {
+        "description": "Capacidad para interpretar claves sociales sutiles, intenciones, dobles sentidos, emociones ajenas y perspectivas de otras personas (Teoría de la Mente).",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Nota si un compañero está triste o molesto sin que se lo digan? ¿Interpreta bromas o frases figuradas al pie de la letra?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Si un amigo llega empapado por la lluvia y dice: '¡Qué lindo día hace hoy!', ¿qué quiere decir realmente?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Le cuesta captar sarcasmos, ironías, indirectas o dobles intenciones en las conversaciones con sus pares?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Cuéntame de alguna vez en que alguien en tu colegio se sintió incómodo o molesto sin decirlo con palabras: ¿cómo lo notaste?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Tiene dificultad para leer sutilezas sociales, subtextos en reuniones laborales/familiares o intenciones ajenas?"
+            },
+            {
+              "label": "Directa",
+              "text": "«En una conversación grupal, ¿cómo sabes cuándo alguien quiere cambiar de tema o está perdiendo el interés?»"
+            }
+          ]
+        },
+        "riskIndicators": "Interpretación literal persistente; dificultad para inferir estados mentales, sarcasmos o reglas sociales implícitas (Teoría de la Mente)."
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Expresión emocional y regulación de emociones",
+      "variante": "hf",
+      "metadata": {
+        "description": "Adecuación de la expresión afectiva facial/vocal al contexto social y capacidad para modular reacciones emocionales ante frustración o estrés.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Sus expresiones faciales coinciden con lo que siente? ¿Hace rabietas o llora intensamente ante errores escolares mínimos?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué cosas te hacen enojar mucho en clase o en casa y qué haces para calmarte?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Muestra afecto plano o poco modulado al hablar, o reacciona con explosiones emocionales desproporcionadas ante frustraciones?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Cuando algo te sale mal o te sientes sobrecargado en el colegio, ¿cómo lo expresas y cuánto tiempo te toma regularte?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Sus gestos o tono emocional parecen planos/incongruentes para otros? ¿Le cuesta modular la frustración o el estrés laboral/doméstico?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Cómo manejas las situaciones de frustración imprevista y cómo suelen percibir los demás tus reacciones emocionales?»"
+            }
+          ]
+        },
+        "riskIndicators": "Afecto plano o inapropiado al contexto; desregulación emocional intensa ante contratiempos menores; dificultad para reconocer y modular emociones."
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Relación con las personas",
+      "variante": "hf",
+      "metadata": {
+        "description": "Calidad de la reciprocidad social, iniciativa y mantenimiento de amistades con pares de su edad, ajuste del comportamiento a distintos contextos sociales.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Tiene amigos de su edad con intereses compartidos o prefiere jugar solo/hablar solo con adultos? ¿Sabe esperar turnos en juegos grupales?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Quiénes son tus amigos en el colegio, qué hacen juntos y qué hace que alguien sea un buen amigo?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Le cuesta mantener amistades recíprocas o ajustar su trato según el contexto (ej. hablar igual al rector que a un compañero)?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué tan fácil o difícil te resulta encajar en grupos de tu edad y mantener amistades fuera del colegio?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Mantiene relaciones de amistad o pareja recíprocas y duraderas? ¿Le cuesta adaptar su conducta a distintos entornos sociales o laborales?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Cómo son tus relaciones sociales actuales y qué aspectos de la convivencia con otras personas te resultan más desgastantes?»"
+            }
+          ]
+        },
+        "riskIndicators": "Reciprocidad social limitada o unilateral; dificultad para sostener vínculos con pares de su edad; escaso ajuste al contexto interpersonal."
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Uso del cuerpo",
+      "variante": "hf",
+      "metadata": {
+        "description": "Coordinación motora gruesa y fina, postura corporal, torpeza motriz o presencia de manierismos motores sutiles (ej. movimientos de manos/dedos al excitarse).",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Mueve las manos/dedos de forma repetitiva al emocionarse? ¿Se muestra torpe en deportes, al correr, recortar o escribir?"
+            },
+            {
+              "label": "Observación",
+              "text": "Evaluar postura, marcha, coordinación motora fina en tareas de lápiz y manierismos ante entusiasmo."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Persisten manierismos motores sutiles (tensar dedos, balancearse, caminar de puntillas) o torpeza motriz en educación física?"
+            },
+            {
+              "label": "Observación",
+              "text": "Evaluar postura corporal, coordinación motora y presencia de movimientos repetitivos discretos durante la entrevista."
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Realiza movimientos repetitivos con manos, dedos o piernas (stimming) para regular ansiedad o concentración? ¿Presenta torpeza motriz?"
+            },
+            {
+              "label": "Observación",
+              "text": "Evaluar postura rígida, coordinación gestual y manierismos motores sutiles."
+            }
+          ]
+        },
+        "riskIndicators": "Manierismos motores sutiles o evidentes ante excitación/estrés; dispraxia o torpeza motriz significativa; postura corporal rígida o peculiar."
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Uso de objetos en el juego / ocio",
+      "variante": "hf",
+      "metadata": {
+        "description": "Flexibilidad y creatividad en el juego o actividades de ocio; tendencia a coleccionar, clasificar, alinear o enfocarse en detalles mecánicos.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Prefiere ordenar, clasificar o alinear sus juguetes en lugar de realizar juego simbólico o imaginativo con otros?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Cómo juegas con tus juguetes favoritos y cómo te gusta tener ordenadas tus cosas en tu cuarto?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Sus actividades de ocio consisten en coleccionar, catalogar datos/objetos o enfocarse en detalles mecánicos más que en actividades compartidas?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿A qué dedicas tu tiempo libre en casa y qué tan importante es que nadie mueva o toque tus pertenencias?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Mantiene pasatiempos altamente repetitivos centrados en clasificar, sistematizar o coleccionar objetos con reglas estrictas?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué actividades realizas para descansar y cómo reaccionas si alguien altera el orden de tus objetos o espacios?»"
+            }
+          ]
+        },
+        "riskIndicators": "Escasa flexibilidad o creatividad en el juego/ocio; tendencia rígida a clasificar, alinear o sistematizar objetos; fijación por detalles mecánicos."
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Adaptación al cambio / Intereses restringidos",
+      "variante": "hf",
+      "metadata": {
+        "description": "Rigidez cognitiva, insistencia en la invarianza o rutinas, e intensidad/absorción desproporcionada en temas o intereses circunscritos.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Tiene temas favoritos de los que habla sin parar? ¿Se angustia si cambian el horario, el camino al colegio o una regla del juego?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Cuál es tu tema favorito para investigar y cómo te sientes cuando cambian los planes de repente?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Presenta intereses muy absorbentes y poco habituales para su edad? ¿Muestra rigidez marcada ante cambios de profesor, aula o rutina?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué temas te apasionan profundamente y qué pasa en tu mente cuando ocurre un cambio imprevisto en tu rutina?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Dedica gran parte de su tiempo a intereses circunscritos e intensos? ¿Le genera ansiedad o bloqueo cambiar rutinas laborales o domésticas?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué tan importante es para ti mantener rutinas predecibles y cuáles son tus principales áreas de interés profundo?»"
+            }
+          ]
+        },
+        "riskIndicators": "Intereses circunscritos de intensidad o foco atípicos; rigidez cognitiva y malestar marcado ante cambios menores en rutinas o planes."
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Respuesta visual",
+      "variante": "hf",
+      "metadata": {
+        "description": "Integración y modulación del contacto visual durante la conversación (mirada evitativa, fija o poco coordinada con el discurso) y atención visual a detalles.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Evita mirar a los ojos cuando habla con adultos o compañeros, o mira de forma fija e intensa sin parpadear mucho?"
+            },
+            {
+              "label": "Observación",
+              "text": "Frecuencia, duración y naturalidad del contacto ocular al escuchar y responder durante la sesión."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Le cuesta coordinar el contacto visual mientras conversa, mirando hacia otro lado o fijando la vista en detalles del entorno?"
+            },
+            {
+              "label": "Observación",
+              "text": "Sincronía del contacto ocular durante el diálogo recíproco y posibles fijaciones visuales."
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Siente incomodidad o esfuerzo consciente para mantener contacto visual al conversar? ¿Otros comentan que mira poco o demasiado fijo?"
+            },
+            {
+              "label": "Observación",
+              "text": "Modulación y naturalidad de la mirada integrada con el discurso."
+            }
+          ]
+        },
+        "riskIndicators": "Contacto ocular escaso, evitativo, excesivamente fijo o pobremente integrado con el discurso y los gestos comunicativos."
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Respuesta auditiva",
+      "variante": "hf",
+      "metadata": {
+        "description": "Reacción atípica ante sonidos cotidianos (hipersensibilidad a ruidos específicos) o dificultad para filtrar ruido de fondo al atender al interlocutor.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Se tapa los oídos o se altera con ruidos del colegio (timbres, comedor, bullicio) o de casa (licuadora, secador)?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Hay sonidos que te molesten mucho o te hagan doler los oídos en el colegio o en tu casa?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Muestra hipersensibilidad a sonidos específicos (masticación, lápices, murmullos) o le cuesta filtrar el ruido de fondo en clase?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué sonidos cotidianos te resultan insoportables o te impiden concentrarte cuando hay varias personas hablando?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Experimenta sobrecarga sensorial en ambientes ruidosos (oficinas, centros comerciales, tráfico) o ante sonidos repetitivos sutiles?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Cómo te afectan los entornos ruidosos o los sonidos cotidianos y qué estrategias usas para tolerarlos?»"
+            }
+          ]
+        },
+        "riskIndicators": "Hipersensibilidad auditiva marcada ante ruidos específicos; dificultad notable para filtrar ruido de fondo; respuestas de sobrecarga sensorial."
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Respuesta y uso del gusto, olfato y tacto",
+      "variante": "hf",
+      "metadata": {
+        "description": "Selectividad alimentaria por texturas/olores, incomodidad marcada con etiquetas o prendas, búsqueda sensorial o respuesta atípica al dolor/temperatura.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Rechaza comidas por textura/color? ¿Le molestan mucho las etiquetas de la ropa, costuras de medias o que lo abracen sin avisar?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Hay comidas que no te gustan por cómo se sienten en la boca o ropa que te pica demasiado?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Mantiene selectividad alimentaria estricta o incomodidad táctil ante ciertas telas, cortes de cabello o contacto físico leve?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Tienes sensibilidad especial a texturas de alimentos, olores fuertes o tipos de ropa?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Evita ciertos alimentos, telas, olores o contacto físico cotidiano por incomodidad sensorial? ¿Muestra umbral alterado al dolor/temperatura?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué texturas, olores o sensaciones táctiles evitas en tu vida diaria porque te resultan muy desagradables?»"
+            }
+          ]
+        },
+        "riskIndicators": "Selectividad alimentaria severa por textura/olor; defensividad táctil ante prendas o contacto leve; búsqueda sensorial o hiporreactividad al dolor."
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Miedo o ansiedad",
+      "variante": "hf",
+      "metadata": {
+        "description": "Presencia de ansiedad social o anticipatoria elevada, preocupaciones excesivas ante lo impredecible, fobias específicas o falta de cautela.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Presenta miedos intensos ante situaciones cotidianas (lugares nuevos, errores, multitudes) o falta de cautela ante peligros reales?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué cosas te ponen muy nervioso o te dan miedo en el colegio o cuando vas a un lugar nuevo?»"
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Experimenta ansiedad anticipatoria elevada ante situaciones sociales, evaluaciones o entornos poco estructurados?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿Qué situaciones sociales o cotidianas te generan mayor ansiedad y qué pensamientos aparecen en esos momentos?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Presenta niveles elevados de ansiedad social o anticipatoria ante imprevistos, trámites o interacciones nuevas?"
+            },
+            {
+              "label": "Directa",
+              "text": "«¿En qué situaciones cotidianas experimentas mayor ansiedad o temor y cómo impacta esto en tu autonomía?»"
+            }
+          ]
+        },
+        "riskIndicators": "Ansiedad social o anticipatoria desproporcionada ante lo impredecible; fobias atípicas persistentes o escasa percepción de riesgo real."
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Comunicación verbal",
+      "variante": "hf",
+      "metadata": {
+        "description": "Pragmática del lenguaje: conversación unilateral/monólogos sobre temas propios, interpretación literal, prosodia monótona o pedante, dificultades de turno.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Da monólogos largos sobre sus temas sin notar si el otro se aburre? ¿Usa un vocabulario muy formal o tono monótono?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Cuéntame qué hiciste el fin de semana.» (Evaluar reciprocidad, manejo de turnos y prosodia)."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Le cuesta iniciar o mantener conversaciones recíprocas? ¿Habla con entonación peculiar, pedante o interpreta todo literalmente?"
+            },
+            {
+              "label": "Directa",
+              "text": "Conversación abierta sobre un tema neutral para observar turnos, preguntas al interlocutor y pragmática."
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Tiende a extenderse en detalles técnicos o monólogos sin percibir señales del oyente? ¿Su prosodia es monótona o muy formal?"
+            },
+            {
+              "label": "Directa",
+              "text": "Evaluar fluidez pragmática, capacidad de síntesis, reciprocidad conversacional y uso de lenguaje figurado."
+            }
+          ]
+        },
+        "riskIndicators": "Conversación unilateral o tangencial; prosodia monótona, exagerada o pedante; escasas preguntas sobre el interlocutor; literalidad."
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Comunicación no verbal",
+      "variante": "hf",
+      "metadata": {
+        "description": "Uso integrado y natural de gestos descriptivos/enfáticos, expresión facial y postura corporal para acompañar y regular la interacción verbal.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Usa gestos naturales con las manos y expresiones faciales al hablar, o mantiene el cuerpo rígido/inexpresivo?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Explícame sin usar objetos cómo se juega tu juego favorito.» (Observar gestos descriptivos)."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Comprende señas silenciosas o gestos sociales de otros (ej. fruncir el ceño, gesto de apuro)? ¿Sus gestos parecen mecánicos?"
+            },
+            {
+              "label": "Directa",
+              "text": "Observar integración de gestos enfáticos/descriptivos, postura y mímica facial durante el relato."
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Le cuesta interpretar el lenguaje corporal de los demás o coordinar sus propios gestos y expresiones faciales al hablar?"
+            },
+            {
+              "label": "Directa",
+              "text": "Observar expresividad facial, uso natural de gestos comunicativos y lectura de señales no verbales del evaluador."
+            }
+          ]
+        },
+        "riskIndicators": "Uso reducido, rígido o mal sincronizado de gestos descriptivos y enfáticos; dificultad para interpretar el lenguaje corporal ajeno."
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Habilidades de integración del pensamiento y cognición",
+      "variante": "hf",
+      "metadata": {
+        "description": "Procesamiento centrado en detalles frente al contexto global (coherencia central débil), rigidez en la resolución de problemas o pensamiento concreto.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Se fija tanto en detalles pequeños que pierde la idea principal de un cuento o tarea? ¿Le cuesta aplicar lo aprendido en otro lugar?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Resume en una sola frase de qué trata tu película favorita.» (Evaluar síntesis vs. exceso de detalles)."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Presenta pensamiento rígido o concreto (todo es blanco o negro) y dificultad para organizar tareas con varios pasos?"
+            },
+            {
+              "label": "Directa",
+              "text": "«Si tuvieras que explicar a alguien en dos oraciones la idea principal de tu serie o libro favorito, ¿cómo lo harías?»"
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Se queda atrapado en detalles minuciosos perdiendo la visión global (coherencia central débil)? ¿Le cuesta tomar decisiones sin reglas claras?"
+            },
+            {
+              "label": "Directa",
+              "text": "Evaluar capacidad de síntesis, flexibilidad cognitiva y resolución de situaciones ambiguas."
+            }
+          ]
+        },
+        "riskIndicators": "Procesamiento fragmentado centrado en detalles; rigidez en la resolución de problemas; dificultad para abstraer, sintetizar o generalizar."
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Nivel y consistencia de la respuesta intelectual",
+      "variante": "hf",
+      "metadata": {
+        "description": "Perfil de habilidades cognitivas dentro del rango promedio o superior (CI ≥ 80), evaluando discrepancias marcadas entre áreas verbales y no verbales.",
+        "prompts": {
+          "children": [
+            {
+              "label": "Padres",
+              "text": "¿Muestra habilidades muy avanzadas en lectura, memoria o cálculo junto con dificultades marcadas en organización o comprensión social?"
+            },
+            {
+              "label": "Revisión clínica",
+              "text": "Verificar CI ≥ 80 y analizar discrepancias entre subpruebas verbales, visoespaciales y ejecutivas."
+            }
+          ],
+          "adolescents": [
+            {
+              "label": "Padres",
+              "text": "¿Tiene un rendimiento sobresaliente en áreas específicas de su interés pero dificultades significativas en planificación y autonomía escolar?"
+            },
+            {
+              "label": "Revisión clínica",
+              "text": "Contrastar perfil psicométrico (CI ≥ 80) con funcionamiento adaptativo cotidiano."
+            }
+          ],
+          "adults": [
+            {
+              "label": "Informante/Autoinforme",
+              "text": "¿Presenta fortalezas cognitivas marcadas (memoria, análisis, dominio técnico) junto con dificultades ejecutivas o de organización diaria?"
+            },
+            {
+              "label": "Revisión clínica",
+              "text": "Integrar historial académico/laboral y pruebas cognitivas (CI ≥ 80)."
+            }
+          ]
+        },
+        "riskIndicators": "Perfil cognitivo disarmónico con discrepancias notables entre fortalezas específicas (islotes de capacidad) y debilidades ejecutivas/pragmáticas."
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Impresión general",
+      "variante": "hf",
+      "metadata": {
+        "description": "Juicio clínico global integrador sobre la presencia y severidad de las manifestaciones compatibles con TEA de alto funcionamiento.",
+        "prompts": {
+          "children": [
+            {
+              "text": "Juicio clínico integrador sobre la presencia y severidad de TEA de alto funcionamiento en la niñez intermedia (6–12 años), ponderando el impacto en escuela y familia."
+            }
+          ],
+          "adolescents": [
+            {
+              "text": "Juicio clínico integrador sobre las manifestaciones de TEA de alto funcionamiento en la adolescencia (13–17 años), considerando el aumento de demandas sociales."
+            }
+          ],
+          "adults": [
+            {
+              "text": "Juicio clínico integrador sobre el perfil de TEA de alto funcionamiento en la adultez (18+ años), considerando estrategias de camuflaje y desgaste adaptativo."
+            }
+          ]
+        },
+        "riskIndicators": "Valoración global integradora (1 = Sin rasgos clínicos; 2 = Leve; 3 = Moderado; 4 = Severo). Punto de corte CARS-2 HF: ≥ 28.0 puntos (T ≥ 42)."
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 2.5,
+    "cortes": {
+      "riskThreshold": 2.5
+    },
+    "niveles": [
+      {
+        "severity": "none",
+        "name": "Sin autismo (síntomas mínimos o ausentes)",
+        "min": 15,
+        "rangeLabel": "15.0 – 29.5",
+        "interpretation": "El perfil conductual observado no alcanza el umbral clínico para Trastorno del Espectro Autista. Evaluar diagnósticos diferenciales si persisten dificultades específicas.",
+        "variante": "st"
+      },
+      {
+        "severity": "mild",
+        "name": "Autismo leve a moderado",
+        "min": 30,
+        "rangeLabel": "30.0 – 36.5",
+        "interpretation": "Presencia de indicadores clínicos significativos compatibles con TEA de intensidad leve a moderada. Se recomienda complementar con evaluación diagnóstica integral (ej. ADOS-2 / ADI-R) e iniciar apoyos terapéuticos.",
+        "variante": "st"
+      },
+      {
+        "severity": "severe",
+        "name": "Autismo severo",
+        "min": 37,
+        "rangeLabel": "37.0 – 60.0",
+        "interpretation": "Sintomatología autista marcada y generalizada con alto impacto funcional en múltiples áreas del desarrollo. Requiere intervención intensiva multidisciplinaria y apoyos sustanciales.",
+        "variante": "st"
+      },
+      {
+        "severity": "none",
+        "name": "Síntomas mínimos o ausentes de TEA",
+        "min": 15,
+        "rangeLabel": "15.0 – 27.5",
+        "interpretation": "No se alcanza el umbral clínico para TEA de alto funcionamiento. Considerar diagnósticos diferenciales (TDAH, ansiedad social, trastorno pragmático del lenguaje).",
+        "variante": "hf"
+      },
+      {
+        "severity": "mild",
+        "name": "Síntomas leves a moderados de TEA",
+        "min": 28,
+        "rangeLabel": "28.0 – 33.5",
+        "interpretation": "Presencia de sintomatología compatible con TEA en nivel de apoyo 1 (requiere apoyo). Se sugiere evaluación diagnóstica integral (ADOS-2 Mód. 3/4) y entrenamiento en habilidades socio-pragmáticas.",
+        "variante": "hf"
+      },
+      {
+        "severity": "severe",
+        "name": "Síntomas severos de TEA",
+        "min": 34,
+        "rangeLabel": "34.0 – 60.0",
+        "interpretation": "Sintomatología autista marcada dentro del perfil verbal/cognitivo conservado, con alto impacto en la adaptación cotidiana. Requiere apoyos estructurados en contextos educativo, familiar y clínico.",
+        "variante": "hf"
+      }
+    ]
+  },
+  "configuracion": {
+    "versions": {
+      "st": {
+        "id": "st",
+        "shortName": "CARS / CARS-2",
+        "title": "Escala de Valoración del Autismo Infantil (CARS / CARS-2)",
+        "subtitle": "Childhood Autism Rating Scale — Hoja de Registro, Criterios de Puntuación y Calificación Clínica",
+        "ageLabel": "2 a 5 años, o ≥ 6 años con CI ≤ 79",
+        "ageGroupLabels": {
+          "children": "Niños (2 – 12 años)",
+          "adolescents": "Adolescentes (13 – 17 años)",
+          "adults": "Adultos (18+ años)"
+        }
+      },
+      "hf": {
+        "id": "hf",
+        "shortName": "CARS-2 HF",
+        "title": "Escala de Valoración del Autismo Infantil — Versión Alto Funcionamiento (CARS-2 HF)",
+        "subtitle": "Childhood Autism Rating Scale, Second Edition (High-Functioning Version) — Para individuos ≥ 6 años con fluidez verbal y CI ≥ 80",
+        "ageLabel": "≥ 6 años con CI ≥ 80",
+        "ageGroupLabels": {
+          "children": "Niños (6 – 12 años)",
+          "adolescents": "Adolescentes (13 – 17 años)",
+          "adults": "Adultos (18+ años)"
+        }
+      }
+    }
+  }
+}

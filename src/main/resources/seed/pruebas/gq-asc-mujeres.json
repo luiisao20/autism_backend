@@ -1,0 +1,212 @@
+{
+  "id": "gq-asc-mujeres-v1",
+  "pruebaId": "gq-asc-mujeres",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/gq-asc-mujeres",
+  "shortName": "GQ-ASC Mujeres",
+  "sidebarLabel": "Mujeres adultas en el espectro",
+  "title": "Escala GQ-ASC para mujeres adultas",
+  "subtitle": "Cuestionario de rasgos autistas con fenotipo femenino — Solo para mujeres de 18 años en adelante",
+  "description": "Escala de 21 ítems en 5 áreas (imaginación, camuflaje, sensorialidad, socialización e intereses) para mujeres adultas.",
+  "ageLabel": "Mujeres desde los 18 años",
+  "ageRange": {
+    "min": 18,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "21 ítems",
+    "5 áreas",
+    "Corte > 56"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 18 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 18
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 18 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Totalmente en desacuerdo",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Ligeramente en desacuerdo",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Ligeramente de acuerdo",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Totalmente de acuerdo",
+      "descripcion": "Código: 4"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "JI",
+      "nombre": "Imaginación y juegos"
+    },
+    {
+      "codigo": "CAM",
+      "nombre": "Camuflaje"
+    },
+    {
+      "codigo": "SEN",
+      "nombre": "Sensibilidades sensoriales"
+    },
+    {
+      "codigo": "SOC",
+      "nombre": "Socialización"
+    },
+    {
+      "codigo": "INT",
+      "nombre": "Intereses"
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Disfruto de los mundos de fantasía",
+      "subescala": "JI"
+    },
+    {
+      "numero": 2,
+      "enunciado": "Me interesa la ficción",
+      "subescala": "JI"
+    },
+    {
+      "numero": 3,
+      "enunciado": "Cuando tenía entre 5 y 12 años, jugaba con tanta imaginación como otras niñas",
+      "subescala": "JI"
+    },
+    {
+      "numero": 4,
+      "enunciado": "Cuando tenía entre 5 y 12 años, tenía amigos imaginarios o animales imaginarios",
+      "subescala": "JI"
+    },
+    {
+      "numero": 5,
+      "enunciado": "Cuando tenía entre 5 y 12 años, creaba mis propios escenarios o montajes complejos con juguetes",
+      "subescala": "JI"
+    },
+    {
+      "numero": 6,
+      "enunciado": "Copio o me «clono» a mí misma imitando a otras mujeres",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 7,
+      "enunciado": "Observo con avidez a otras mujeres socializando",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 8,
+      "enunciado": "Me siento atraída por mujeres con personalidades fuertes que me dicen qué hacer",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 9,
+      "enunciado": "Adopto una personalidad o personaje diferente en distintas situaciones",
+      "subescala": "CAM"
+    },
+    {
+      "numero": 10,
+      "enunciado": "Siento apego por ciertos objetos o juguetes (por ejemplo, un juguete favorito, una almohada, un trozo de tela) que llevo conmigo, toco o froto para calmarme",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 11,
+      "enunciado": "Expresaba angustia durante el aseo personal (por ejemplo, luchaba o lloraba al cortarme las uñas, cortarme el cabello o peinarme) o cuando me tocan (por ejemplo, cuando alguien toca mis pies)",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 12,
+      "enunciado": "Algunas situaciones sociales me dejan muda (sin poder hablar)",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 13,
+      "enunciado": "Me angustian ciertos olores o evito ciertos sabores que forman parte habitual de una dieta",
+      "subescala": "SEN"
+    },
+    {
+      "numero": 14,
+      "enunciado": "Socializo bastante bien durante un rato, pero posteriormente me siento exhausta",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 15,
+      "enunciado": "A menudo tengo una «máscara» facial que oculta mi confusión social",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 16,
+      "enunciado": "Tengo emociones intensas",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 17,
+      "enunciado": "Pido disculpas cuando cometo un error social",
+      "subescala": "SOC"
+    },
+    {
+      "numero": 18,
+      "enunciado": "Cuando tenía entre 5 y 12 años, prefería jugar con juguetes de niñas",
+      "subescala": "INT"
+    },
+    {
+      "numero": 19,
+      "enunciado": "Cuando tenía entre 5 y 12 años, prefería jugar con juguetes de niños",
+      "subescala": "INT"
+    },
+    {
+      "numero": 20,
+      "enunciado": "Mis intereses eran avanzados para mi edad (por ejemplo, la ópera)",
+      "subescala": "INT"
+    },
+    {
+      "numero": 21,
+      "enunciado": "Tengo talento para la música",
+      "subescala": "INT"
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 56,
+    "cortes": {
+      "general": 56
+    },
+    "niveles": [
+      {
+        "positive": true,
+        "rangeLabel": "> 56 puntos (57 – 84)",
+        "name": "Sospecha de rasgos autistas",
+        "interpretation": "Una puntuación total superior a 56 indica sospecha de rasgos autistas, con una sensibilidad del 80 % de los casos."
+      },
+      {
+        "positive": false,
+        "rangeLabel": "≤ 56 puntos (21 – 56)",
+        "name": "No alcanza el punto de corte",
+        "interpretation": "No alcanza el punto de corte si la puntuación es menor o igual a 56."
+      }
+    ]
+  },
+  "configuracion": {}
+}

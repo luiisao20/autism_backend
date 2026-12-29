@@ -1,0 +1,583 @@
+{
+  "id": "raads-r-v1",
+  "pruebaId": "raads-r",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/raads-r",
+  "shortName": "RAADS-R",
+  "sidebarLabel": "Detección del autismo en adultos",
+  "title": "Test RAADS-R",
+  "subtitle": "Ritvo Autism Asperger Diagnostic Scale-Revised — Detección de autismo en personas adultas que escapan de los criterios diagnósticos clásicos",
+  "description": "Cuestionario de 80 ítems para adultos desde los 16 años, con 4 subescalas clínicas y punto de corte total.",
+  "ageLabel": "Desde los 16 años",
+  "ageRange": {
+    "min": 16,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "80 ítems",
+    "4 subescalas",
+    "Corte ≥ 65"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 16 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 16
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 16 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 3,
+      "etiqueta": "Cierto ahora y cuando era joven"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Cierto solo ahora"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Cierto solo cuando tenía menos de 16 años"
+    },
+    {
+      "valor": 0,
+      "etiqueta": "Nunca es verdad"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "social",
+      "nombre": "Relación Social",
+      "descripcion": "Evalúa reciprocidad socioemocional, empatía cognitiva, lectura de señales sociales, amistad e interés por interactuar."
+    },
+    {
+      "codigo": "interests",
+      "nombre": "Intereses Circunscritos",
+      "descripcion": "Mide focos de atención intensos, necesidad de rutinas, rigidez ante cambios y coleccionismo o sistematización."
+    },
+    {
+      "codigo": "sensory",
+      "nombre": "Sensibilidad Sensorial y Motora",
+      "descripcion": "Evalúa hiper o hiporreactividad a sonidos, texturas, luces, olores, dolor y torpeza motora o estereotipias."
+    },
+    {
+      "codigo": "language",
+      "nombre": "Lenguaje",
+      "descripcion": "Explora literalidad en la comprensión, pragmática del lenguaje, prosodia y dificultades para iniciar o sostener conversaciones triviales (small talk)."
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Soy una persona comprensiva.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 2,
+      "enunciado": "A menudo utilizo palabras y frases de películas y televisión en las conversaciones.",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 3,
+      "enunciado": "A menudo me sorprende que los demás me digan que he sido grosero.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 4,
+      "enunciado": "A veces hablo demasiado alto o demasiado bajo y no me doy cuenta.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 5,
+      "enunciado": "Muchas veces no sé cómo actuar en situaciones sociales.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 6,
+      "enunciado": "Puedo 'ponerme en el lugar de otras personas'.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 7,
+      "enunciado": "Me cuesta entender lo que significan algunas frases, como \"tú eres la niña de mis ojos\".",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 8,
+      "enunciado": "Sólo me gusta hablar con personas que comparten mis intereses especiales.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 9,
+      "enunciado": "Me concentro en los detalles más que en la idea general.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 10,
+      "enunciado": "Siempre noto cómo se siente la comida en mi boca. Esto es más importante para mí que su sabor.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 11,
+      "enunciado": "Extraño a mis mejores amigos o familiares cuando estamos separados por mucho tiempo.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 12,
+      "enunciado": "A veces ofendo a los demás al decir lo que pienso, aunque no sea mi intención.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 13,
+      "enunciado": "Sólo me gusta pensar y hablar de algunas cosas que me interesan.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 14,
+      "enunciado": "Prefiero salir a comer a un restaurante solo que con alguien que conozco.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 15,
+      "enunciado": "No puedo imaginar cómo sería ser otra persona.",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 16,
+      "enunciado": "Me han dicho que soy torpe o descoordinado.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 17,
+      "enunciado": "Otros me consideran raro o diferente.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 18,
+      "enunciado": "Entiendo cuando los amigos necesitan ser consolados.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 19,
+      "enunciado": "Soy muy sensible a cómo se siente mi ropa cuando la toco. Para mí es más importante cómo se sienten que cómo se ven.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 20,
+      "enunciado": "Me gusta copiar la forma en que ciertas personas hablan y actúan. Me ayuda a parecer más normal.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 21,
+      "enunciado": "Puede resultarme muy intimidante hablar con más de una persona al mismo tiempo.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 22,
+      "enunciado": "Tengo que \"actuar normal\" para complacer a otras personas y agradarles.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 23,
+      "enunciado": "Normalmente me resulta fácil conocer gente nueva.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 24,
+      "enunciado": "Me confundo mucho cuando alguien me interrumpe cuando estoy hablando de algo que me interesa mucho.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 25,
+      "enunciado": "Me resulta difícil entender cómo se sienten los demás cuando hablamos.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 26,
+      "enunciado": "Me gusta tener una conversación con varias personas, por ejemplo alrededor de la mesa, en la escuela o en el trabajo.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 27,
+      "enunciado": "Tomo las cosas demasiado literalmente, por lo que a menudo me olvido de lo que la gente intenta decir.",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 28,
+      "enunciado": "Es muy difícil para mí entender cuando alguien está avergonzado o celoso.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 29,
+      "enunciado": "Algunas texturas ordinarias que no molestan a otros se sienten muy ofensivas cuando tocan mi piel.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 30,
+      "enunciado": "Me enfado mucho cuando de repente cambia la forma en que me gusta hacer las cosas.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 31,
+      "enunciado": "Nunca quise ni necesité tener lo que otras personas llaman una \"relación íntima\".",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 32,
+      "enunciado": "Me resulta difícil iniciar y detener una conversación. Necesito continuar hasta terminar.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 33,
+      "enunciado": "Hablo con un ritmo normal.",
+      "subescala": "sensory",
+      "invertido": true
+    },
+    {
+      "numero": 34,
+      "enunciado": "El mismo sonido, color o textura puede cambiar repentinamente de muy sensible a muy sordo.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 35,
+      "enunciado": "La frase 'te tengo bajo la piel' me incomoda.",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 36,
+      "enunciado": "A veces, el sonido de una palabra o un ruido agudo puede resultar doloroso para mis oídos.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 37,
+      "enunciado": "Soy un tipo de persona comprensiva.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 38,
+      "enunciado": "No me conecto con los personajes de las películas y no puedo sentir lo que ellos sienten.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 39,
+      "enunciado": "No puedo saber cuando alguien está coqueteando conmigo.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 40,
+      "enunciado": "Puedo ver en mi mente con exacto detalle las cosas que me interesan.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 41,
+      "enunciado": "Mantengo listas de cosas que me interesan, incluso cuando no tienen ninguna utilidad práctica (por ejemplo, estadísticas deportivas, horarios de trenes, fechas del calendario, hechos históricos y fechas).",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 42,
+      "enunciado": "Cuando me siento abrumado por mis sentidos, tengo que aislarme para apagarlos.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 43,
+      "enunciado": "Me gusta hablar de las cosas con mis amigos.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 44,
+      "enunciado": "No puedo decir si alguien está interesado o aburrido con lo que estoy diciendo.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 45,
+      "enunciado": "Puede resultar muy difícil leer los movimientos de la cara, las manos y el cuerpo de una persona cuando habla.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 46,
+      "enunciado": "Lo mismo (como la ropa o la temperatura) puede parecerme muy diferente en distintos momentos.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 47,
+      "enunciado": "Me siento muy cómodo teniendo citas o estando en situaciones sociales con otras personas.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 48,
+      "enunciado": "Intento ser lo más útil posible cuando otras personas me cuentan sus problemas personales.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 49,
+      "enunciado": "Me han dicho que tengo una voz inusual (por ejemplo, plana, monótona, infantil o aguda).",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 50,
+      "enunciado": "A veces un pensamiento o un tema se me queda grabado en la mente y tengo que hablar de ello, aunque a nadie le interese.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 51,
+      "enunciado": "Hago ciertas cosas con las manos una y otra vez (como aletear, hacer girar palos o cuerdas, agitar cosas junto a los ojos).",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 52,
+      "enunciado": "Nunca me ha interesado lo que la mayoría de las personas que conozco consideran interesante.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 53,
+      "enunciado": "Se me considera un tipo de persona compasiva.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 54,
+      "enunciado": "Me llevo bien con otras personas siguiendo una serie de reglas específicas que me ayudan a parecer normal.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 55,
+      "enunciado": "Es muy difícil para mí trabajar y desenvolverme en grupos.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 56,
+      "enunciado": "Cuando hablo con alguien, es difícil cambiar de tema. Si la otra persona lo hace, puedo enojarme y confundirme mucho.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 57,
+      "enunciado": "A veces tengo que taparme los oídos para bloquear ruidos dolorosos (como las aspiradoras o la gente que habla demasiado o en voz muy alta).",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 58,
+      "enunciado": "Puedo charlar y tener pequeñas conversaciones con la gente.",
+      "subescala": "language",
+      "invertido": true
+    },
+    {
+      "numero": 59,
+      "enunciado": "A veces las cosas que deberían ser dolorosas no lo son (por ejemplo, cuando me lastimo o me quemo la mano con la estufa).",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 60,
+      "enunciado": "Cuando hablo con alguien, me cuesta saber cuándo es mi turno de hablar o de escuchar.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 61,
+      "enunciado": "Quienes mejor me conocen me consideran un solitario.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 62,
+      "enunciado": "Normalmente hablo en un tono normal.",
+      "subescala": "sensory",
+      "invertido": true
+    },
+    {
+      "numero": 63,
+      "enunciado": "Me gusta que las cosas sean exactamente iguales día tras día y hasta los pequeños cambios en mis rutinas me molestan.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 64,
+      "enunciado": "Cómo hacer amigos y socializar es un misterio para mí.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 65,
+      "enunciado": "Me calma dar vueltas o mecerme en una silla cuando me siento estresado.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 66,
+      "enunciado": "La frase \"lleva el corazón en la manga\" no tiene sentido para mí.",
+      "subescala": "language",
+      "invertido": false
+    },
+    {
+      "numero": 67,
+      "enunciado": "Si estoy en un lugar donde hay muchos olores, texturas que sentir, ruidos o luces brillantes, me siento ansioso o asustado.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 68,
+      "enunciado": "Puedo darme cuenta cuando alguien dice una cosa pero quiere decir otra.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 69,
+      "enunciado": "Me gusta estar solo tanto como puedo.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 70,
+      "enunciado": "Mantengo mis pensamientos apilados en mi memoria como si estuvieran en tarjetas de archivo, y selecciono los que necesito mirando entre la pila y encontrando el correcto (u otra forma única).",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 71,
+      "enunciado": "El mismo sonido a veces parece muy fuerte o muy suave, aunque sé que no ha cambiado.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 72,
+      "enunciado": "Disfruto pasar tiempo comiendo y hablando con mi familia y amigos.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 73,
+      "enunciado": "No tolero cosas que no me gustan (como olores, texturas, sonidos o colores).",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 74,
+      "enunciado": "No me gusta que me abracen ni me carguen.",
+      "subescala": "sensory",
+      "invertido": false
+    },
+    {
+      "numero": 75,
+      "enunciado": "Cuando voy a algún lugar, tengo que seguir una ruta familiar o puedo sentirme muy confundido y molesto.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 76,
+      "enunciado": "Es difícil entender qué esperan los demás de mí.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 77,
+      "enunciado": "Me gusta tener amigos cercanos.",
+      "subescala": "social",
+      "invertido": true
+    },
+    {
+      "numero": 78,
+      "enunciado": "La gente me dice que doy demasiados detalles.",
+      "subescala": "interests",
+      "invertido": false
+    },
+    {
+      "numero": 79,
+      "enunciado": "A menudo me dicen que hago preguntas embarazosas.",
+      "subescala": "social",
+      "invertido": false
+    },
+    {
+      "numero": 80,
+      "enunciado": "Tiendo a señalar los errores de otras personas.",
+      "subescala": "social",
+      "invertido": false
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 65,
+    "cortes": {
+      "general": 65
+    },
+    "niveles": [
+      {
+        "positive": true,
+        "rangeLabel": "≥ 65 puntos (punto de corte clínico)",
+        "name": "Consistente con un perfil dentro del espectro autista",
+        "interpretation": "Consistente con un perfil dentro del espectro autista. En el estudio de validación original mostró una sensibilidad del 97 % y una especificidad del 100 % frente a controles neurotípicos (en muestras clínicas con comorbilidades como ansiedad social o TDAH, la especificidad suele ser menor)."
+      },
+      {
+        "positive": false,
+        "rangeLabel": "< 65 puntos",
+        "name": "Baja probabilidad de TEA",
+        "interpretation": "Baja probabilidad de cumplir criterios clínicos de Trastorno del Espectro Autista (TEA)."
+      }
+    ]
+  },
+  "configuracion": {}
+}

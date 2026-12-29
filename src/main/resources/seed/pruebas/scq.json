@@ -1,0 +1,918 @@
+{
+  "id": "scq-v1",
+  "pruebaId": "scq",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/scq",
+  "shortName": "SCQ",
+  "sidebarLabel": "Comunicación social (Forma A y B)",
+  "title": "Cuestionario de Comunicación Social (SCQ)",
+  "subtitle": "Protocolo de aplicación — Forma A (Toda la Vida) y Forma B (Seguimiento últimos 3 meses)",
+  "description": "Cribado de comunicación e interacción social recíproca con filtro verbal dinámico (ítem 1) y módulo de seguimiento trimestral.",
+  "ageLabel": "Desde los 4 años (sin deficiencia intelectual grave)",
+  "ageRange": {
+    "min": 4,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "40 ítems (Sí / No)",
+    "Formas A y B",
+    "Corte ≥ 15"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 4 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 4
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 4 años."
+      }
+    },
+    {
+      "id": "scq-bloqueo-discapacidad",
+      "tipo": "elegibilidad",
+      "descripcion": "Bloqueo si hay discapacidad intelectual severa/profunda",
+      "si": {
+        "campo": "hasDisability",
+        "op": "==",
+        "valor": "Sí"
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "El SCQ solo puede aplicarse si el paciente no posee deficiencia intelectual grave (requiere edad mental superior a 2 años)."
+      }
+    },
+    {
+      "id": "scq-salto-item-1",
+      "tipo": "saltoItem",
+      "descripcion": "Si el ítem 1 es NO, saltar ítems 2 al 7 y continuar en el ítem 8",
+      "si": {
+        "campo": "respuestas.1",
+        "op": "==",
+        "valor": 0
+      },
+      "entonces": {
+        "omitirItems": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "irAItem": 8
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Sí"
+    },
+    {
+      "valor": 0,
+      "etiqueta": "No"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "IS",
+      "nombre": "Interacción Social Recíproca",
+      "descripcion": null
+    },
+    {
+      "codigo": "COM",
+      "nombre": "Comunicación",
+      "descripcion": null
+    },
+    {
+      "codigo": "CRR",
+      "nombre": "Conductas Restringidas, Repetitivas y Estereotipadas",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "¿Es capaz de hablar usando frases u oraciones cortas? (Si responde NO, pase al ítem 8)",
+      "subescala": "FIL",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": null
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "¿Puede mantener una conversación de ida y vuelta con usted que implique tomar turnos o continuar sobre lo que usted dijo?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "¿Ha utilizado alguna vez frases raras o repetido exactamente las mismas palabras una y otra vez (ecolalia diferida/guiones)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "¿Ha hecho alguna vez preguntas o comentarios socialmente inapropiados (p. ej., preguntas indiscretas o comentarios sin tacto)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "¿Ha confundido alguna vez los pronombres personales, diciendo «tú» o «él/ella» cuando quería decir «yo»?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "¿Ha utilizado alguna vez palabras que parecía haber inventado o creado por sí mismo/a, o expresado cosas de forma rara o indirecta?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "¿Ha dicho alguna vez lo mismo una y otra vez exactamente de la misma manera, o insistido en que usted dijera las mismas palabras?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "¿Ha tenido alguna vez cosas que parecía tener que hacer de una manera o en un orden muy particular, o rituales que le obligaba a seguir?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "¿Su expresión facial ha parecido generalmente apropiada a la situación concreta en la que se encontraba?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "¿Ha utilizado alguna vez su mano como si fuera una herramienta o como si formara parte de su propio cuerpo (p. ej., señalando con su dedo o poniéndola sobre un objeto)?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "¿Ha tenido alguna vez intereses que le preocuparan o absorbieran tanto que parecieran inusuales para otras personas (p. ej., trenes, dinosaurios, fechas, horarios)?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "¿Ha parecido alguna vez más interesado/a en partes de un juguete o de un objeto (p. ej., hacer girar las ruedas de un coche) que en utilizar el objeto para lo que sirve?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "¿Ha tenido alguna vez intereses especiales que fueran normales para su edad y grupo, pero que parecieran inusuales por su intensidad?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "¿Ha parecido alguna vez extraordinariamente interesado/a en la vista, el tacto, el sonido, el sabor o el olor de cosas o personas?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "¿Ha tenido alguna vez manierismos o formas extrañas de mover las manos o los dedos (como aletear o mover los dedos delante de los ojos)?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "¿Ha tenido alguna vez movimientos complicados de todo el cuerpo, como dar vueltas sobre sí mismo, saltar repetidamente arriba y abajo o balancearse?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "¿Se ha hecho alguna vez daño a sí mismo/a deliberadamente, como morderse el brazo o golpearse la cabeza?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "¿Ha tenido alguna vez algún objeto (aparte de un peluche o mantita) que tuviera que llevar consigo a todas partes?",
+      "subescala": "CRR",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "¿Tiene algún amigo/a íntimo/a o mejor amigo/a en particular?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿conversaba con usted solo para ser amable o por el placer de charlar (sin pedir nada)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿imitaba espontáneamente a usted o a otras personas en sus acciones (como pasar la aspiradora, trabajar o arreglar cosas)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿señalaba espontáneamente las cosas que estaban a su alrededor solo para mostrárselas (no porque las quisiera)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿utilizaba gestos (además de señalar o tirar de su mano) para hacerle saber lo que quería?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿movía la cabeza de arriba abajo para decir «sí»?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿movía la cabeza de un lado a otro para decir «no»?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿le miraba directamente a la cara cuando hacía cosas con usted o hablaba con usted?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿sonreía cuando alguien le sonreía?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿le mostraba cosas que le interesaban para llamar su atención?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿se ofrecía a compartir cosas con usted (aparte de comida)?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿parecía querer que usted disfrutara con él/ella de su alegría o entusiasmo?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿intentaba consolarle si usted estaba triste o se había hecho daño?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Cuando tenía entre 4 y 5 años, si quería algo o necesitaba ayuda, ¿le miraba y hacía gestos o sonidos para llamar su atención?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿mostraba una variedad normal de expresiones faciales?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿intentaba espontáneamente copiar o unirse a juegos sociales de grupo (como el corro, las palmas o juegos infantiles)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿jugaba a juegos de imaginación o simulación (fingir ser otra persona, animal o personaje)?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿parecía interesado/a en otros niños/as de su misma edad que no conocía?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿respondía positivamente cuando otro niño/a se le acercaba?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Cuando tenía entre 4 y 5 años, si usted entraba en la habitación y empezaba a hablarle sin llamarle por su nombre, ¿levantaba la vista y le miraba?",
+      "subescala": "COM",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿participaba en juegos imaginativos con otros niños/as de manera que ambos entendieran lo que el otro fingía?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Cuando tenía entre 4 y 5 años, ¿jugaba cooperativamente en juegos que requerían participar en grupo (como al escondite o juegos de pelota)?",
+      "subescala": "IS",
+      "variante": "A",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 1,
+      "enunciado": "¿Es capaz de hablar usando frases u oraciones cortas?",
+      "subescala": "FIL",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": null
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "¿Tiene conversaciones con él o con ella, en la que participen ambos y se vayan turnando o vayan construyendo sobre lo ya dicho?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "¿Usa algunas veces frases raras o dice la misma cosa una y otra vez y casi exactamente de la misma manera, ya sean frases que ha oído a otras personas o frases que se inventa?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "¿Hace en ocasiones preguntas o afirmaciones socialmente inconvenientes, tales como preguntas indiscretas o comentarios personales en momentos inoportunos?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "¿Confunde a veces los pronombres diciendo, por ejemplo, «tú» o «ella» en lugar de «yo»?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "¿Usa alguna vez palabras que ha inventado, expresa algunas cosas de una manera rara o indirecta o usa formas metafóricas para referirse a las cosas, como por ejemplo, decir «lluvia caliente» en lugar de «vapor»?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "¿Dice en ocasiones la misma cosa una y otra vez y exactamente de la misma manera o insiste para que usted diga las mismas cosas una y otra vez?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "¿Insiste alguna vez en hacer ciertas cosas de una manera o en un orden muy particular o hay determinados «rituales» que pretende que usted respete?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "¿Piensa usted que por lo general su expresión facial se puede considerar adecuada a la situación del momento?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "¿Usa alguna vez la mano de usted como una herramienta o como si fuera parte de su propio cuerpo, por ejemplo, apuntando con su dedo o poniendo la mano de usted en el tirador de la puerta para lograr que la abriese?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "¿Muestra alguna vez interés por ciertas cosas que le preocupan mucho y que a otras personas les parecen extraños, por ejemplo, semáforos, tuberías de desagüe u horarios de transporte?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "¿Se interesa algunas veces más en las piezas de un juguete o de un objeto (por ejemplo, dar vueltas a las ruedas de un coche), que en usar el objeto de acuerdo a su finalidad?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "¿Muestra un interés especial por algún tema (por ejemplo, trenes, dinosaurios, etc.) que, aun siendo normal a su edad y en su ambiente, parece fuera de lo normal por su intensidad?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "¿Muestra a veces un interés excepcional por la vista, el tacto, el sonido, el sabor o el olor de las cosas o las personas?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "¿Realiza en ocasiones gestos o movimientos extraños con las manos o los dedos, como agitar o mover sus dedos delante de sus ojos?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "¿Realiza en ocasiones movimientos complicados de su cuerpo, como dar vueltas, retorcerse o dar saltos repetidos en el sitio?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "¿Se hace daño a propósito alguna vez, por ejemplo, mordiéndose un brazo o golpeándose la cabeza?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "¿Tiene algún objeto que necesita llevar consigo, aparte de un muñeco o una manta?",
+      "subescala": "CRR",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 1
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "¿Tiene un amigo íntimo o alguna amistad en particular?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "¿Habla con usted alguna vez sólo para ser simpático y amable y no para conseguir algo?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "¿Imita alguna vez espontáneamente a otras personas o lo que hacen (como pasar la aspiradora, cocinar o arreglar cosas)?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "¿Señala alguna vez espontáneamente las cosas que ve sólo para mostrárselas a usted y no porque quiera obtenerlas?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "¿Hace alguna vez gestos para indicarle lo que quiere, aparte de señalar el objeto o tirarle a usted de la mano?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "¿Asiente con la cabeza para decir sí?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "¿Niega con la cabeza para decir no?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Al hablarle o hacer algo con usted, ¿suele mirarle directamente a la cara?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "¿Devuelve la sonrisa cuando alguien le sonríe?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "¿Le muestra a usted alguna vez cosas que le interesan a fin de captar su atención?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "¿Se ofrece alguna vez a compartir cosas con usted, aparte de alimentos?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "En su opinión, ¿quiere alguna vez que usted participe en sus juegos?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "¿Intenta alguna vez consolarle si ve que usted está triste o se ha hecho daño?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Cuando quiere algo o busca ayuda, ¿le mira y hace gestos con sonidos o palabras para captar su atención?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "¿Muestra una variedad normal de expresiones faciales?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "¿Alguna vez se une a juegos de grupos y trata de imitar las acciones y juegos sociales que se están haciendo (tales como recitar canciones infantiles, seguir una serie de movimientos...)?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "¿Juega a disfrazarse, a simular que es otra persona o a juegos de ficción en general?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "¿Muestra interés por niños de su edad a los que no conoce?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "¿Responde positivamente cuando se le acerca otro niño?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Si usted entra en un cuarto y empieza a hablarle sin decir su nombre, ¿por lo general levanta la vista y le presta atención?",
+      "subescala": "COM",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "¿Participa alguna vez con otros niños en juegos de ficción, de tal manera que quede claro que unos y otros comprenden en qué consiste el juego?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "¿Participa activamente en juegos que requieren colaborar con otros niños en grupo, como jugar al escondite o a la pelota?",
+      "subescala": "IS",
+      "variante": "B",
+      "metadata": {
+        "riskAnswer": 0
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 15,
+    "cortes": {
+      "standard": 15,
+      "specific": 22
+    },
+    "niveles": [
+      {
+        "min": 0,
+        "max": 10,
+        "rangeLabel": "0 a 10 puntos",
+        "name": "Rango no clínico (Negativo)",
+        "interpretation": "Baja probabilidad de Trastorno del Espectro Autista. Evaluar otras hipótesis clínicas si persiste motivo de consulta.",
+        "tone": "none",
+        "positive": false
+      },
+      {
+        "min": 11,
+        "max": 14,
+        "rangeLabel": "11 a 14 puntos (Subumbral Clínico)",
+        "name": "Zona de precaución / Sensibilidad ampliada",
+        "interpretation": "Aunque inferior al corte clásico (15), la literatura clínica recomienda vigilancia en niños menores de 6 años, perfiles con alta capacidad intelectual o fenotipo femenino con camuflaje social.",
+        "tone": "caution",
+        "positive": false
+      },
+      {
+        "min": 15,
+        "max": 21,
+        "rangeLabel": "15 puntos o más (Corte Estándar)",
+        "name": "Cribaje positivo (Riesgo significativo TEA)",
+        "interpretation": "Punto de corte oficial (Rutter et al.). Indica alta probabilidad de rasgos compatibles con TEA y justifica evaluación diagnóstica especializada (ADOS-2 y entrevista ADI-R).",
+        "tone": "positive",
+        "positive": true
+      },
+      {
+        "min": 22,
+        "max": 39,
+        "rangeLabel": "22 puntos o más",
+        "name": "Cribado altamente específico",
+        "interpretation": "Fuerte especificidad para diferenciar el Trastorno Autista de otros trastornos del desarrollo o del lenguaje. Supera el punto de corte estándar (≥ 15) y justifica evaluación diagnóstica especializada (ADOS-2 y ADI-R).",
+        "tone": "specific",
+        "positive": true
+      }
+    ]
+  },
+  "configuracion": {
+    "formMeta": {
+      "A": {
+        "id": "A",
+        "shortTitle": "Forma A · Toda la Vida",
+        "title": "Preguntas Forma A — Toda la Vida",
+        "subtitle": "Historia de vida desde los 4–5 años hasta los últimos 3 meses",
+        "instructions": "Responda «Sí» o «No» según si el comportamiento ha estado presente en algún momento de su vida (ítems 2 al 19) o específicamente entre los 4 y 5 años de edad (ítems 20 al 40)."
+      },
+      "B": {
+        "id": "B",
+        "shortTitle": "Forma B · Último trimestre",
+        "title": "Preguntas Forma B — Seguimiento (Últimos 3 meses)",
+        "subtitle": "Situación actual en el último trimestre",
+        "instructions": "Prueba de seguimiento acerca de los últimos 3 meses. Responda «Sí» o «No» pensando únicamente en la conducta observada durante el último trimestre."
+      }
+    },
+    "disabilityOptions": [
+      "No",
+      "Sí"
+    ],
+    "relationshipOptions": [
+      "Madre",
+      "Padre",
+      "Abuelo/a",
+      "Tutor/a legal",
+      "Cuidador/a",
+      "Docente / Profesional",
+      "Otro familiar"
+    ],
+    "answerLabels": {
+      "0": "No",
+      "1": "Sí"
+    },
+    "formBAlertRules": [
+      {
+        "riskAnswer": 1,
+        "directionLabel": "Puntúan 1 con \"SÍ\" (0 con \"No\")",
+        "itemsLabel": "3, 4, 5, 6, 7, 8 y 10, 11, 12, 13, 14, 15, 16, 17, 18",
+        "clinicalMeaning": "Presencia actual de conductas atípicas, anomalías verbales, rituales, intereses restringidos o estereotipias."
+      },
+      {
+        "riskAnswer": 0,
+        "directionLabel": "Puntúan 1 con \"NO\" (0 con \"Sí\")",
+        "itemsLabel": "2, 9 y del 19 al 40",
+        "clinicalMeaning": "Ausencia o déficit actual en reciprocidad social, gestos, mirada, atención conjunta, empatía o juego compartido."
+      }
+    ]
+  }
+}

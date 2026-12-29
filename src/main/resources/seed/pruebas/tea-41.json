@@ -1,0 +1,625 @@
+{
+  "id": "tea-41-v1",
+  "pruebaId": "tea-41",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/tea-41",
+  "shortName": "TEA 41 ítems",
+  "sidebarLabel": "Cuestionario exploratorio adultos",
+  "title": "Cuestionario Exploratorio de Rasgos del Espectro Autista en Adultos (41 ítems)",
+  "subtitle": "Protocolo en 4 partes con subescalas, camuflaje social, antecedentes en la infancia e impacto funcional",
+  "description": "Autorreporte exploratorio de 41 ítems organizado en cuatro partes (Likert 0–3 y antecedentes Sí/No en infancia).",
+  "ageLabel": "Adultos (18+ años)",
+  "ageRange": {
+    "min": 18,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "41 ítems",
+    "4 partes",
+    "Parte I: 0–90"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 18 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 18
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 18 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 0,
+      "etiqueta": "Totalmente en desacuerdo",
+      "descripcion": "Código: 0"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Algo en desacuerdo",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Algo de acuerdo",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Totalmente de acuerdo",
+      "descripcion": "Código: 3"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "comunicacion",
+      "nombre": "1. Comunicación Social y Pragmática",
+      "descripcion": null
+    },
+    {
+      "codigo": "sensorial",
+      "nombre": "2. Procesamiento Sensorial",
+      "descripcion": null
+    },
+    {
+      "codigo": "rigidez",
+      "nombre": "3. Rigidez, Rutinas y Autorregulación Motora",
+      "descripcion": null
+    },
+    {
+      "codigo": "intereses",
+      "nombre": "4. Intereses Profundos y Atención al Detalle",
+      "descripcion": null
+    },
+    {
+      "codigo": "camuflaje",
+      "nombre": "Parte II. Camuflaje Social (Masking)",
+      "descripcion": null
+    },
+    {
+      "codigo": "infancia",
+      "nombre": "Parte III. Antecedentes en la Infancia (Criterio C)",
+      "descripcion": null
+    },
+    {
+      "codigo": "impacto",
+      "nombre": "Parte IV. Impacto Funcional y Fatiga (Criterio D)",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "En una conversación en grupo, muchas veces no encuentras el momento adecuado para empezar a hablar.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Te das cuenta de cómo se siente alguien por lo que realmente dice, más que por su cara o su tono de voz.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Te han dicho que tu expresión o tu tono no coincidían con lo que sentías.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Tomas las cosas de forma literal y solo después te das cuenta de que era una broma o una indirecta.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Te cuesta darte cuenta de cuándo alguien perdió el interés en lo que estás diciendo.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Mantener el contacto visual mientras escuchas te exige un esfuerzo consciente.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Te han dicho que diste una impresión brusca o grosera cuando solo estabas yendo al grano.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Te cuesta más mantener una conversación normal, de ida y vuelta, que hablar de un tema que conoces bien.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Las reglas no escritas — qué tan cerca pararte, cuánto tiempo hablar, cuándo irte — son cosas que has tenido que descifrar de forma consciente.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Te resulta mucho más fácil mantener una amistad en torno a una actividad compartida que solo con mantenerte en contacto.",
+      "subescala": "comunicacion",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Hay sonidos cotidianos — alguien masticando, el tictac de un reloj, un ventilador — que de verdad te cuesta tolerar.",
+      "subescala": "sensorial",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Notas el zumbido de luces o aparatos que otras personas te dicen que no escuchan.",
+      "subescala": "sensorial",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Ciertas telas, costuras o etiquetas te molestan tanto que evitas la ropa que las tiene.",
+      "subescala": "sensorial",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Olores fuertes que otras personas apenas notan pueden hacerte sentir mal.",
+      "subescala": "sensorial",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "En un lugar con mucha luz, mucho ruido o mucha gente, llega un momento en que tienes que salir de ahí.",
+      "subescala": "sensorial",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Tienes una forma fija de hacer las cosas de todos los días y te molesta hacerlas en otro orden.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Cuando un plan cambia de último momento, te toma un rato poder pensar en otra cosa.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Comes lo mismo, o usas el mismo tipo de ropa, mucho más seguido que las personas a tu alrededor.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Antes de un evento quieres saber todo el plan por adelantado — dónde, con quién y cuánto va a durar.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Tomar otra ruta, o que una tienda cambie las cosas de lugar, te descoloca más de lo que parece descolocar a otras personas.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Te meces, rebotas o caminas de un lado a otro sin haberlo decidido.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Casi siempre estás jugueteando con algo, retorciéndolo o haciéndole clic.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Repites palabras, frases o sonidos para ti por cómo se siente decirlos.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Cuando te emocionas o te abrumas, tus manos o tu cuerpo se mueven de formas que no controlas del todo.",
+      "subescala": "rigidez",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "Hay temas que has investigado mucho más allá de cualquier uso práctico.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Notas patrones, números o pequeñas inconsistencias que a otras personas se les pasan por completo.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Cuando algo te interesa, puedes pasar horas con eso sin necesitar un descanso.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Te han dicho que hablaste de algo que te interesa por más tiempo del que la otra persona quería.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "Organizas o clasificas cosas — archivos, colecciones, listas — con más detalle del que realmente hace falta.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "Que te interrumpan cuando tienes toda tu atención puesta en algo te frustra mucho más de lo que parece frustrar a otras personas.",
+      "subescala": "intereses",
+      "modulo": "I",
+      "metadata": {
+        "part": "I",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "Tienes temas y preguntas preparados que usas para sobrellevar las reuniones sociales.",
+      "subescala": "camuflaje",
+      "modulo": "II",
+      "metadata": {
+        "part": "II",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Mientras hablas, vigilas tu propia cara y tu voz para comprobar que se vean bien.",
+      "subescala": "camuflaje",
+      "modulo": "II",
+      "metadata": {
+        "part": "II",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Mantener la versión de ti que ven los demás te cuesta un esfuerzo real.",
+      "subescala": "camuflaje",
+      "modulo": "II",
+      "metadata": {
+        "part": "II",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "En tu infancia, ¿había un tema del que hablabas mucho más de lo que otros niños hablaban de cualquier cosa?",
+      "subescala": "infancia",
+      "modulo": "III",
+      "opciones": [
+        {
+          "valor": 0,
+          "etiqueta": "No"
+        },
+        {
+          "valor": 2,
+          "etiqueta": "No sé"
+        },
+        {
+          "valor": 1,
+          "etiqueta": "Sí"
+        }
+      ],
+      "metadata": {
+        "part": "III",
+        "responseType": "boolean"
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "En tu infancia, ¿te costaba unirte a otros niños a menos que alguien te incluyera?",
+      "subescala": "infancia",
+      "modulo": "III",
+      "opciones": [
+        {
+          "valor": 0,
+          "etiqueta": "No"
+        },
+        {
+          "valor": 2,
+          "etiqueta": "No sé"
+        },
+        {
+          "valor": 1,
+          "etiqueta": "Sí"
+        }
+      ],
+      "metadata": {
+        "part": "III",
+        "responseType": "boolean"
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "En tu infancia, ¿ciertas prendas, comidas, sonidos o texturas te causaban un malestar real?",
+      "subescala": "infancia",
+      "modulo": "III",
+      "opciones": [
+        {
+          "valor": 0,
+          "etiqueta": "No"
+        },
+        {
+          "valor": 2,
+          "etiqueta": "No sé"
+        },
+        {
+          "valor": 1,
+          "etiqueta": "Sí"
+        }
+      ],
+      "metadata": {
+        "part": "III",
+        "responseType": "boolean"
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Necesitar el resto del día para recuperarte después de estar con gente.",
+      "subescala": "impacto",
+      "modulo": "IV",
+      "metadata": {
+        "part": "IV",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Evitar lugares, eventos u oportunidades por cómo te vas a sentir en ellos.",
+      "subescala": "impacto",
+      "modulo": "IV",
+      "metadata": {
+        "part": "IV",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "Malentendidos con otras personas que causan problemas en el trabajo, en tus estudios o en casa.",
+      "subescala": "impacto",
+      "modulo": "IV",
+      "metadata": {
+        "part": "IV",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Un cambio inesperado en tu día que desajusta todo lo demás.",
+      "subescala": "impacto",
+      "modulo": "IV",
+      "metadata": {
+        "part": "IV",
+        "responseType": "likert"
+      }
+    },
+    {
+      "numero": 41,
+      "enunciado": "Exigencias normales — trabajo, trámites, mensajes — que te desgastan más de lo que parecen desgastar a otras personas.",
+      "subescala": "impacto",
+      "modulo": "IV",
+      "metadata": {
+        "part": "IV",
+        "responseType": "likert"
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": [
+      {
+        "min": 0,
+        "max": 32,
+        "rangeLabel": "0 – 32 puntos",
+        "name": "Rasgos mínimos o rango neurotípico",
+        "interpretation": "Baja presencia de características asociadas al espectro autista. No se evidencian indicadores significativos en el autorreporte.",
+        "tone": "low"
+      },
+      {
+        "min": 33,
+        "max": 53,
+        "rangeLabel": "33 – 53 puntos",
+        "name": "Rasgos moderados / zona límite",
+        "interpretation": "Presencia moderada de rasgos sociales, sensoriales o de rigidez cognitiva (fenotipo ampliado o perfil subclínico). Amerita exploración clínica diferencial (ansiedad social, TDAH, altas capacidades).",
+        "tone": "moderate"
+      },
+      {
+        "min": 54,
+        "max": 90,
+        "rangeLabel": "54 – 90 puntos",
+        "name": "Alta presencia de rasgos de TEA",
+        "interpretation": "Elevada concordancia con sintomatología del espectro autista en adultos sin discapacidad intelectual. Se recomienda complementar con evaluación diagnóstica estandarizada (ADOS-2 Módulo 4 / ADI-R).",
+        "tone": "high"
+      }
+    ]
+  },
+  "configuracion": {
+    "parts": {
+      "I": {
+        "id": "I",
+        "title": "Parte I. Cómo eres en general",
+        "description": "Marque la opción que mejor describa su experiencia habitual: 0 = Totalmente en desacuerdo · 1 = Algo en desacuerdo · 2 = Algo de acuerdo · 3 = Totalmente de acuerdo.",
+        "responseType": "likert"
+      },
+      "II": {
+        "id": "II",
+        "title": "Parte II. Encajar / Camuflaje social",
+        "description": "Valore con la misma escala de acuerdo (0 a 3) las estrategias y el esfuerzo que implica adaptarse socialmente.",
+        "responseType": "likert"
+      },
+      "III": {
+        "id": "III",
+        "title": "Parte III. En tu infancia",
+        "description": "Responda «No», «No sé» o «Sí» recordando cómo era usted durante la infancia. Solo la respuesta «Sí» suma 1 punto.",
+        "responseType": "boolean"
+      },
+      "IV": {
+        "id": "IV",
+        "title": "Parte IV. Lo que te cuesta",
+        "description": "Valore de 0 (Totalmente en desacuerdo) a 3 (Totalmente de acuerdo) el impacto y desgaste en su vida cotidiana.",
+        "responseType": "likert"
+      }
+    },
+    "booleanOptions": [
+      {
+        "valor": 0,
+        "etiqueta": "No"
+      },
+      {
+        "valor": 2,
+        "etiqueta": "No sé"
+      },
+      {
+        "valor": 1,
+        "etiqueta": "Sí"
+      }
+    ]
+  }
+}

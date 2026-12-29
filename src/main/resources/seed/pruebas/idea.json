@@ -1,0 +1,394 @@
+{
+  "id": "idea-v1",
+  "pruebaId": "idea",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/idea",
+  "shortName": "I.D.E.A.",
+  "sidebarLabel": "Inventario del Espectro Autista",
+  "title": "Inventario del Espectro Autista (I.D.E.A.)",
+  "subtitle": "Protocolo de evaluación de las 12 dimensiones · Ángel Rivière",
+  "description": "Valoración clínica de dimensiones del desarrollo social, comunicación, flexibilidad y simbolización.",
+  "ageLabel": "Niños 5–11 · Adolescentes 11–17 · Adultos 18+",
+  "ageRange": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "12 dimensiones",
+    "4 áreas",
+    "Puntaje total 0–96"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 5 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 5
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 5 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 0,
+      "etiqueta": "Sin alteración cualitativa",
+      "descripcion": "Código: 0"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Intermedio entre 0 y 2",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Afectación leve",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Intermedio entre 2 y 4",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Afectación moderada",
+      "descripcion": "Código: 4"
+    },
+    {
+      "valor": 5,
+      "etiqueta": "Intermedio entre 4 y 6",
+      "descripcion": "Código: 5"
+    },
+    {
+      "valor": 6,
+      "etiqueta": "Afectación severa",
+      "descripcion": "Código: 6"
+    },
+    {
+      "valor": 7,
+      "etiqueta": "Intermedio entre 6 y 8",
+      "descripcion": "Código: 7"
+    },
+    {
+      "valor": 8,
+      "etiqueta": "Afectación máxima",
+      "descripcion": "Código: 8"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "social",
+      "nombre": "Desarrollo social",
+      "descripcion": "Evalúa la calidad de las relaciones intersubjetivas, la capacidad de referencia conjunta y la atribución de estados mentales."
+    },
+    {
+      "codigo": "communication",
+      "nombre": "Comunicación y lenguaje",
+      "descripcion": "Evalúa la intencionalidad comunicativa, la capacidad expresiva y la comprensión del lenguaje verbal y no verbal."
+    },
+    {
+      "codigo": "flexibility",
+      "nombre": "Anticipación y flexibilidad",
+      "descripcion": "Evalúa la capacidad de prever sucesos futuros, la rigidez conductual/mental y la regulación de la propia actividad."
+    },
+    {
+      "codigo": "symbolization",
+      "nombre": "Simbolización",
+      "descripcion": "Evalúa el juego simbólico, la capacidad de imitación y los mecanismos de suspensión semiótica."
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Relación social",
+      "subescala": "social",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Busca consuelo en sus padres cuando se golpea o se asusta, o parece ignorar la presencia de otros niños en el parque? • ¿Interactúa con adultos únicamente cuando necesita alcanzar un objeto o pedir comida (uso instrumental)?",
+          "adolescent": "• ¿Establece amistades recíprocas con compañeros de su edad o prefiere aislarse durante los recreos? • ¿Su acercamiento a los demás resulta torpe, unilateral o demasiado invasivo sin captar señales de incomodidad?",
+          "adult": "• ¿Mantiene vínculos de amistad o pareja sostenidos por intereses compartidos o por apoyo mutuo? • ¿Siente que las interacciones sociales cotidianas le exigen un esfuerzo consciente agotador o prefiere evitarlas?"
+        },
+        "criteria": {
+          "0": "Sin alteración cualitativa en la relación social.",
+          "2": "Motivación definida de relacionarse con iguales, pero falta de empatía/comprensión sutil.",
+          "4": "Relaciones infrecuentes, inducidas y externas con iguales.",
+          "6": "Incapacidad de relación. Vínculo sólo con adultos; ignora pares.",
+          "8": "Aislamiento completo. No apego a personas específicas."
+        }
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Capacidades de referencia conjunta",
+      "subescala": "social",
+      "metadata": {
+        "questions": {
+          "child": "• Cuando usted señala un avión o un juguete nuevo al otro lado de la sala, ¿sigue con la mirada hacia donde usted apunta? • ¿Le trae juguetes o dibujos simplemente para mostrárselos y compartir su alegría sin pedir nada a cambio?",
+          "adolescent": "• ¿Comparte espontáneamente sus logros, anécdotas o gustos con su familia o amigos buscando su opinión? • En una conversación grupal, ¿mantiene el foco de atención compartido sobre el tema que todos están comentando?",
+          "adult": "• ¿Le cuesta detectar qué información es relevante compartir con su interlocutor o qué nivel de interés muestra el otro? • ¿Tiende a centrarse exclusivamente en su propio punto de vista sin integrar la perspectiva compartida del grupo?"
+        },
+        "criteria": {
+          "0": "Capacidades de referencia conjunta acordes al desarrollo.",
+          "2": "Pautas establecidas de atención y acción conjunta, pero sutilmente limitadas en reciprocidad.",
+          "4": "Empleo de miradas de referencia conjunta en situaciones dirigidas, pero no abiertas.",
+          "6": "Acciones conjuntas simples (ej. devolver pelota), sin miradas significativas de referencia.",
+          "8": "Ausencia completa de acciones conjuntas o interés por las otras personas y sus acciones."
+        }
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Capacidades intersubjetivas y mentalistas",
+      "subescala": "social",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Reconoce cuando mamá o papá están tristes o enojados por su expresión facial? • ¿Muestra intención de engañar en juegos simples (escondite) o interpreta todo literalmente?",
+          "adolescent": "• ¿Comprende sarcasmos, bromas, ironías o dobles intenciones en las conversaciones con sus compañeros? • ¿Le cuesta anticipar cómo se sentirá otra persona antes de hacer un comentario directo o brusco?",
+          "adult": "• ¿Tiene dificultad para inferir intenciones ocultas, subtextos laborales/familiares o estados emocionales complejos en otros? • «En una reunión social, ¿cómo identificas que alguien está molesto o incómodo si no lo dice con palabras?»"
+        },
+        "criteria": {
+          "0": "Capacidades intersubjetivas y mentalistas conservadas.",
+          "2": "Conciencia explícita de que otras personas tienen mente, pero lenta, simple o poco fluida.",
+          "4": "Indicios de intersubjetividad secundaria, pero sin atribución explícita de estados mentales.",
+          "6": "Respuestas intersubjetivas primarias ocasionales; sin indicios de atribución mentalista.",
+          "8": "Ausencia de pautas de expresión emocional correlativa (intersubjetividad primaria)."
+        }
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Funciones comunicativas",
+      "subescala": "communication",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Señala con el dedo índice para pedir lo que quiere o toma la mano del adulto como herramienta para llevarla al objeto? • ¿Hace gestos o vocalizaciones para comentar algo interesante que ve?",
+          "adolescent": "• ¿Utiliza el lenguaje principalmente para pedir cosas o hablar de sus temas, pero rara vez para preguntar cómo está el otro? • ¿Le cuesta pedir ayuda o expresar malestar de forma clara cuando enfrenta un problema en el colegio?",
+          "adult": "• ¿Sus intercambios comunicativos se centran más en transmitir datos o resolver asuntos prácticos que en la conversación social? • ¿Presenta dificultades para negociar, disculparse o expresar necesidades emocionales en sus relaciones?"
+        },
+        "criteria": {
+          "0": "Funciones comunicativas declarativas e imperativas plenamente desarrolladas.",
+          "2": "Conductas comunicativas de declarar/comentar, pero escasas y con poca cualificación subjetiva.",
+          "4": "Conductas comunicativas para pedir (cambiar el mundo físico), pero no para compartir experiencias.",
+          "6": "Conductas instrumentales con personas para lograr cambios en el mundo físico (uso de mano).",
+          "8": "Ausencia de comunicación (relación intencionada y significante) y de conductas instrumentales."
+        }
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Lenguaje expresivo",
+      "subescala": "communication",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Presenta mutismo, emite sonidos sin intención comunicativa o repite literalmente frases de dibujos animados (ecolalia) • ¿Habla de sí mismo en tercera persona (ej. 'Juan quiere agua')?",
+          "adolescent": "• ¿Su entonación suena monótona, cantarina, muy formal o pedante para su edad? • ¿Suele dar monólogos extensos sobre sus temas favoritos sin respetar turnos de palabra?",
+          "adult": "• ¿Su discurso tiende a ser excesivamente literal, técnico o tangencial al responder preguntas abiertas? • ¿Le han comentado que su tono de voz o volumen no siempre se ajusta al contexto social?"
+        },
+        "criteria": {
+          "0": "Lenguaje expresivo fluido y pragmáticamente adecuado.",
+          "2": "Discurso fluido y conversación, pero con limitaciones de adaptación pragmática, turnos o prosodia.",
+          "4": "Lenguaje oracional no espontáneo; oraciones no ecolálicas limitadas con alteración prosódica.",
+          "6": "Lenguaje compuesto predominantemente por palabras sueltas o ecolalias; sin creación formal.",
+          "8": "Mutismo total o funcional (puede haber verbalizaciones que no son propiamente lingüísticas)."
+        }
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Lenguaje receptivo",
+      "subescala": "communication",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Parece no escuchar cuando lo llaman por su nombre, aunque reacciona rápido ante sonidos de envoltorios o música? • ¿Comprende órdenes sencillas sin necesidad de que le hagan gestos?",
+          "adolescent": "• ¿Interpreta al pie de la letra expresiones figuradas (ej. 'me muero de risa', 'ponte las pilas')? • ¿Se pierde cuando le dan varias instrucciones seguidas o en ambientes con ruido de fondo?",
+          "adult": "• ¿Le cuesta comprender metáforas, refranes, chistes o instrucciones ambiguas en el ámbito académico/laboral? • ¿Necesita que las indicaciones sean explícitas, literales y estructuradas paso a paso?"
+        },
+        "criteria": {
+          "0": "Comprensión plena del lenguaje literal y figurado.",
+          "2": "Se comprende el discurso y la conversación, pero cuesta diferenciar significado literal e intencional.",
+          "4": "Comprensión literal y poco flexible de los enunciados, con escaso análisis estructural.",
+          "6": "Asociación de enunciados verbales con conductas propias, sin comprensión real de signos.",
+          "8": "'Sordera central'. Tendencia a ignorar el lenguaje; no responde a órdenes, llamadas ni indicaciones."
+        }
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Competencias de anticipación",
+      "subescala": "flexibility",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Hace crisis de llanto o berrinches intensos cuando cambian el camino habitual a casa, la ropa o el horario de comida? • ¿Se tranquiliza cuando se le anticipa visualmente lo que va a ocurrir después?",
+          "adolescent": "• ¿Le genera mucha ansiedad no saber exactamente qué ocurrirá en una salida, examen o cambio de horario escolar? • ¿Pregunta repetidamente por horarios, fechas o secuencias exactas de eventos futuros?",
+          "adult": "• ¿Experimenta bloqueo o ansiedad elevada ante imprevistos cotidianos, cambios de agenda o planes de último minuto? • ¿Necesita planificar detalladamente cada paso de su jornada para sentirse seguro?"
+        },
+        "criteria": {
+          "0": "Competencias de anticipación y adaptación al cambio conservadas.",
+          "2": "Alguna capacidad de regular el propio ambiente y manejar cambios, prefiriendo orden y predictibilidad.",
+          "4": "Incorporadas estructuras temporales amplias (ej. agendas visuales); reacciones catastróficas ante imprevistos.",
+          "6": "Conductas anticipatorias simples en rutinas cotidianas; oposición a cambios inesperados.",
+          "8": "Adherencia inflexible a estímulos que se repiten de forma idéntica; resistencia intensa al cambio."
+        }
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Flexibilidad mental y comportamental",
+      "subescala": "flexibility",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Presenta estereotipias motoras (aleteo de manos, balanceo, giros) o alinea sus juguetes de forma estricta? • ¿Se enfoca en detalles sensoriales (ruedas, etiquetas, luces) resistiéndose a cambiar de actividad?",
+          "adolescent": "• ¿Tiene intereses muy absorbentes y circunscritos (ej. trenes, mapas, estadísticas, videojuegos específicos) que ocupan casi todo su tiempo? • ¿Le cuesta aceptar otras formas de resolver un problema o reglas distintas en un juego?",
+          "adult": "• ¿Mantiene rituales rígidos en casa o el trabajo (orden exacto de objetos, rutas fijas, secuencias invariables)? • ¿Presenta pensamiento dicotómico ('todo o nada') y dificultad para adaptarse a nuevas normas o puntos de vista?"
+        },
+        "criteria": {
+          "0": "Flexibilidad mental y conductual adecuada.",
+          "2": "Contenidos mentales reiterativos, intereses poco funcionales o rigidez cognitiva moderada.",
+          "4": "Rituales complejos, apego excesivo a objetos y fijación por itinerarios o temas específicos.",
+          "6": "Predominio de rituales simples y resistencia a cambios ambientales mínimos.",
+          "8": "Predominio masivo de estereotipias motoras simples (aleteo, balanceo, giros)."
+        }
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Sentido de la actividad propia",
+      "subescala": "flexibility",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Deambula sin rumbo aparente o realiza acciones repetitivas sin finalidad (abrir y cerrar puertas, tirar objetos) si no se le dirige? • ¿Requiere guía física o verbal constante para completar una tarea básica?",
+          "adolescent": "• ¿Le cuesta iniciar tareas escolares por sí mismo, quedándose bloqueado si no recibe instrucciones paso a paso? • ¿Realiza actividades de forma mecánica sin comprender el propósito global de la tarea?",
+          "adult": "• ¿Presenta dificultades significativas en funciones ejecutivas (planificar, priorizar, gestionar el tiempo y tomar decisiones autónomas)? • ¿Se siente abrumado o paralizado cuando debe organizar proyectos abiertos sin estructura externa?"
+        },
+        "criteria": {
+          "0": "Sentido pleno de la actividad propia y autodirección.",
+          "2": "Actividades complejas de ciclo largo (ej. escolares/laborales), pero sin integración plena en proyectos vitales.",
+          "4": "Presencia de actividades autónomas de ciclo corto, pero sin proyección ni metas a futuro.",
+          "6": "Solo se realizan actividades funcionales ante consignas externas; sin guía, vuelve a conductas sin meta.",
+          "8": "Predominio masivo de conductas sin meta (deambulación sin propósito, acciones repetitivas vacías)."
+        }
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Ficción e imaginación",
+      "subescala": "symbolization",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Juega a hacer comiditas, dar de comer a un muñeco o usar un bloque como si fuera un carrito o teléfono? • ¿Su juego se limita a manipular, golpear o alinear objetos sin crear historias?",
+          "adolescent": "• ¿Muestra escaso interés por lecturas de ficción, teatro o juegos de rol imaginativos, prefiriendo datos reales o enciclopédicos? • Si crea historias, ¿repite literalmente guiones de películas o videojuegos sin inventar tramas nuevas?",
+          "adult": "• ¿Le cuesta imaginar escenarios hipotéticos ('¿qué pasaría si...?') o ponerse en situaciones ficticias? • ¿Prefiere actividades basadas en hechos verificables, sistemas lógicos o reglas concretas sobre la ficción abstracta?"
+        },
+        "criteria": {
+          "0": "Capacidades de ficción, juego simbólico e imaginación conservadas.",
+          "2": "Capacidades complejas de ficción presentes, pero rígidas, poco compartidas o centradas en temas limitados.",
+          "4": "Juego simbólico en general poco espontáneo y obsesivo; contenidos repetitivos o estereotipados.",
+          "6": "Juegos funcionales elementales (ej. rodar un coche), poco flexibles y sin componente simbólico.",
+          "8": "Ausencia completa de juego funcional o simbólico y de cualquier indicio de ficción."
+        }
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Imitación",
+      "subescala": "symbolization",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Imita gestos simples (decir adiós, aplaudir), expresiones faciales o acciones domésticas cotidianas? • ¿Copia espontáneamente lo que hacen otros niños en el juego?",
+          "adolescent": "• ¿Le cuesta aprender habilidades sociales o deportivas observando e imitando a sus compañeros? • ¿Imita frases o conductas de forma mecánica sin adaptarlas al contexto social?",
+          "adult": "• ¿Utiliza la imitación consciente de gestos o frases de otras personas como estrategia de 'camuflaje' social? • ¿Presenta dificultad para incorporar modelos sociales de forma natural y espontánea?"
+        },
+        "criteria": {
+          "0": "Capacidad de imitación espontánea y socialmente integrada.",
+          "2": "Imitación establecida, pero con dificultad para interiorizar modelos sociales o empatizar con ellos.",
+          "4": "Aparecen pautas de imitación espontánea, pero esporádicas y poco flexibles.",
+          "6": "Imitaciones motoras simples evocadas; no espontáneas.",
+          "8": "Ausencia completa de conductas de imitación."
+        }
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Suspensión (capacidad de crear significantes)",
+      "subescala": "symbolization",
+      "metadata": {
+        "questions": {
+          "child": "• ¿Comprende gestos comunicativos sencillos (señalar para mostrar, llevarse el dedo a los labios para pedir silencio)? • ¿Puede usar un objeto cotidiano (ej. una cuchara) como si fuera otra cosa (un avión)?",
+          "adolescent": "• ¿Le cuesta comprender símbolos abstractos, gestos sociales sutiles o normas no escritas? • ¿Tiene dificultad para dejar en suspenso una regla literal cuando la situación requiere flexibilidad?",
+          "adult": "• ¿Interpreta las normas sociales, leyes o acuerdos de forma estrictamente literal sin considerar excepciones contextuales? • ¿Le cuesta captar el sentido simbólico de rituales sociales, metáforas o expresiones culturales?"
+        },
+        "criteria": {
+          "0": "Capacidad de suspensión semiótica plenamente desarrollada.",
+          "2": "No se dejan en suspenso representaciones literales para comprender metáforas, ironías o dobles sentidos.",
+          "4": "No se suspenden propiedades reales de las cosas/situaciones para crear ficción.",
+          "6": "No se suspenden acciones instrumentales para crear símbolos enactivos (ej. no hay juego funcional).",
+          "8": "No se suspenden preacciones para crear gestos comunicativos (comunicación ausente)."
+        }
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": [
+      {
+        "min": 0,
+        "max": 29,
+        "name": "Menos de 30",
+        "clinical": "Rasgos leves / sin TEA.",
+        "support": "Interpretar dentro de la evaluación clínica integral."
+      },
+      {
+        "min": 30,
+        "max": 35,
+        "name": "NIVEL IV (Afectación Leve)",
+        "clinical": "Cuadros de TEA de alto funcionamiento (antiguo Síndrome de Asperger) o cuadros muy leves sin discapacidad intelectual.",
+        "support": "Apoyos intermitentes o limitados enfocados en pragmática social, teoría de la mente, flexibilidad cognitiva y regulación emocional."
+      },
+      {
+        "min": 36,
+        "max": 49,
+        "name": "NIVEL III (Afectación Moderada)",
+        "clinical": "Trastorno del Espectro Autista de intensidad moderada, generalmente con lenguaje oracional pero con rigidez y dificultades pragmáticas marcadas.",
+        "support": "Apoyos regulares y estructurados en entornos educativo, familiar y terapéutico; claves visuales y entrenamiento socio-comunicativo."
+      },
+      {
+        "min": 50,
+        "max": 65,
+        "name": "NIVEL II (Afectación Severa)",
+        "clinical": "Trastorno Autista clásico de gravedad media-alta, frecuentemente asociado a discapacidad intelectual leve/moderada y lenguaje limitado.",
+        "support": "Apoyos extensos y sistemas alternativos/aumentativos de comunicación (SAAC), estructuración ambiental (TEACCH) y rutinas predecibles."
+      },
+      {
+        "min": 66,
+        "max": 69,
+        "name": "Transición severo-profundo",
+        "clinical": "Intervalo de transición entre Nivel II (50–65) y Nivel I (70–96).",
+        "support": "El documento no asigna una orientación de apoyos específica a este intervalo."
+      },
+      {
+        "min": 70,
+        "max": 96,
+        "name": "NIVEL I (Afectación Profunda)",
+        "clinical": "Trastorno Autista de gravedad extrema (tipo Kanner clásico), asociado habitualmente a discapacidad intelectual severa/profunda y mutismo.",
+        "support": "Apoyos generalizados y permanentes en todas las áreas adaptativas, comunicación básica funcional y manejo conductual intensivo."
+      }
+    ]
+  },
+  "configuracion": {
+    "ageGroups": {
+      "child": "Niños (5 a 11 años)",
+      "adolescent": "Adolescentes (11 a 17 años)",
+      "adult": "Adultos (18 años en adelante)"
+    }
+  }
+}

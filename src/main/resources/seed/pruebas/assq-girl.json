@@ -1,0 +1,449 @@
+{
+  "id": "assq-girl-v1",
+  "pruebaId": "assq-girl",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/assq-girl",
+  "shortName": "ASSQ-REV / ASSQ-GIRL",
+  "sidebarLabel": "Cribaje TEA – Extensión Chicas",
+  "title": "Cuestionario de Cribaje del Espectro Autista – Extensión Chicas (ASSQ-REV / ASSQ-GIRL)",
+  "subtitle": "Protocolo Unificado de 45 Ítems • Puntuación Desglosada (ASSQ Original + ASSQ-GIRL) y Baremos",
+  "description": "Cuestionario de cribado con ítems adicionales sensibles a la presentación del espectro en niñas.",
+  "ageLabel": "6 años a 16 años y 11 meses",
+  "ageRange": {
+    "min": 72,
+    "max": 203,
+    "unit": "months"
+  },
+  "details": [
+    "45 ítems",
+    "Puntuación desglosada",
+    "Baremos"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 72 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": "<",
+        "valor": 72
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 72 meses."
+      }
+    },
+    {
+      "id": "edad-maxima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad máxima permitida: 203 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": ">",
+        "valor": 203
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica hasta 203 meses."
+      }
+    },
+    {
+      "id": "assq-informante-docentes",
+      "tipo": "clasificacionInformante",
+      "descripcion": "Docente/Profesor/Tutor usa baremo de docentes",
+      "si": {
+        "campo": "informantRelationship",
+        "op": "en",
+        "valor": [
+          "Docente",
+          "Otro personal de la institución educativa"
+        ]
+      },
+      "entonces": {
+        "informantType": "teachers",
+        "originalCutoff": 15
+      }
+    },
+    {
+      "id": "assq-informante-padres",
+      "tipo": "clasificacionInformante",
+      "descripcion": "Padres/Familiares usan baremo de padres",
+      "si": {
+        "campo": "informantRelationship",
+        "op": "en",
+        "valor": [
+          "Madre",
+          "Padre",
+          "Abuela / Abuelo",
+          "Tutor/a",
+          "Cuidador/a"
+        ]
+      },
+      "entonces": {
+        "informantType": "parents",
+        "originalCutoff": 19
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 0,
+      "etiqueta": "No",
+      "descripcion": "Código: 0"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Algo / A veces",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Sí / Definitivamente",
+      "descripcion": "Código: 2"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "original",
+      "nombre": "A. Subescala ASSQ Original",
+      "metadata": {
+        "shortName": "Original"
+      }
+    },
+    {
+      "codigo": "girl",
+      "nombre": "B. Módulo específico ASSQ-GIRL",
+      "metadata": {
+        "shortName": "GIRL"
+      }
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Es anticuada o precoz en su comportamiento (parece una 'pequeña adulta' o 'pequeña profesora').",
+      "modulo": "original"
+    },
+    {
+      "numero": 2,
+      "enunciado": "Otros niños/as la consideran una 'profesora excéntrica' o rara.",
+      "modulo": "original"
+    },
+    {
+      "numero": 3,
+      "enunciado": "Vive en cierto modo en su propio mundo con intereses intelectuales restringidos e idiosincrásicos.",
+      "modulo": "original"
+    },
+    {
+      "numero": 4,
+      "enunciado": "Acumula datos o hechos sobre ciertos temas (buena memoria mecánica) pero no comprende realmente su significado.",
+      "modulo": "original"
+    },
+    {
+      "numero": 5,
+      "enunciado": "Tiene una comprensión literal del lenguaje ambiguo o metafórico.",
+      "modulo": "original"
+    },
+    {
+      "numero": 6,
+      "enunciado": "Tiene un estilo de comunicación desviado, con un lenguaje formal, anticuado, pedante o tipo 'robot'.",
+      "modulo": "original"
+    },
+    {
+      "numero": 7,
+      "enunciado": "Inventa palabras y expresiones idiosincrásicas.",
+      "modulo": "original"
+    },
+    {
+      "numero": 8,
+      "enunciado": "Tiene una voz o forma de hablar diferente (monótona, muy aguda o con entonación peculiar).",
+      "modulo": "original"
+    },
+    {
+      "numero": 9,
+      "enunciado": "Expresa sonidos de forma involuntaria (carraspeos, gruñidos, chasquidos, llantos o gritos).",
+      "modulo": "original"
+    },
+    {
+      "numero": 10,
+      "enunciado": "Es sorprendentemente hábil en algunas cosas y sorprendentemente torpe en otras.",
+      "modulo": "original"
+    },
+    {
+      "numero": 11,
+      "enunciado": "Usa el lenguaje con fluidez pero fracasa al ajustar su discurso al contexto social o a las necesidades de distintos oyentes.",
+      "modulo": "original"
+    },
+    {
+      "numero": 12,
+      "enunciado": "Carece de empatía (dificultad para ponerse en el lugar emocional de otras personas).",
+      "modulo": "original"
+    },
+    {
+      "numero": 13,
+      "enunciado": "Hace comentarios ingenuos o embarazosos (sin filtro social).",
+      "modulo": "original"
+    },
+    {
+      "numero": 14,
+      "enunciado": "Tiene una mirada desviada o peculiar.",
+      "modulo": "original"
+    },
+    {
+      "numero": 15,
+      "enunciado": "Desea ser sociable pero fracasa al intentar establecer relaciones con sus compañeros/as.",
+      "modulo": "original"
+    },
+    {
+      "numero": 16,
+      "enunciado": "Solo puede estar con otros niños/as bajo sus propios términos.",
+      "modulo": "original"
+    },
+    {
+      "numero": 17,
+      "enunciado": "Carece de mejor amigo/a.",
+      "modulo": "original"
+    },
+    {
+      "numero": 18,
+      "enunciado": "Carece de sentido común.",
+      "modulo": "original"
+    },
+    {
+      "numero": 19,
+      "enunciado": "Se le da mal los juegos: no tiene idea de cooperación en equipo y marca sus 'propios goles'.",
+      "modulo": "original"
+    },
+    {
+      "numero": 20,
+      "enunciado": "Tiene movimientos o gestos torpes, mal coordinados, desgarbados o poco naturales.",
+      "modulo": "original"
+    },
+    {
+      "numero": 21,
+      "enunciado": "Tiene movimientos faciales o corporales involuntarios (tics).",
+      "modulo": "original"
+    },
+    {
+      "numero": 22,
+      "enunciado": "Tiene dificultades para completar actividades diarias simples debido a la repetición compulsiva de ciertas acciones o pensamientos.",
+      "modulo": "original"
+    },
+    {
+      "numero": 23,
+      "enunciado": "Tiene rutinas especiales: insiste en que no haya cambios.",
+      "modulo": "original"
+    },
+    {
+      "numero": 24,
+      "enunciado": "Muestra apego idiosincrásico a objetos.",
+      "modulo": "original"
+    },
+    {
+      "numero": 25,
+      "enunciado": "Otros niños/as se burlan de ella o la acosan (bullying).",
+      "modulo": "original"
+    },
+    {
+      "numero": 26,
+      "enunciado": "Tiene una expresión facial marcadamente inusual.",
+      "modulo": "original"
+    },
+    {
+      "numero": 27,
+      "enunciado": "Tiene una postura corporal marcadamente inusual.",
+      "modulo": "original"
+    },
+    {
+      "numero": 28,
+      "enunciado": "Imita de manera discreta o sutil la forma de hablar, gestos o conductas de otras personas (adultos o compañeras).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 29,
+      "enunciado": "Actúa o representa papeles/personajes en la vida cotidiana (como si estuviera interpretando un guion).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 30,
+      "enunciado": "Escribe historias, diarios o relatos extensos y elaborados.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 31,
+      "enunciado": "Tiene dificultad para tomar decisiones cotidianas (incluso elecciones sencillas le generan bloqueo o duda intensa).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 32,
+      "enunciado": "Evita realizar tareas o peticiones escolares/domésticas mediante estrategias pasivas, excusas o distracción (en lugar de negarse abiertamente).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 33,
+      "enunciado": "Es muy ingenua o crédula en sus relaciones sociales (le cuesta detectar segundas intenciones o bromas maliciosas).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 34,
+      "enunciado": "Tiene un sentido del humor peculiar o inusual, o se ríe en momentos inesperados.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 35,
+      "enunciado": "Se muestra extremadamente perfeccionista y se frustra o angustia intensamente si algo no sale exactamente como esperaba.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 36,
+      "enunciado": "Se preocupaba o interesaba mucho por su apariencia física o ropa desde muy temprana edad, o por el contrario descuida totalmente su aspecto.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 37,
+      "enunciado": "Tiene dificultad para mantener el contacto visual de forma natural (lo evita o mira de manera fija/forzada).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 38,
+      "enunciado": "Parece vivir en su propio mundo de fantasía o ensoñación diurna con mucha frecuencia.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 39,
+      "enunciado": "Prefiere relacionarse con adultos o con niños/as mucho más pequeños antes que con chicas de su misma edad.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 40,
+      "enunciado": "Suele tener una única amiga íntima o «protectora» (y le cuesta integrarse en grupos de varias niñas).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 41,
+      "enunciado": "En el colegio se muestra muy callada, tímida o hiperadaptada, pero en casa presenta explosiones emocionales, llanto o irritabilidad severa.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 42,
+      "enunciado": "Tiene una sensibilidad sensorial marcada (ropa, etiquetas, ruidos, olores o texturas de comida).",
+      "modulo": "girl"
+    },
+    {
+      "numero": 43,
+      "enunciado": "Muestra una empatía intensa hacia los animales o hacia personas en situación de vulnerabilidad, pero le cuesta comprender los códigos sociales de sus compañeras.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 44,
+      "enunciado": "Tiende a corregir a los demás o a ser muy estricta con el cumplimiento de normas y reglas.",
+      "modulo": "girl"
+    },
+    {
+      "numero": 45,
+      "enunciado": "Presenta dificultades en la motricidad fina o gruesa, o evita actividades deportivas grupales por sentirse torpe o abrumada.",
+      "modulo": "girl"
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 14,
+    "cortes": {
+      "original": {
+        "parents": 19,
+        "teachers": 15
+      },
+      "girl": 14,
+      "total": {
+        "parents": {
+          "sensitivity": 19,
+          "standard": 22,
+          "orientation": "En niñas y adolescentes se recomienda el umbral ≥ 19 para evitar falsos negativos por camuflaje social; puntajes ≥ 22 indican alta probabilidad diagnóstica."
+        },
+        "teachers": {
+          "sensitivity": 15,
+          "standard": 22,
+          "orientation": "Debido a la contención conductual en el aula (ítem 41), un puntaje docente ≥ 15 ya constituye una alerta clínica relevante cuando contrasta con el reporte familiar."
+        }
+      }
+    },
+    "niveles": [
+      {
+        "min": 0,
+        "name": "Rango no clínico",
+        "rangeLabel": "0 a 9 puntos",
+        "severity": "none",
+        "interpretation": "Presencia baja o normativa de conductas asociadas al fenotipo femenino del espectro autista."
+      },
+      {
+        "min": 10,
+        "name": "Zona de alerta / Subumbral clínico",
+        "rangeLabel": "10 a 13 puntos",
+        "severity": "mild",
+        "interpretation": "Presencia moderada de indicadores de imitación social, perfeccionismo o agotamiento post-escolar. Recomienda entrevista clínica enfocada en masking."
+      },
+      {
+        "min": 14,
+        "name": "Punto de corte positivo (TEA femenino significativo)",
+        "rangeLabel": "14 a 36 puntos (corte ≥ 14)",
+        "severity": "severe",
+        "interpretation": "Alta probabilidad de rasgos compatibles con TEA en niñas/adolescentes sin discapacidad intelectual. Justifica derivación a evaluación diagnóstica integral (ADOS-2 y ADI-R)."
+      }
+    ]
+  },
+  "configuracion": {
+    "informantTypes": {
+      "parents": "Padres / Cuidadores",
+      "teachers": "Docentes / Escuela"
+    },
+    "informantRelationships": [
+      {
+        "label": "Madre",
+        "type": "parents"
+      },
+      {
+        "label": "Padre",
+        "type": "parents"
+      },
+      {
+        "label": "Abuela / Abuelo",
+        "type": "parents"
+      },
+      {
+        "label": "Tutor/a",
+        "type": "parents"
+      },
+      {
+        "label": "Cuidador/a",
+        "type": "parents"
+      },
+      {
+        "label": "Docente",
+        "type": "teachers"
+      },
+      {
+        "label": "Otro personal de la institución educativa",
+        "type": "teachers"
+      }
+    ],
+    "totalLevels": {
+      "below": {
+        "name": "Por debajo del corte",
+        "detail": "No alcanza el corte de sensibilidad para este informante.",
+        "severity": "none"
+      },
+      "sensitivity": {
+        "name": "Signos sospechosos",
+        "detail": "Alcanza el corte de sensibilidad (cribado niñas).",
+        "severity": "mild"
+      },
+      "standard": {
+        "name": "Signos de alta sospecha o marcados",
+        "detail": "Alcanza el corte estándar (alta especificidad).",
+        "severity": "severe"
+      }
+    }
+  }
+}

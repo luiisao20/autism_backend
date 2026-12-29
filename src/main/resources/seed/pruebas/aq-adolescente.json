@@ -1,0 +1,564 @@
+{
+  "id": "aq-adolescente-v1",
+  "pruebaId": "aq-adolescente",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/aq-adolescente",
+  "shortName": "AQ-Adolescent",
+  "sidebarLabel": "Cociente del Espectro Autista",
+  "title": "Cociente del Espectro Autista – Versión Adolescentes (AQ-Adolescent)",
+  "subtitle": "Protocolo de aplicación para padres/cuidadores · Clave de puntuación y perfil por subescalas",
+  "description": "Cuestionario de 50 ítems para padres o cuidadores que evalúa rasgos del espectro autista en 5 subescalas.",
+  "ageLabel": "12 a 15 años",
+  "ageRange": {
+    "min": 12,
+    "max": 15,
+    "unit": "years"
+  },
+  "details": [
+    "50 ítems",
+    "5 subescalas",
+    "Corte ≥ 30"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 12 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 12
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 12 años."
+      }
+    },
+    {
+      "id": "edad-maxima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad máxima permitida: 15 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": ">",
+        "valor": 15
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica hasta 15 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Totalmente de acuerdo",
+      "descripcion": "Código: TA"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Parcialmente de acuerdo",
+      "descripcion": "Código: PA"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Parcialmente en desacuerdo",
+      "descripcion": "Código: PD"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Totalmente en desacuerdo",
+      "descripcion": "Código: TD"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "HS",
+      "nombre": "Habilidades Sociales",
+      "descripcion": null
+    },
+    {
+      "codigo": "CA",
+      "nombre": "Cambio de Atención",
+      "descripcion": null
+    },
+    {
+      "codigo": "AD",
+      "nombre": "Atención al Detalle",
+      "descripcion": null
+    },
+    {
+      "codigo": "COM",
+      "nombre": "Comunicación",
+      "descripcion": null
+    },
+    {
+      "codigo": "IMG",
+      "nombre": "Imaginación",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Prefiere hacer cosas con otras personas antes que hacerlas solo/a.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Prefiere hacer las cosas de la misma manera una y otra vez.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Si intenta imaginar algo, le resulta muy fácil crear una imagen en su mente.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "A menudo queda tan absorto/a en una cosa que pierde de vista todo lo demás.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "A menudo percibe pequeños sonidos cuando otros no se dan cuenta.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Suele fijarse en las matrículas de los coches o en cadenas de información similares.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Otras personas le dicen con frecuencia que lo que ha dicho es de mala educación, aunque él/ella piense que es educado.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Cuando lee un cuento o novela, puede imaginar fácilmente cómo son los personajes.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Le fascinan las fechas.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "En un grupo social, puede seguir fácilmente las conversaciones de varias personas a la vez.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Le resultan fáciles las situaciones sociales.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Tiende a fijarse en detalles en los que otros no reparan.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Preferiría ir a una biblioteca antes que a una fiesta.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Le resulta fácil inventar historias.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Se siente más atraído/a por las personas que por las cosas.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Tiende a tener intereses muy intensos y se molesta si no puede dedicarse a ellos.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Disfruta de la charla social trivial (conversar por el simple hecho de charlar).",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Cuando habla, no siempre es fácil que los demás puedan intervenir o meter baza.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Le fascinan los números.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Cuando lee una historia, le cuesta comprender las intenciones de los personajes.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "No disfruta especialmente leyendo ficción (novelas o cuentos).",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Le resulta difícil hacer nuevos amigos/as.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Percibe constantemente patrones en las cosas todo el tiempo.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Preferiría ir al teatro antes que a un museo.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "No le altera que se interrumpa o cambie su rutina diaria.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "A menudo siente que no sabe cómo mantener una conversación.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Le resulta fácil «leer entre líneas» cuando alguien le está hablando.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Suele concentrarse más en el panorama general que en los pequeños detalles.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "No se le da muy bien recordar números de teléfono.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "No suele darse cuenta de pequeños cambios en una situación o en el aspecto de una persona.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "Sabe darse cuenta si la persona que le escucha se está aburriendo.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Le resulta fácil hacer más de una cosa a la vez.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Cuando habla por teléfono, no está seguro/a de cuándo le toca hablar.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "Disfruta haciendo cosas de forma espontánea.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "A menudo es el/la último/a en entender el sentido de un chiste o broma.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "Le resulta fácil deducir lo que alguien está pensando o sintiendo con solo mirarle a la cara.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Si hay una interrupción, puede volver muy rápidamente a lo que estaba haciendo.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Se le da bien la charla social.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "La gente suele decirle que sigue hablando una y otra vez sobre lo mismo.",
+      "subescala": "COM",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Cuando era más pequeño/a, disfrutaba jugando a juegos de simulación con otros niños/as.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 41,
+      "enunciado": "Le gusta recopilar información sobre categorías de cosas (p. ej., tipos de coches, pájaros, trenes, plantas).",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 42,
+      "enunciado": "Le resulta difícil imaginar cómo sería ser otra persona.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 43,
+      "enunciado": "Le gusta planificar cuidadosamente cualquier actividad en la que participa.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 44,
+      "enunciado": "Disfruta de los eventos o reuniones sociales.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 45,
+      "enunciado": "Le resulta difícil comprender las intenciones de las personas.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 46,
+      "enunciado": "Las situaciones nuevas le producen ansiedad.",
+      "subescala": "CA",
+      "metadata": {
+        "riskKey": "TA/PA"
+      }
+    },
+    {
+      "numero": 47,
+      "enunciado": "Disfruta conociendo gente nueva.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 48,
+      "enunciado": "Es una persona diplomática y con tacto social.",
+      "subescala": "HS",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 49,
+      "enunciado": "No se le da muy bien recordar las fechas de cumpleaños de las personas.",
+      "subescala": "AD",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    },
+    {
+      "numero": 50,
+      "enunciado": "Le resulta muy fácil jugar con niños/as a juegos que impliquen imaginar o fingir.",
+      "subescala": "IMG",
+      "metadata": {
+        "riskKey": "PD/TD"
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 30,
+    "cortes": {
+      "official": 30,
+      "extended": 26
+    },
+    "niveles": [
+      {
+        "min": 0,
+        "max": 21,
+        "rangeLabel": "0 a 21 puntos",
+        "name": "Rango normativo (Población general)",
+        "interpretation": "Presencia típica de rasgos; baja probabilidad de Trastorno del Espectro Autista.",
+        "tone": "normative",
+        "positive": false
+      },
+      {
+        "min": 22,
+        "max": 25,
+        "rangeLabel": "22 a 25 puntos (Zona Gris / Femenino)",
+        "name": "Fenotipo ampliado / Subumbral estándar",
+        "interpretation": "Rasgos autistas elevados respecto a la media. En adolescentes mujeres, revisar cualitativamente Habilidades Sociales (HS) e Imaginación (IMG), ya que el camuflaje social (masking) suele atenuar el puntaje reportado por los padres.",
+        "tone": "gray",
+        "positive": false
+      },
+      {
+        "min": 26,
+        "max": 29,
+        "rangeLabel": "26 a 29 puntos",
+        "name": "Umbral de cribado ampliado (Sensibilidad)",
+        "interpretation": "Punto de corte utilizado en clínica para minimizar falsos negativos en adolescentes con buen nivel verbal o sin diagnóstico previo; justifica evaluación especializada.",
+        "tone": "extended",
+        "positive": false
+      },
+      {
+        "min": 30,
+        "max": 50,
+        "rangeLabel": "30 a 50 puntos (Corte Oficial ≥ 30)",
+        "name": "Punto de corte positivo (Criterio Baron-Cohen)",
+        "interpretation": "Alta probabilidad de rasgos compatibles con TEA (~90 % de sensibilidad en perfiles sin discapacidad intelectual). Se recomienda derivar a evaluación diagnóstica formal (ADOS-2 Módulo 3/4 y entrevista ADI-R).",
+        "tone": "positive",
+        "positive": true
+      }
+    ]
+  },
+  "configuracion": {
+    "sexOptions": [
+      "Femenino",
+      "Masculino"
+    ],
+    "relationshipOptions": [
+      "Madre",
+      "Padre",
+      "Abuelo/a",
+      "Tutor/a legal",
+      "Cuidador/a",
+      "Otro familiar"
+    ]
+  }
+}

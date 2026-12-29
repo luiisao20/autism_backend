@@ -1,0 +1,298 @@
+{
+  "id": "idr-et-cas-v1",
+  "pruebaId": "idr-et-cas",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/idr-et-cas",
+  "shortName": "Empatía CAS",
+  "sidebarLabel": "Cognitiva, Afectiva y Somática",
+  "title": "Test de Empatía Cognitiva, Afectiva y Somática",
+  "subtitle": "Basado en el Test de Empatía de IDRlabs (30 ítems) — Cuestionario y Guía de Calificación",
+  "description": "Evalúa la empatía en tres dimensiones (cognitiva, afectiva y somática) y un índice compuesto de empatía global.",
+  "ageLabel": "A partir de los 14 años sin deficiencia intelectual",
+  "ageRange": {
+    "min": 14,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "30 ítems",
+    "3 dimensiones",
+    "Empatía global"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 14 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 14
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 14 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Muy en desacuerdo"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "En desacuerdo"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Neutral"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "De acuerdo"
+    },
+    {
+      "valor": 5,
+      "etiqueta": "Muy de acuerdo"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "EC",
+      "nombre": "Empatía Cognitiva",
+      "descripcion": null
+    },
+    {
+      "codigo": "EA",
+      "nombre": "Empatía Afectiva",
+      "descripcion": null
+    },
+    {
+      "codigo": "ES",
+      "nombre": "Empatía Somática",
+      "descripcion": null
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Puedo deducir fácilmente lo que otra persona está pensando o sintiendo a partir de sus expresiones faciales y lenguaje corporal.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 2,
+      "enunciado": "Me resulta sencillo anticipar cómo reaccionará alguien ante una noticia o situación determinada.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 3,
+      "enunciado": "A menudo me cuesta entender por qué otras personas se molestan por cosas que a mí me parecen triviales.",
+      "subescala": "EC",
+      "invertido": true
+    },
+    {
+      "numero": 4,
+      "enunciado": "Puedo ver claramente una discusión desde el punto de vista de ambas partes, incluso cuando no estoy de acuerdo con una de ellas.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 5,
+      "enunciado": "Percibo con rapidez cuando alguien intenta ocultar sus verdaderas intenciones o emociones detrás de una sonrisa.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 6,
+      "enunciado": "Me cuesta trabajo saber cuándo alguien se está aburriendo o quiere terminar una conversación.",
+      "subescala": "EC",
+      "invertido": true
+    },
+    {
+      "numero": 7,
+      "enunciado": "Comprendo con facilidad las motivaciones profundas que llevan a las personas a actuar de cierta manera.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 8,
+      "enunciado": "A menudo me sorprende la reacción emocional de los demás porque no vi señales previas de lo que sentían.",
+      "subescala": "EC",
+      "invertido": true
+    },
+    {
+      "numero": 9,
+      "enunciado": "Puedo adaptar mi forma de comunicarme según el estado de ánimo y la perspectiva de mi interlocutor.",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 10,
+      "enunciado": "Soy capaz de identificar con precisión qué emoción específica está experimentando otra persona (p. ej., frustración frente a tristeza).",
+      "subescala": "EC",
+      "invertido": false
+    },
+    {
+      "numero": 11,
+      "enunciado": "Cuando veo a alguien llorar o pasar por un momento muy doloroso, siento una profunda tristeza en mi interior.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 12,
+      "enunciado": "Las emociones de las personas que me rodean suelen contagiarme con mucha facilidad.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 13,
+      "enunciado": "Me resulta fácil mantenerme emocionalmente distante cuando alguien me cuenta sus problemas personales.",
+      "subescala": "EA",
+      "invertido": true
+    },
+    {
+      "numero": 14,
+      "enunciado": "Siento una alegría genuina y intensa cuando a un amigo o ser querido le ocurre algo bueno.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 15,
+      "enunciado": "Ver a alguien siendo humillado o tratado con crueldad me provoca una fuerte angustia emocional.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 16,
+      "enunciado": "Rara vez me conmueven emocionalmente las historias tristes de las noticias, libros o películas.",
+      "subescala": "EA",
+      "invertido": true
+    },
+    {
+      "numero": 17,
+      "enunciado": "Cuando un amigo está muy ansioso o preocupado, yo también empiezo a sentirme inquieto/a.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 18,
+      "enunciado": "Siento un impulso natural de consolar y aliviar el sufrimiento cuando veo a alguien angustiado.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 19,
+      "enunciado": "Puedo presenciar una escena muy emotiva o dramática sin que mi estado de ánimo se vea alterado.",
+      "subescala": "EA",
+      "invertido": true
+    },
+    {
+      "numero": 20,
+      "enunciado": "Absorbo con facilidad la tensión emocional del ambiente cuando entro en una habitación donde hubo una discusión.",
+      "subescala": "EA",
+      "invertido": false
+    },
+    {
+      "numero": 21,
+      "enunciado": "Cuando veo a alguien golpearse, cortarse o sufrir un accidente, siento un estremecimiento o punzada física en mi propio cuerpo.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 22,
+      "enunciado": "Al observar a alguien muy nervioso o tenso, noto que mis propios músculos se tensan o mi respiración se acelera.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 23,
+      "enunciado": "Ver a otra persona bostezar, reír a carcajadas o hacer gestos de asco provoca casi de inmediato la misma reacción física en mí.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 24,
+      "enunciado": "No experimento sensaciones físicas en mi cuerpo cuando veo procedimientos médicos o heridas en otras personas.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 25,
+      "enunciado": "Cuando alguien cercano siente náuseas o mareos, yo también empiezo a sentir malestar físico en el estómago.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 26,
+      "enunciado": "Al ver deportes de contacto o escenas de acción donde alguien cae con fuerza, siento una sacudida física involuntaria.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 27,
+      "enunciado": "Mi ritmo cardíaco aumenta o siento un nudo en la garganta cuando veo a alguien en una situación de peligro o pánico.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 28,
+      "enunciado": "Rara vez reflejo de manera inconsciente la postura corporal o los gestos físicos de la persona con la que hablo.",
+      "subescala": "ES",
+      "invertido": true
+    },
+    {
+      "numero": 29,
+      "enunciado": "Cuando veo a alguien pasar mucho frío o sentir un dolor agudo, siento una incomodidad física similar en mi piel o extremidades.",
+      "subescala": "ES",
+      "invertido": false
+    },
+    {
+      "numero": 30,
+      "enunciado": "Siento agotamiento físico real después de acompañar durante un rato a alguien que está atravesando una crisis emocional.",
+      "subescala": "ES",
+      "invertido": false
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": [
+      {
+        "maxPercent": 20,
+        "name": "Muy bajo",
+        "rangeLabel": "0 % – 20 %",
+        "meaning": "Desconexión marcada en esa modalidad. En Cognitiva indica dificultad notable para leer señales sociales implícitas; en Afectiva/Somática indica alto distanciamiento emocional o bajo contagio físico."
+      },
+      {
+        "maxPercent": 40,
+        "name": "Bajo",
+        "rangeLabel": "21 % – 40 %",
+        "meaning": "Por debajo del promedio poblacional. Puede requerir esfuerzo deliberado o análisis racional para comprender estados ajenos (común en perfiles con camuflaje social compensatorio)."
+      },
+      {
+        "maxPercent": 60,
+        "name": "Moderado / Promedio",
+        "rangeLabel": "41 % – 60 %",
+        "meaning": "Equilibrio funcional dentro del rango esperado en población general, permitiendo sintonizar con otros sin desbordamiento."
+      },
+      {
+        "maxPercent": 80,
+        "name": "Alto",
+        "rangeLabel": "61 % – 80 %",
+        "meaning": "Alta sensibilidad y capacidad de sintonización. En Empatía Cognitiva favorece la lectura social; en Afectiva y Somática incrementa la compasión y la percepción corporal del entorno."
+      },
+      {
+        "maxPercent": 100,
+        "name": "Muy alto",
+        "rangeLabel": "81 % – 100 %",
+        "meaning": "Hiperempatía o alta permeabilidad emocional/somática. Puede conllevar fatiga por compasión, sobrecarga sensorial/emocional y dificultad para establecer límites entre el malestar propio y el ajeno."
+      }
+    ]
+  },
+  "configuracion": {}
+}

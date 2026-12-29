@@ -1,0 +1,1766 @@
+{
+  "id": "m-chat-v1",
+  "pruebaId": "m-chat",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/m-chat",
+  "shortName": "M-CHAT-R/F",
+  "sidebarLabel": "Detección del Autismo en Niños Pequeños",
+  "title": "Cuestionario M-CHAT-R/F™",
+  "subtitle": "Cuestionario Revisado de Detección del Autismo en Niños Pequeños con Entrevista de Seguimiento (16 – 30 meses)",
+  "description": "Cribado temprano respondido por padres o cuidadores sobre la conducta habitual del niño/a.",
+  "ageLabel": "16 a 30 meses",
+  "ageRange": {
+    "min": 16,
+    "max": 30,
+    "unit": "months"
+  },
+  "details": [
+    "20 ítems",
+    "Sí / No",
+    "Niveles de riesgo"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 16 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": "<",
+        "valor": 16
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 16 meses."
+      }
+    },
+    {
+      "id": "edad-maxima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad máxima permitida: 30 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": ">",
+        "valor": 30
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica hasta 30 meses."
+      }
+    },
+    {
+      "id": "mchat-reevaluacion",
+      "tipo": "recomendacion",
+      "descripcion": "Si el paciente es menor de 24 meses, reevaluar a los 24 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": "<",
+        "valor": 24
+      },
+      "entonces": {
+        "recomendarReevaluacionMeses": 24
+      }
+    },
+    {
+      "id": "mchat-requiere-seguimiento",
+      "tipo": "flujoSeguimiento",
+      "descripcion": "Riesgo medio (3 a 7) requiere entrevista de seguimiento M-CHAT-R/F",
+      "si": {
+        "campo": "puntajeTotal",
+        "op": "entre",
+        "valor": [
+          3,
+          7
+        ]
+      },
+      "entonces": {
+        "requiereSeguimiento": true,
+        "positivoMinimo": 2
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 1,
+      "etiqueta": "Sí"
+    },
+    {
+      "valor": 0,
+      "etiqueta": "No"
+    }
+  ],
+  "subescalas": [],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Si usted señala algo al otro lado de la habitación, ¿su hijo/a lo mira? (Por ejemplo, si usted señala un juguete o un animal, ¿su hijo/a mira al juguete o al animal?)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 1,
+          "question": "Si usted señala algo al otro lado de la habitación, ¿su hijo/a mira hacia lo que usted señala?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de cómo responde si usted señala algo. (Si el padre no responde con uno de los ejemplos positivos, pregunte cada uno individualmente.)",
+                  "next": "ex"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "note": "¿Qué hace su hijo/a normalmente cuando usted señala algo?",
+                  "next": "ex"
+                }
+              ]
+            },
+            "ex": {
+              "type": "examples",
+              "id": "ex",
+              "pass": [
+                "Mira el objeto",
+                "Señala al objeto",
+                "Mira y dice algo sobre el objeto",
+                "Mira si el padre señala y dice \"¡mira!\""
+              ],
+              "fail": [
+                "Ignora al padre",
+                "Mira alrededor de la habitación",
+                "Mira al dedo del padre"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "¿Alguna vez se ha preguntado si su hijo/a es sordo/a?",
+      "metadata": {
+        "riskAnswer": "yes",
+        "followUp": {
+          "item": 2,
+          "question": "Usted ha dicho que se ha preguntado si su hijo/a es sordo/a. ¿Qué le llevó a preguntarse eso?",
+          "start": "hearing",
+          "nodes": {
+            "hearing": {
+              "type": "choice",
+              "id": "hearing",
+              "prompt": "¿Se ha evaluado la audición de su hijo/a?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "hearing-result"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "hearing-result": {
+              "type": "choice",
+              "id": "hearing-result",
+              "prompt": "¿Cuáles fueron los resultados de la prueba de audición? (elija uno)",
+              "options": [
+                {
+                  "value": "normal",
+                  "label": "Audición normal",
+                  "next": "cl"
+                },
+                {
+                  "value": "below",
+                  "label": "Audición por debajo de lo normal",
+                  "next": "cl"
+                },
+                {
+                  "value": "inconclusive",
+                  "label": "Resultados no concluyentes",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "Su hijo/a…",
+              "items": [
+                {
+                  "text": "¿A menudo ignora los sonidos?"
+                },
+                {
+                  "text": "¿A menudo ignora a la gente?"
+                }
+              ],
+              "anyYes": "fail",
+              "allNo": "pass"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "¿Su hijo/a juega a hacer cosas de fantasía o imaginación? (Por ejemplo, hace como que bebe de una taza vacía, habla por teléfono o da de comer a una muñeca o peluche)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 3,
+          "question": "¿Su hijo/a hace juegos de imaginación o de fantasía?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de los juegos imaginativos de su hijo/a. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "Alguna vez…",
+              "items": [
+                {
+                  "text": "¿Finge beber de una taza de juguete?"
+                },
+                {
+                  "text": "¿Finge comer con una cuchara o tenedor de juguete?"
+                },
+                {
+                  "text": "¿Finge hablar por teléfono?"
+                },
+                {
+                  "text": "¿Finge dar de comer a un muñeco con comida de juguete o de verdad?"
+                },
+                {
+                  "text": "¿Empuja un coche haciendo como que va por una carretera imaginaria?"
+                },
+                {
+                  "text": "¿Finge ser un robot, un avión, una bailarina o cualquier otro personaje favorito?"
+                },
+                {
+                  "text": "¿Pone una olla de juguete en una cocina de mentira?"
+                },
+                {
+                  "text": "¿Revuelve comida imaginaria?"
+                },
+                {
+                  "text": "¿Pone una figura de acción o muñeca en un coche o camión de juguete como si fuese el conductor o el pasajero?"
+                },
+                {
+                  "text": "¿Finge pasar la aspiradora a la alfombra, barrer o cortar el césped?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "¿A su hijo/a le gusta subirse a cosas? (Por ejemplo, muebles, juegos del parque o escaleras)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 4,
+          "question": "¿A su hijo/a le gusta subirse a las cosas (como una silla, tobogán…)?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de algo a lo que le gusta trepar. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "Le gusta subirse a…",
+              "items": [
+                {
+                  "text": "…escaleras?"
+                },
+                {
+                  "text": "…sillas?"
+                },
+                {
+                  "text": "…muebles?"
+                },
+                {
+                  "text": "…toboganes?"
+                }
+              ],
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "¿Hace su hijo/a movimientos inusuales con los dedos cerca de sus ojos? (Por ejemplo, mueve o agita los dedos cerca de sus ojos de manera rara)",
+      "metadata": {
+        "riskAnswer": "yes",
+        "followUp": {
+          "item": 5,
+          "question": "¿Su hijo/a hace movimientos inusuales con sus dedos cerca de sus ojos?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor describa estos movimientos. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl-pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "pass"
+                }
+              ]
+            },
+            "cl-pass": {
+              "type": "checklist",
+              "id": "cl-pass",
+              "prompt": "¿Alguna vez…? (Los siguientes son ejemplos en que \"PASA\")",
+              "items": [
+                {
+                  "text": "¿Se mira las manos?"
+                },
+                {
+                  "text": "¿Mueve sus dedos cuando juega al cucú?"
+                }
+              ],
+              "anyYes": "cl-fail",
+              "allNo": "cl-fail"
+            },
+            "cl-fail": {
+              "type": "checklist",
+              "id": "cl-fail",
+              "prompt": "¿Alguna vez…? (Los siguientes son ejemplos de que \"NO PASA\")",
+              "items": [
+                {
+                  "text": "¿Mueve sus dedos cerca de sus ojos?"
+                },
+                {
+                  "text": "¿Pone las manos arriba, cerca de sus ojos?"
+                },
+                {
+                  "text": "¿Pone las manos a los lados de su cabeza?"
+                },
+                {
+                  "text": "¿Aletea sus manos cerca de su cara?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "anyYes": "frequency",
+              "allNo": "pass"
+            },
+            "frequency": {
+              "type": "choice",
+              "id": "frequency",
+              "prompt": "¿Esto pasa más de dos veces por semana?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "fail"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "pass"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "¿Su hijo/a señala con un dedo para pedir algo o para conseguir ayuda? (Por ejemplo, señala un alimento o juguete que está fuera de su alcance)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 6,
+          "question": "¿Su hijo/a señala con el dedo para pedir algo o pedir ayuda?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "note": "Si su hijo/a quiere algo que no puede alcanzar, por ejemplo una galleta de un armario que está alto, ¿cómo lo alcanza? (Si el padre no responde un ejemplo del listado, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a…?",
+              "items": [
+                {
+                  "text": "Extiende la mano abierta hacia el objeto"
+                },
+                {
+                  "text": "Lo guía a usted hacia el objeto"
+                },
+                {
+                  "text": "Trata de alcanzar el objeto él/ella mismo/a"
+                },
+                {
+                  "text": "Pide el objeto con palabras o sonidos"
+                }
+              ],
+              "anyYes": "show",
+              "allNo": "fail"
+            },
+            "show": {
+              "type": "choice",
+              "id": "show",
+              "prompt": "Si usted le pidiera que se lo muestre, ¿su hijo/a señalaría al objeto?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "¿Su hijo/a señala con un dedo para mostrarle algo interesante? (Por ejemplo, señala un avión en el cielo o un camión muy grande en la carretera)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 7,
+          "intro": "Si el entrevistador acaba de preguntar el ítem 6, empiece aquí: \"Acabamos de hablar de señalar con un dedo para pedir algo.\" Preguntar a todos:",
+          "question": "¿Su hijo/a señala con un dedo para mostrarle algo interesante?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de algo que él/ella señalaría con un dedo para mostrarle. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "Alguna vez su hijo/a le quiere mostrar a usted algo interesante como, por ejemplo…",
+              "items": [
+                {
+                  "text": "…un avión en el cielo?"
+                },
+                {
+                  "text": "…un camión en la calle?"
+                },
+                {
+                  "text": "…un insecto en el suelo?"
+                },
+                {
+                  "text": "…un animal en el patio?"
+                }
+              ],
+              "anyYes": "finger",
+              "allNo": "fail"
+            },
+            "finger": {
+              "type": "choice",
+              "id": "finger",
+              "prompt": "¿Cómo llama su hijo/a su atención hacia eso que le interesa? ¿Usa su dedo índice para señalar?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "interest"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "interest": {
+              "type": "choice",
+              "id": "interest",
+              "prompt": "¿Señala con un dedo para mostrar su interés hacia algo, no para lograr ayuda?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí (o tanto para mostrar interés como para lograr ayuda)",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "¿Su hijo/a se interesa en otros niños? (Por ejemplo, mira con atención a otros niños, les sonríe o se les acerca)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 8,
+          "question": "¿Su hijo/a muestra interés por otros niños?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "siblings"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "park"
+                }
+              ]
+            },
+            "siblings": {
+              "type": "choice",
+              "id": "siblings",
+              "prompt": "¿Se interesa por otros niños aparte de sus hermanos?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "park"
+                }
+              ]
+            },
+            "park": {
+              "type": "choice",
+              "id": "park",
+              "prompt": "Cuando usted está en el parque infantil o en el supermercado, ¿su hijo/a responde a otros niños si se le acercan?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "¿Cómo responde su hijo/a? (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a…",
+              "items": [
+                {
+                  "text": "¿Juega con el otro niño?"
+                },
+                {
+                  "text": "¿Habla al otro niño?"
+                },
+                {
+                  "text": "¿Vocaliza / emite sonidos?"
+                },
+                {
+                  "text": "¿Mira al otro niño?"
+                },
+                {
+                  "text": "¿Sonríe al otro niño?"
+                },
+                {
+                  "text": "¿Actúa tímidamente al principio y luego sonríe?"
+                },
+                {
+                  "text": "¿Se entusiasma con el otro niño?"
+                }
+              ],
+              "anyYes": "often",
+              "allNo": "fail"
+            },
+            "often": {
+              "type": "choice",
+              "id": "often",
+              "prompt": "¿Su hijo/a responde a otros niños más de la mitad de las ocasiones?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "¿Su hijo/a le muestra cosas acercándolas o levantándolas para que usted las vea — no para pedir ayuda, sino solamente para compartirlas con usted? (Por ejemplo, le muestra una flor, un peluche o un camión de juguete)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 9,
+          "question": "¿Su hijo/a le muestra cosas acercándolas o levantándolas para que usted las vea, no solo para pedir ayuda sino para compartirlas con usted?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de algo que le traería para mostrárselo o alzarlo para que usted lo vea. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a le trae a usted a veces…",
+              "items": [
+                {
+                  "text": "Una foto o un juguete solo para mostrárselo?"
+                },
+                {
+                  "text": "Un dibujo que ha hecho?"
+                },
+                {
+                  "text": "Una flor que ha recogido?"
+                },
+                {
+                  "text": "Un insecto que ha encontrado entre la hierba?"
+                },
+                {
+                  "text": "Una torre de bloques que ha apilado?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "anyYes": "share",
+              "allNo": "fail"
+            },
+            "share": {
+              "type": "choice",
+              "id": "share",
+              "prompt": "¿Le trae objetos solo para mostrárselos, no para pedir ayuda?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "¿Su hijo/a responde cuando usted le llama por su nombre? (Por ejemplo, se vuelve, habla o balbucea, o deja de hacer lo que estaba haciendo para mirarle)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 10,
+          "question": "¿Su hijo/a responde cuando usted le llama por su nombre?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de cómo responde cuando le llama por su nombre. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "ex"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "note": "Excepto en el caso de que esté haciendo algo muy divertido o interesante que le tuviera muy abstraído, ¿qué hace cuando se le llama por su nombre? (Si el padre no da un ejemplo de \"PASA\", pregunte cada uno individualmente.)",
+                  "next": "ex"
+                }
+              ]
+            },
+            "ex": {
+              "type": "examples",
+              "id": "ex",
+              "prompt": "¿Su hijo/a…",
+              "pass": [
+                "¿Levanta la vista?",
+                "¿Habla o balbucea?",
+                "¿Deja lo que estaba haciendo?"
+              ],
+              "fail": [
+                "No responde",
+                "Parece oír pero ignora al adulto",
+                "Responde solo si el adulto está cara a cara con el/la niño/a",
+                "Responde solo si se le toca"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Cuando usted sonríe a su hijo/a, ¿él o ella también le sonríe?",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 11,
+          "question": "Cuando usted sonríe a su hijo/a, ¿él/ella también le sonríe a usted?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "note": "¿Qué hace que su hijo/a sonría? (Si el padre no da uno de los siguientes ejemplos de PASA, pregunte cada uno individualmente.)",
+                  "next": "ex"
+                }
+              ]
+            },
+            "ex": {
+              "type": "examples",
+              "id": "ex",
+              "prompt": "¿Su hijo/a…",
+              "pass": [
+                "Sonríe cuando usted sonríe",
+                "Sonríe cuando usted entra a la habitación",
+                "Sonríe cuando usted regresa"
+              ],
+              "fail": [
+                "¿Siempre está sonriendo?",
+                "¿Sonríe cuando juega con su juguete preferido?",
+                "¿Sonríe al azar o a nada en particular?"
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "¿Le molestan a su hijo/a los ruidos cotidianos? (Por ejemplo, ¿grita o llora al oír la aspiradora o música fuerte?)",
+      "metadata": {
+        "riskAnswer": "yes",
+        "followUp": {
+          "item": 12,
+          "question": "¿Le molestan a su hijo/a los ruidos cotidianos?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "pass"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a reacciona de manera negativa al sonido de…",
+              "items": [
+                {
+                  "text": "…la lavadora?"
+                },
+                {
+                  "text": "…otros bebés llorando?"
+                },
+                {
+                  "text": "…la aspiradora?"
+                },
+                {
+                  "text": "…el secador de pelo?"
+                },
+                {
+                  "text": "…el tráfico?"
+                },
+                {
+                  "text": "…otros bebés chillando o gritando?"
+                },
+                {
+                  "text": "…música muy alta?"
+                },
+                {
+                  "text": "…el teléfono / el timbre de la puerta?"
+                },
+                {
+                  "text": "…lugares ruidosos como un supermercado o un restaurante?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "minYes": 2,
+              "anyYes": "ex",
+              "allNo": "pass"
+            },
+            "ex": {
+              "type": "examples",
+              "id": "ex",
+              "prompt": "¿Cómo reacciona su hijo/a a esos ruidos? (Si el padre no responde, pregunte cada ejemplo individualmente.)",
+              "pass": [
+                "Se cubre los oídos con calma",
+                "Le dice a usted que le molesta el ruido"
+              ],
+              "fail": [
+                "Grita",
+                "Llora",
+                "Se cubre los oídos y se altera"
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "¿Su hijo/a camina solo?",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 13,
+          "question": "¿Su hijo/a camina?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "alone"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "alone": {
+              "type": "choice",
+              "id": "alone",
+              "prompt": "¿Su hijo/a camina sin necesidad de agarrarse a algo?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "¿Su hijo/a le mira a los ojos cuando usted le habla, juega con él o ella, o lo viste?",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 14,
+          "question": "¿Su hijo/a le mira a los ojos cuando usted le habla, juega con él/ella o lo viste?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de cuando hace contacto visual con usted. (Si el padre no da uno de los ejemplos \"PASA\" siguientes, pregunte cada uno individualmente.)",
+                  "next": "example"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "example": {
+              "type": "choice",
+              "id": "example",
+              "prompt": "¿El padre da un ejemplo de contacto visual?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a le mira a los ojos cuando…",
+              "items": [
+                {
+                  "text": "…necesita algo?"
+                },
+                {
+                  "text": "…juega con usted?"
+                },
+                {
+                  "text": "…come?"
+                },
+                {
+                  "text": "…le cambia el pañal?"
+                },
+                {
+                  "text": "…usted le lee un cuento?"
+                },
+                {
+                  "text": "…usted le habla?"
+                }
+              ],
+              "minYes": 2,
+              "anyYes": "pass",
+              "oneYes": "daily",
+              "allNo": "fail"
+            },
+            "daily": {
+              "type": "choice",
+              "id": "daily",
+              "prompt": "¿Le mira a los ojos todos los días?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "five"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "five": {
+              "type": "choice",
+              "id": "five",
+              "prompt": "Cuando pasan juntos todo el día, ¿su hijo/a le mira a los ojos por lo menos 5 veces?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "¿Su hijo/a intenta imitar lo que usted hace? (Por ejemplo, decir adiós con la mano, aplaudir o repetir un sonido gracioso que usted hace)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 15,
+          "question": "¿Su hijo/a imita sus movimientos?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de algo que trataría de imitar. (Si el padre no responde un ejemplo listado, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a lo imita si usted…",
+              "items": [
+                {
+                  "text": "…saca la lengua?"
+                },
+                {
+                  "text": "…hace un sonido gracioso?"
+                },
+                {
+                  "text": "…dice adiós con la mano?"
+                },
+                {
+                  "text": "…aplaude?"
+                },
+                {
+                  "text": "…acerca su dedo a sus labios para indicar \"shhh\" (silencio)?"
+                },
+                {
+                  "text": "…tira un beso?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "minYes": 2,
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Si usted gira la cabeza para mirar algo, ¿su hijo/a mira alrededor para ver qué es lo que usted está mirando?",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 16,
+          "question": "Si usted se gira a ver algo, ¿su hijo/a trata de mirar hacia lo que usted está mirando?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "note": "¿Qué hace su hijo/a cuando usted se gira a mirar algo? (Si el padre no responde un ejemplo listado, pregunte cada uno individualmente.)",
+                  "next": "ex"
+                }
+              ]
+            },
+            "ex": {
+              "type": "examples",
+              "id": "ex",
+              "prompt": "¿Su hijo/a…",
+              "pass": [
+                "¿Mira al objeto que usted está mirando?",
+                "¿Señala al objeto?",
+                "¿Mira alrededor hasta ver lo que usted está mirando?"
+              ],
+              "fail": [
+                "¿Lo ignora a usted?",
+                "¿Mira su cara?"
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "¿Su hijo/a intenta que usted le mire o le preste atención? (Por ejemplo, busca que usted le felicite o dice 'mira' o 'mírame')",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 17,
+          "question": "¿Su hijo/a intenta que usted le mire / preste atención?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de cómo buscaría él/ella que usted lo mire. (Si el padre no responde con un ejemplo de la lista, pregunte cada uno individualmente.)",
+                  "next": "cl"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "¿Su hijo/a…",
+              "items": [
+                {
+                  "text": "¿Dice \"mira\" o \"mírame\"?"
+                },
+                {
+                  "text": "¿Balbucea o hace ruido para que usted mire lo que él/ella está haciendo?"
+                },
+                {
+                  "text": "¿Lo mira esperando que usted lo felicite o comente?"
+                },
+                {
+                  "text": "¿Le mira para ver si usted le está mirando?"
+                },
+                {
+                  "text": "Otro (describa)",
+                  "describe": true
+                }
+              ],
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "¿Su hijo/a le entiende cuando usted le dice que haga algo? (Por ejemplo, si usted no hace gestos, ¿entiende 'pon el libro en la silla' o 'tráeme la manta'?)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 18,
+          "question": "¿Su hijo/a le entiende cuando usted le pide que haga algo?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "note": "Por favor deme un ejemplo de cómo usted sabe que su hijo/a le entiende.",
+                  "next": "example"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "clue"
+                }
+              ]
+            },
+            "example": {
+              "type": "choice",
+              "id": "example",
+              "prompt": "¿El ejemplo indica que el/la niño/a comprende cuando se le da una orden simple sin recurrir a gestos no verbales?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí, comprende sin gestos no verbales",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No lo indica",
+                  "next": "clue"
+                }
+              ]
+            },
+            "clue": {
+              "type": "choice",
+              "id": "clue",
+              "prompt": "¿Puede cumplir una orden cuando la situación le proporciona una pista? Por ejemplo, cuando usted está vestido/a para salir y le pide que se ponga los zapatos, ¿su hijo/a comprende?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "no-clue"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "dinner"
+                }
+              ]
+            },
+            "dinner": {
+              "type": "choice",
+              "id": "dinner",
+              "prompt": "Si es hora de la cena y la comida está servida y usted le pide a su hijo/a que se siente, ¿vendría a sentarse a la mesa?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "no-clue"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "no-clue": {
+              "type": "checklist",
+              "id": "no-clue",
+              "prompt": "Cuando la situación no le proporciona una pista, por ejemplo… (preguntar hasta obtener un sí o utilizar todos los ejemplos)",
+              "items": [
+                {
+                  "text": "Si usted dice \"Muéstrame tu zapato\" sin señalar, hacer gestos o dar pistas (cuando no va a salir o a vestirle), ¿su hijo/a le muestra su zapato?"
+                },
+                {
+                  "text": "Si usted dice \"Tráeme la manta\" o le pide otro objeto sin señalar, hacer gestos o dar pistas, ¿su hijo/a se lo trae?"
+                },
+                {
+                  "text": "Si usted dice \"Pon el libro sobre la silla\" sin señalar, hacer gestos o dar pistas, ¿su hijo/a pone el libro en la silla?"
+                }
+              ],
+              "stopOnYes": true,
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Si algo nuevo pasa, ¿su hijo/a le mira a la cara para ver cómo reacciona usted al respecto? (Por ejemplo, si oye un ruido extraño o gracioso, o ve un juguete nuevo, ¿le mira a usted?)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 19,
+          "question": "Si algo nuevo pasa, ¿su hijo/a mira su cara para comprobar cómo usted se siente al respecto?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "noise"
+                }
+              ]
+            },
+            "noise": {
+              "type": "choice",
+              "id": "noise",
+              "prompt": "Si el niño/a oye un ruido extraño o que da miedo, ¿él/ella le mira antes de responder?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "stranger"
+                }
+              ]
+            },
+            "stranger": {
+              "type": "choice",
+              "id": "stranger",
+              "prompt": "¿Su hijo/a lo mira a usted cuando se acerca alguien a quien no conoce?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "unknown"
+                }
+              ]
+            },
+            "unknown": {
+              "type": "choice",
+              "id": "unknown",
+              "prompt": "¿Se vuelve hacia usted para mirarle cuando se enfrenta a algo desconocido o un poco atemorizante?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "fail"
+                }
+              ]
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "¿Le gustan a su hijo/a las actividades de movimiento? (Por ejemplo, que lo mezan o que lo hagan saltar sobre sus rodillas)",
+      "metadata": {
+        "riskAnswer": "no",
+        "followUp": {
+          "item": 20,
+          "question": "¿Le gustan a su hijo/a los juegos de movimiento (balanceo, \"el caballito\")?",
+          "start": "q",
+          "nodes": {
+            "q": {
+              "type": "choice",
+              "id": "q",
+              "prompt": "Respuesta del padre/madre",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "swing"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "swing": {
+              "type": "choice",
+              "id": "swing",
+              "prompt": "¿Le gusta que le/la balanceen o se le haga saltar?",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Sí",
+                  "next": "pass"
+                },
+                {
+                  "value": "no",
+                  "label": "No",
+                  "next": "cl"
+                }
+              ]
+            },
+            "cl": {
+              "type": "checklist",
+              "id": "cl",
+              "prompt": "Cuando usted le mece o le hace saltar, ¿cómo reacciona? (Si el padre no responde un ejemplo listado, pregunte cada uno individualmente.) ¿Su hijo/a…",
+              "items": [
+                {
+                  "text": "¿Se ríe o sonríe?"
+                },
+                {
+                  "text": "¿Habla o balbucea?"
+                },
+                {
+                  "text": "¿Extiende sus brazos para pedir más?"
+                },
+                {
+                  "text": "Otro (describa) — marcar Sí solo si la respuesta es claramente positiva",
+                  "describe": true
+                }
+              ],
+              "anyYes": "pass",
+              "allNo": "fail"
+            },
+            "pass": {
+              "type": "outcome",
+              "id": "pass",
+              "outcome": "pass"
+            },
+            "fail": {
+              "type": "outcome",
+              "id": "fail",
+              "outcome": "fail"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": 3,
+    "cortes": {
+      "followUpPositiveMin": 2
+    },
+    "niveles": [
+      {
+        "min": 0,
+        "name": "Bajo riesgo",
+        "rangeLabel": "0 – 2 puntos",
+        "severity": "none",
+        "interpretation": "No se evidencian indicadores significativos de riesgo de Trastorno del Espectro Autista en el cribado actual.",
+        "actions": [
+          "Si el niño/a tiene menos de 24 meses, repetir la prueba a los 24 meses (o tras 3 meses).",
+          "No se requieren otras medidas a menos que la vigilancia del desarrollo indique riesgo."
+        ]
+      },
+      {
+        "min": 3,
+        "name": "Riesgo medio",
+        "rangeLabel": "3 – 7 puntos",
+        "severity": "mild",
+        "interpretation": "Puntaje en zona intermedia. Requiere confirmar las respuestas falladas mediante la Entrevista de Seguimiento (M-CHAT-R/F).",
+        "actions": [
+          "Administrar la Entrevista de Seguimiento (segunda etapa) para obtener información adicional sobre las conductas de riesgo.",
+          "Si el puntaje de seguimiento se mantiene en ≥ 2: remitir inmediatamente a evaluación diagnóstica y atención temprana.",
+          "Si baja a 0 – 1: cribado negativo (vigilar en controles futuros)."
+        ]
+      },
+      {
+        "min": 8,
+        "name": "Alto riesgo",
+        "rangeLabel": "8 – 20 puntos",
+        "severity": "severe",
+        "interpretation": "Alta probabilidad de Trastorno del Espectro Autista u otro trastorno significativo del neurodesarrollo.",
+        "actions": [
+          "Es aceptable prescindir de la Entrevista de Seguimiento.",
+          "Remitir de inmediato a evaluación diagnóstica especializada y elegibilidad para servicios de intervención temprana."
+        ]
+      }
+    ]
+  },
+  "configuracion": {
+    "answerLabels": {
+      "yes": "SÍ",
+      "no": "NO"
+    },
+    "relationships": [
+      "Madre",
+      "Padre",
+      "Abuela / Abuelo",
+      "Tutor/a",
+      "Cuidador/a",
+      "Otro"
+    ],
+    "followUpOutcomeLabels": {
+      "pass": "PASA",
+      "fail": "NO PASA"
+    }
+  }
+}

@@ -1,0 +1,1568 @@
+{
+  "id": "perfil-sensorial-nino-v1",
+  "pruebaId": "perfil-sensorial-nino",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/perfil-sensorial-nino",
+  "shortName": "Perfil Sensorial-2",
+  "sidebarLabel": "Perfil sensorial infantil",
+  "title": "Perfil Sensorial-2 Niño",
+  "subtitle": "Cuestionario para padres y cuidadores · 86 ítems · Modelo de procesamiento sensorial de Winnie Dunn",
+  "description": "Perfil de respuestas sensoriales, conductuales, socioemocionales y atencionales en niños.",
+  "ageLabel": "3 años 0 meses a 14 años 11 meses",
+  "ageRange": {
+    "min": 36,
+    "max": 179,
+    "unit": "months"
+  },
+  "details": [
+    "86 ítems",
+    "4 cuadrantes",
+    "9 secciones"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 36 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": "<",
+        "valor": 36
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 36 meses."
+      }
+    },
+    {
+      "id": "edad-maxima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad máxima permitida: 179 meses",
+      "si": {
+        "campo": "edadMesesTotales",
+        "op": ">",
+        "valor": 179
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica hasta 179 meses."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 5,
+      "etiqueta": "Casi siempre (≥ 90 %)",
+      "descripcion": "Código: 5"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Frecuentemente (75 %)",
+      "descripcion": "Código: 4"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "La mitad de las veces (50 %)",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Ocasionalmente (25 %)",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Casi nunca (≤ 10 %)",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 0,
+      "etiqueta": "No aplicable",
+      "descripcion": "Código: 0"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "BU",
+      "nombre": "Búsqueda (Alto / Activa)",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "quadrant",
+        "id": "BU",
+        "name": "Búsqueda (Alto / Activa)",
+        "max": 95,
+        "interpretation": "El niño puede buscar estímulos intensos y constantes para activar su sistema nervioso.",
+        "levels": [
+          {
+            "min": 0,
+            "max": 6,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 7,
+            "max": 19,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 20,
+            "max": 47,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 48,
+            "max": 60,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 61,
+            "max": 95,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "EV",
+      "nombre": "Evitación (Bajo / Activa)",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "quadrant",
+        "id": "EV",
+        "name": "Evitación (Bajo / Activa)",
+        "max": 100,
+        "interpretation": "Puede saturarse con rapidez y tratar activamente de bloquear o escapar de los estímulos.",
+        "levels": [
+          {
+            "min": 0,
+            "max": 7,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 8,
+            "max": 20,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 21,
+            "max": 46,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 47,
+            "max": 59,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 60,
+            "max": 100,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "SE",
+      "nombre": "Sensibilidad (Bajo / Pasiva)",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "quadrant",
+        "id": "SE",
+        "name": "Sensibilidad (Bajo / Pasiva)",
+        "max": 95,
+        "interpretation": "Puede detectar detalles sensoriales y permanecer expuesto a ellos con irritabilidad, distracción o malestar.",
+        "levels": [
+          {
+            "min": 0,
+            "max": 6,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 7,
+            "max": 17,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 18,
+            "max": 42,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 43,
+            "max": 53,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 54,
+            "max": 95,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "RG",
+      "nombre": "Registro (Alto / Pasiva)",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "quadrant",
+        "id": "RG",
+        "name": "Registro (Alto / Pasiva)",
+        "max": 110,
+        "interpretation": "Puede tardar en registrar estímulos relevantes y requerir claves más intensas para captar su atención.",
+        "levels": [
+          {
+            "min": 0,
+            "max": 6,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 7,
+            "max": 18,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 19,
+            "max": 43,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 44,
+            "max": 55,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 56,
+            "max": 110,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "auditory",
+      "nombre": "A. Procesamiento auditivo",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "auditory",
+        "name": "A. Procesamiento auditivo",
+        "max": 40,
+        "scoredItems": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 2,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 3,
+            "max": 9,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 10,
+            "max": 24,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 25,
+            "max": 31,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 32,
+            "max": 40,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "visual",
+      "nombre": "B. Procesamiento visual",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "visual",
+        "name": "B. Procesamiento visual",
+        "max": 30,
+        "scoredItems": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 4,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 5,
+            "max": 8,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 9,
+            "max": 17,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 18,
+            "max": 21,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 22,
+            "max": 30,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "tactile",
+      "nombre": "C. Procesamiento táctil",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "tactile",
+        "name": "C. Procesamiento táctil",
+        "max": 55,
+        "scoredItems": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 1,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 2,
+            "max": 7,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 8,
+            "max": 21,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 22,
+            "max": 28,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 29,
+            "max": 55,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "movement",
+      "nombre": "D. Procesamiento del movimiento",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "movement",
+        "name": "D. Procesamiento del movimiento",
+        "max": 40,
+        "scoredItems": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 1,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 2,
+            "max": 6,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 7,
+            "max": 18,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 19,
+            "max": 24,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 25,
+            "max": 40,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "body",
+      "nombre": "E. Procesamiento corporal / propioceptivo",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "body",
+        "name": "E. Procesamiento corporal / propioceptivo",
+        "max": 40,
+        "scoredItems": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 0,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 1,
+            "max": 4,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 5,
+            "max": 15,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 16,
+            "max": 21,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 22,
+            "max": 40,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "oral",
+      "nombre": "F. Procesamiento sensorial oral",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "oral",
+        "name": "F. Procesamiento sensorial oral",
+        "max": 50,
+        "scoredItems": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 0,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 1,
+            "max": 7,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 8,
+            "max": 24,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 25,
+            "max": 32,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 33,
+            "max": 50,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "behavior",
+      "nombre": "G. Conducta asociada al procesamiento sensorial",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "behavior",
+        "name": "G. Conducta asociada al procesamiento sensorial",
+        "max": 45,
+        "scoredItems": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 1,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 2,
+            "max": 8,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 9,
+            "max": 22,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 23,
+            "max": 29,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 30,
+            "max": 45,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "socioemotional",
+      "nombre": "H. Respuestas socioemocionales",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "socioemotional",
+        "name": "H. Respuestas socioemocionales",
+        "max": 70,
+        "scoredItems": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 2,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 3,
+            "max": 12,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 13,
+            "max": 31,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 32,
+            "max": 41,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 42,
+            "max": 70,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    },
+    {
+      "codigo": "attention",
+      "nombre": "I. Respuestas de atención",
+      "descripcion": null,
+      "metadata": {
+        "tipo": "section",
+        "id": "attention",
+        "name": "I. Respuestas de atención",
+        "max": 50,
+        "scoredItems": [
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "levels": [
+          {
+            "min": 0,
+            "max": 0,
+            "label": "Mucho menos que otros (≤ −2 DE)"
+          },
+          {
+            "min": 1,
+            "max": 8,
+            "label": "Menos que otros (−2 a −1 DE)"
+          },
+          {
+            "min": 9,
+            "max": 24,
+            "label": "Justo como la mayoría (−1 a +1 DE)"
+          },
+          {
+            "min": 25,
+            "max": 31,
+            "label": "Más que otros (+1 a +2 DE)"
+          },
+          {
+            "min": 32,
+            "max": 50,
+            "label": "Mucho más que otros (≥ +2 DE)"
+          }
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Reacciona intensamente ante sonidos inesperados o fuertes (p. ej., sirenas, secador de pelo, licuadora).",
+      "subescala": "SE",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Se tapa los oídos con las manos para protegerse de los sonidos.",
+      "subescala": "EV",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Tiene dificultad para terminar tareas cuando hay música o televisión encendida.",
+      "subescala": "SE",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Se distrae cuando hay mucho ruido a su alrededor.",
+      "subescala": "SE",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Se vuelve improductivo/a con el ruido de fondo (p. ej., ventilador, refrigerador, conversaciones).",
+      "subescala": "SE",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Desconecta de lo que ocurre o parece ignorar cuando se le habla.",
+      "subescala": "RG",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Parece no escuchar cuando se le llama por su nombre (aunque su audición es normal).",
+      "subescala": "RG",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Disfruta de ruidos extraños o hace ruidos por diversión.",
+      "subescala": "BU",
+      "modulo": "auditory",
+      "metadata": {
+        "section": "auditory",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Prefiere jugar o trabajar en ambientes con poca luz o penumbra.",
+      "subescala": "EV",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "Prefiere ropa o espacios con colores brillantes o estampados llamativos.",
+      "subescala": "BU",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "Disfruta mirando detalles visuales en los objetos (partes que giran, reflejos, líneas).",
+      "subescala": "BU",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Necesita ayuda para encontrar objetos que son evidentes para los demás.",
+      "subescala": "RG",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Le molestan más las luces brillantes que a otros niños de su misma edad.",
+      "subescala": "SE",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Observa a todas las personas que se mueven alrededor de la habitación.",
+      "subescala": "BU",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Le molesta el contraste de luz o evita mirar directamente a los ojos durante la interacción.",
+      "subescala": "OBS",
+      "modulo": "visual",
+      "metadata": {
+        "section": "visual",
+        "quadrant": "OBS"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Muestra angustia durante el aseo personal (p. ej., peinarse, lavarse la cara, cortarse las uñas o el cabello).",
+      "subescala": "SE",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Se irrita al usar zapatos o calcetines (o insiste en quitárselos).",
+      "subescala": "SE",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Muestra una respuesta emocional o agresiva cuando le tocan de forma inesperada.",
+      "subescala": "EV",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Se pone ansioso/a cuando está muy cerca de otras personas (p. ej., en filas o grupos).",
+      "subescala": "EV",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "Se frota o rasca la zona donde le han tocado.",
+      "subescala": "SE",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Toca a las personas o los objetos hasta el punto de resultar molesto para otros.",
+      "subescala": "BU",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Muestra necesidad de tocar juguetes, superficies o texturas (p. ej., quiere sentirlo todo).",
+      "subescala": "BU",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Parece no darse cuenta del dolor o los golpes leves.",
+      "subescala": "RG",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Parece no notar los cambios de temperatura (frío o calor) en el ambiente o el agua.",
+      "subescala": "RG",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "Toca más a las personas y los objetos que otros niños de su edad.",
+      "subescala": "BU",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Parece no darse cuenta cuando tiene la cara o las manos sucias.",
+      "subescala": "RG",
+      "modulo": "tactile",
+      "metadata": {
+        "section": "tactile",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Busca oportunidades para moverse constantemente, hasta interferir con sus rutinas diarias.",
+      "subescala": "BU",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Se balancea en la silla, en el suelo o mientras está de pie.",
+      "subescala": "BU",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 29,
+      "enunciado": "Duda al subir o bajar bordillos o escalones (p. ej., es cauteloso/a o se detiene antes de moverse).",
+      "subescala": "SE",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 30,
+      "enunciado": "Se emociona excesivamente durante actividades que implican movimiento rápido o giros.",
+      "subescala": "BU",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 31,
+      "enunciado": "Asume riesgos físicos al moverse o trepar que comprometen su seguridad.",
+      "subescala": "BU",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 32,
+      "enunciado": "Busca oportunidades para caer sin importar su seguridad (p. ej., se deja caer al suelo deliberadamente).",
+      "subescala": "OBS",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "OBS"
+      }
+    },
+    {
+      "numero": 33,
+      "enunciado": "Pierde el equilibrio inesperadamente al caminar sobre superficies irregulares.",
+      "subescala": "RG",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 34,
+      "enunciado": "Tropieza con objetos o parece torpe al desplazarse en el espacio.",
+      "subescala": "OBS",
+      "modulo": "movement",
+      "metadata": {
+        "section": "movement",
+        "quadrant": "OBS"
+      }
+    },
+    {
+      "numero": 35,
+      "enunciado": "Se mueve de forma rígida o poco fluida.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 36,
+      "enunciado": "Se cansa fácilmente, especialmente cuando está de pie o mantiene una postura corporal.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 37,
+      "enunciado": "Parece tener músculos débiles o flácidos.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 38,
+      "enunciado": "Se apoya en paredes, muebles o personas para sostenerse.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 39,
+      "enunciado": "Se aferra a objetos, paredes o barandillas más que otros niños de su edad.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 40,
+      "enunciado": "Camina haciendo mucho ruido (pisando fuerte) como si no midiera la fuerza.",
+      "subescala": "RG",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 41,
+      "enunciado": "Se envuelve o cubre con mantas pesadas, cojines o ropa ajustada para sentir presión.",
+      "subescala": "BU",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 42,
+      "enunciado": "Empuja, tira o carga objetos pesados más que otros niños de su edad.",
+      "subescala": "BU",
+      "modulo": "body",
+      "metadata": {
+        "section": "body",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 43,
+      "enunciado": "Tiene náuseas o arcadas fácilmente con ciertas texturas de alimentos o utensilios en la boca.",
+      "subescala": "SE",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 44,
+      "enunciado": "Rechaza ciertos sabores u olores de alimentos que forman parte habitual de la dieta infantil.",
+      "subescala": "SE",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 45,
+      "enunciado": "Come únicamente alimentos con determinados sabores (p. ej., solo dulces o muy salados).",
+      "subescala": "SE",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 46,
+      "enunciado": "Se limita a ciertas texturas o temperaturas de alimentos (p. ej., solo triturados o crujientes).",
+      "subescala": "SE",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 47,
+      "enunciado": "Es muy selectivo/a con la comida, especialmente respecto a las texturas.",
+      "subescala": "SE",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 48,
+      "enunciado": "Huele objetos no comestibles antes de usarlos o jugar con ellos.",
+      "subescala": "BU",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 49,
+      "enunciado": "Muestra una clara preferencia por sabores muy intensos (picantes, ácidos o muy condimentados).",
+      "subescala": "BU",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 50,
+      "enunciado": "Antoja o busca constantemente ciertos alimentos, sabores u olores específicos.",
+      "subescala": "BU",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 51,
+      "enunciado": "Se lleva objetos a la boca o los muerde (p. ej., lápices, cuello de la camisa, juguetes).",
+      "subescala": "BU",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 52,
+      "enunciado": "Se muerde la lengua o los labios más que otros niños de su edad.",
+      "subescala": "OBS",
+      "modulo": "oral",
+      "metadata": {
+        "section": "oral",
+        "quadrant": "OBS"
+      }
+    },
+    {
+      "numero": 53,
+      "enunciado": "Parece propenso/a a sufrir accidentes.",
+      "subescala": "RG",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 54,
+      "enunciado": "Se apresura al realizar tareas o actividades de manera impulsiva.",
+      "subescala": "RG",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 55,
+      "enunciado": "Le cuesta trabajo pasar de una actividad a otra o adaptarse a cambios de rutina.",
+      "subescala": "EV",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 56,
+      "enunciado": "Se frustra con facilidad cuando intenta realizar tareas nuevas o exigentes.",
+      "subescala": "EV",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 57,
+      "enunciado": "Es terco/a o poco cooperativo/a cuando las cosas no se hacen a su manera.",
+      "subescala": "EV",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 58,
+      "enunciado": "Hace berrinches o crisis emocionales cuando se siente sobreestimulado/a.",
+      "subescala": "EV",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 59,
+      "enunciado": "Parece impulsivo/a y actúa antes de pensar.",
+      "subescala": "BU",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 60,
+      "enunciado": "Le cuesta mantenerse sentado/a tranquilo/a durante actividades estructuradas.",
+      "subescala": "BU",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "BU"
+      }
+    },
+    {
+      "numero": 61,
+      "enunciado": "Evita actividades grupales o juegos ruidosos y desorganizados.",
+      "subescala": "EV",
+      "modulo": "behavior",
+      "metadata": {
+        "section": "behavior",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 62,
+      "enunciado": "Tiene baja autoestima o expresa sentimientos negativos sobre sí mismo/a.",
+      "subescala": "RG",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 63,
+      "enunciado": "Necesita apoyo o refuerzo positivo constante para afrontar situaciones nuevas.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 64,
+      "enunciado": "Es excesivamente sensible a las críticas o correcciones.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 65,
+      "enunciado": "Tiene miedos definidos y predecibles que interfieren con sus actividades diarias.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 66,
+      "enunciado": "Se expresa con afecto plano o parece poco expresivo/a emocionalmente.",
+      "subescala": "OBS",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "OBS"
+      }
+    },
+    {
+      "numero": 67,
+      "enunciado": "Evita el contacto visual o se retira cuando hay demasiada estimulación social.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 68,
+      "enunciado": "Se molesta o angustia si cambian los planes o el orden habitual de las cosas.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 69,
+      "enunciado": "Tiene dificultad para hacer o mantener amistades con niños de su edad.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 70,
+      "enunciado": "Se estresa o abruma en reuniones familiares, fiestas o lugares concurridos.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 71,
+      "enunciado": "Prefiere jugar solo/a en lugar de participar en juegos con otros niños.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 72,
+      "enunciado": "Le cuesta interpretar el lenguaje corporal o las expresiones faciales de los demás.",
+      "subescala": "RG",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 73,
+      "enunciado": "Se irrita o enfada con facilidad ante pequeños contratiempos sensoriales o ambientales.",
+      "subescala": "SE",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 74,
+      "enunciado": "Reacciona de forma desproporcionada ante frustraciones cotidianas.",
+      "subescala": "SE",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 75,
+      "enunciado": "Le cuesta calmarse por sí mismo/a una vez que se ha alterado o sobreestimulado.",
+      "subescala": "EV",
+      "modulo": "socioemotional",
+      "metadata": {
+        "section": "socioemotional",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 76,
+      "enunciado": "Pierde el contacto visual durante las conversaciones o explicaciones.",
+      "subescala": "RG",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 77,
+      "enunciado": "Le cuesta prestar atención en clase o durante las tareas escolares.",
+      "subescala": "SE",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 78,
+      "enunciado": "Se distrae de las tareas cuando hay estímulos visuales o auditivos alrededor.",
+      "subescala": "SE",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 79,
+      "enunciado": "Mira alrededor de la habitación en lugar de mirar a la persona que le habla.",
+      "subescala": "EV",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 80,
+      "enunciado": "Salta de una actividad a otra sin terminar ninguna.",
+      "subescala": "EV",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "EV"
+      }
+    },
+    {
+      "numero": 81,
+      "enunciado": "Tiene dificultad para encontrar objetos en un espacio desordenado (p. ej., mochila o cajón).",
+      "subescala": "RG",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 82,
+      "enunciado": "Parece distraído/a o «en su propio mundo» en entornos muy activos.",
+      "subescala": "RG",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 83,
+      "enunciado": "Se cansa o pierde el interés rápidamente durante actividades sedentarias.",
+      "subescala": "RG",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 84,
+      "enunciado": "Necesita que le repitan las instrucciones varias veces para iniciar una tarea.",
+      "subescala": "RG",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "RG"
+      }
+    },
+    {
+      "numero": 85,
+      "enunciado": "Le cuesta mantener la concentración cuando hay cambios en el entorno.",
+      "subescala": "SE",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "SE"
+      }
+    },
+    {
+      "numero": 86,
+      "enunciado": "Deja tareas sin terminar cuando el entorno resulta sensorialmente demandante.",
+      "subescala": "OBS",
+      "modulo": "attention",
+      "metadata": {
+        "section": "attention",
+        "quadrant": "OBS"
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {},
+    "niveles": []
+  },
+  "configuracion": {
+    "sectionNames": [
+      "Procesamiento auditivo",
+      "Procesamiento visual",
+      "Procesamiento táctil",
+      "Procesamiento del movimiento",
+      "Procesamiento coroporal / propioceptivo",
+      "Procesamientro sensorial oral",
+      "Conducta asociada al procesamiento sensorial",
+      "Respuestas socioemocionales asociadas al procesamiento sensorial",
+      "Respuestas de atención asociadas al procesamiento sensorial"
+    ]
+  }
+}
