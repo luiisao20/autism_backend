@@ -10,6 +10,8 @@ import java.util.UUID;
 public record PatientResponse(
         UUID id,
         UUID userUuid,
+        String firstName,
+        String lastName,
         String fullName,
         LocalDate birthDate,
         int ageYears,
@@ -30,6 +32,8 @@ public record PatientResponse(
         return new PatientResponse(
                 entity.getId(),
                 entity.getUser().getUuid(),
+                entity.getFirstName(),
+                entity.getLastName(),
                 entity.getFullName(),
                 entity.getBirthDate(),
                 years,

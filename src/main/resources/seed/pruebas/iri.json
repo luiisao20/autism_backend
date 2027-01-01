@@ -1,0 +1,421 @@
+{
+  "id": "iri-v1",
+  "pruebaId": "iri",
+  "version": 1,
+  "activa": true,
+  "path": "/pruebas/iri",
+  "shortName": "IRI",
+  "sidebarLabel": "Índice de Reactividad Interpersonal",
+  "title": "Índice de Reactividad Interpersonal (IRI) — Mark H. Davis",
+  "subtitle": "Test de Empatía Multidimensional (28 ítems) · Toma de Perspectiva, Fantasía, Preocupación Empática y Malestar Personal",
+  "description": "Evalúa cuatro dimensiones independientes de la empatía cognitiva y afectiva en adultos (7 ítems por dimensión, 0–28 pts).",
+  "ageLabel": "Adultos desde los 19 años",
+  "ageRange": {
+    "min": 19,
+    "max": null,
+    "unit": "years"
+  },
+  "details": [
+    "28 ítems",
+    "4 dimensiones",
+    "0–28 por subescala"
+  ],
+  "actualizadoPor": "seed",
+  "condiciones": [
+    {
+      "id": "edad-minima",
+      "tipo": "elegibilidad",
+      "descripcion": "Edad mínima permitida: 19 años",
+      "si": {
+        "campo": "edadAnios",
+        "op": "<",
+        "valor": 19
+      },
+      "entonces": {
+        "permitir": false,
+        "mensaje": "Esta prueba aplica a partir de 19 años."
+      }
+    }
+  ],
+  "escalaGlobal": [
+    {
+      "valor": 0,
+      "etiqueta": "No me describe bien",
+      "descripcion": "Código: 0"
+    },
+    {
+      "valor": 1,
+      "etiqueta": "Me describe un poco",
+      "descripcion": "Código: 1"
+    },
+    {
+      "valor": 2,
+      "etiqueta": "Me describe bastante bien",
+      "descripcion": "Código: 2"
+    },
+    {
+      "valor": 3,
+      "etiqueta": "Me describe bien",
+      "descripcion": "Código: 3"
+    },
+    {
+      "valor": 4,
+      "etiqueta": "Me describe muy bien",
+      "descripcion": "Código: 4"
+    }
+  ],
+  "subescalas": [
+    {
+      "codigo": "TP",
+      "nombre": "Toma de Perspectiva",
+      "descripcion": "Tendencia espontánea a adoptar el punto de vista psicológico de otras personas en la vida cotidiana (Teoría de la Mente).",
+      "metadata": {
+        "order": 1,
+        "component": "Empatía Cognitiva",
+        "maleMean": "16.8 (4.8)",
+        "femaleMean": "18.0 (4.8)",
+        "lowMax": 12,
+        "highMin": 23
+      }
+    },
+    {
+      "codigo": "FS",
+      "nombre": "Fantasía",
+      "descripcion": "Capacidad de transponerse imaginativamente a los sentimientos y acciones de personajes ficticios en libros, películas u obras.",
+      "metadata": {
+        "order": 2,
+        "component": "Empatía Cognitiva / Imaginativa",
+        "maleMean": "15.7 (5.6)",
+        "femaleMean": "18.8 (5.2)",
+        "lowMax": 11,
+        "highMin": 23
+      }
+    },
+    {
+      "codigo": "PE",
+      "nombre": "Preocupación Empática",
+      "descripcion": "Sentimientos de compasión, calidez, ternura y preocupación genuina hacia personas que atraviesan dificultades.",
+      "metadata": {
+        "order": 3,
+        "component": "Empatía Afectiva orientada al otro",
+        "maleMean": "19.0 (4.2)",
+        "femaleMean": "21.7 (3.8)",
+        "lowMax": 15,
+        "highMin": 25
+      }
+    },
+    {
+      "codigo": "MP",
+      "nombre": "Malestar Personal",
+      "descripcion": "Sentimientos de ansiedad, incomodidad, bloqueo o angustia propia al presenciar emergencias o el sufrimiento interpersonal.",
+      "metadata": {
+        "order": 4,
+        "component": "Empatía Afectiva orientada al yo",
+        "maleMean": "9.5 (4.5)",
+        "femaleMean": "12.3 (5.0)",
+        "lowMax": 6,
+        "highMin": 16
+      }
+    }
+  ],
+  "items": [
+    {
+      "numero": 1,
+      "enunciado": "Sueño y fantaseo, bastante a menudo, acerca de las cosas que me podrían suceder.",
+      "subescala": "FS",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "A menudo tengo sentimientos tiernos y de preocupación hacia la gente menos afortunada que yo.",
+      "subescala": "PE",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "A veces me resulta difícil ver las cosas desde el punto de vista de otra persona.",
+      "subescala": "TP",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "A veces no siento mucha lástima por otras personas cuando tienen problemas.",
+      "subescala": "PE",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Realmente me involucro con los sentimientos de los personajes de una novela.",
+      "subescala": "FS",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "En situaciones de emergencia me siento aprensivo/a e incómodo/a.",
+      "subescala": "MP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "Normalmente soy objetivo/a cuando veo una película u obra de teatro y no me involucro completamente en ella.",
+      "subescala": "FS",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Intento tener en cuenta cada una de las partes (opiniones) en un conflicto antes de tomar una decisión.",
+      "subescala": "TP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Cuando veo que se aprovechan de alguien, siento necesidad de protegerlo/a.",
+      "subescala": "PE",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "A veces me siento indefenso/a cuando estoy en medio de una situación muy emotiva.",
+      "subescala": "MP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "A veces intento comprender mejor a mis amigos imaginando cómo ven las cosas desde su perspectiva.",
+      "subescala": "TP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "Resulta raro para mí involucrarme completamente en un buen libro o película.",
+      "subescala": "FS",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "Cuando veo a alguien hacerse daño, tiendo a permanecer tranquilo/a.",
+      "subescala": "MP",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Las desgracias de otros no suelen perturbarme mucho.",
+      "subescala": "PE",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Si estoy seguro/a de que tengo la razón en algo, no pierdo mucho tiempo escuchando los argumentos de los demás.",
+      "subescala": "TP",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Después de ver una obra de teatro o una película, me he sentido como si fuera uno de los personajes.",
+      "subescala": "FS",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Estar en una situación emocional tensa me asusta.",
+      "subescala": "MP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "Cuando veo a alguien que está siendo tratado injustamente, a veces no siento mucha compasión por él/ella.",
+      "subescala": "PE",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Normalmente soy bastante eficaz al ocuparme de emergencias.",
+      "subescala": "MP",
+      "invertido": true,
+      "metadata": {
+        "direction": "reverse"
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "A menudo me conmueven las cosas que veo que pasan.",
+      "subescala": "PE",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "Pienso que hay dos lados para cada cuestión e intento mirar ambos.",
+      "subescala": "TP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Me describiría a mí mismo/a como una persona bastante sensible.",
+      "subescala": "PE",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "Cuando veo una buena película, puedo muy fácilmente ponerme en el lugar del protagonista.",
+      "subescala": "FS",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 24,
+      "enunciado": "Tiendo a perder el control durante las emergencias.",
+      "subescala": "MP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 25,
+      "enunciado": "Cuando estoy molesto/a con alguien, generalmente intento «ponerme en su lugar» por un momento.",
+      "subescala": "TP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 26,
+      "enunciado": "Cuando estoy leyendo una historia interesante o una novela, imagino cómo me sentiría si los acontecimientos de la historia me estuvieran sucediendo a mí.",
+      "subescala": "FS",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 27,
+      "enunciado": "Cuando veo a alguien que necesita urgentemente ayuda en una emergencia, me derrumbo.",
+      "subescala": "MP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    },
+    {
+      "numero": 28,
+      "enunciado": "Antes de criticar a alguien, intento imaginar cómo me sentiría yo si estuviera en su lugar.",
+      "subescala": "TP",
+      "invertido": false,
+      "metadata": {
+        "direction": "direct"
+      }
+    }
+  ],
+  "interpretacion": {
+    "puntoCorte": null,
+    "cortes": {
+      "minAge": 19
+    },
+    "niveles": [
+      {
+        "dimension": "TP",
+        "nombre": "Toma de Perspectiva",
+        "bajoHasta": 12,
+        "altoDesde": 23,
+        "mediaMasculino": "16.8 (4.8)",
+        "mediaFemenino": "18.0 (4.8)"
+      },
+      {
+        "dimension": "FS",
+        "nombre": "Fantasía",
+        "bajoHasta": 11,
+        "altoDesde": 23,
+        "mediaMasculino": "15.7 (5.6)",
+        "mediaFemenino": "18.8 (5.2)"
+      },
+      {
+        "dimension": "PE",
+        "nombre": "Preocupación Empática",
+        "bajoHasta": 15,
+        "altoDesde": 25,
+        "mediaMasculino": "19.0 (4.2)",
+        "mediaFemenino": "21.7 (3.8)"
+      },
+      {
+        "dimension": "MP",
+        "nombre": "Malestar Personal",
+        "bajoHasta": 6,
+        "altoDesde": 16,
+        "mediaMasculino": "9.5 (4.5)",
+        "mediaFemenino": "12.3 (5.0)"
+      }
+    ]
+  },
+  "configuracion": {
+    "sexOptions": [
+      "Femenino",
+      "Masculino"
+    ]
+  }
+}

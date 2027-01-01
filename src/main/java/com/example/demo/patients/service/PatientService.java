@@ -40,9 +40,14 @@ public class PatientService {
         UserEntity owner = userRepository.findById(userUuid)
                 .orElseThrow(() -> ApiException.notFound("Usuario no encontrado"));
 
+        String firstName = normalizeName(request.firstName());
+        String lastName = normalizeName(request.lastName());
+
         PatientEntity entity = PatientEntity.builder()
                 .user(owner)
-                .fullName(request.fullName().trim())
+                .firstName(firstName)
+                .lastName(lastName)
+                .fullName(firstName + " " + lastName)
                 .birthDate(request.birthDate())
                 .sex(trimOrNull(request.sex()))
                 .education(trimOrNull(request.education()))
@@ -57,7 +62,11 @@ public class PatientService {
     @Transactional
     public PatientResponse update(UUID id, PatientRequest request, UUID userUuid) {
         PatientEntity entity = findActiveOwned(id, userUuid);
-        entity.setFullName(request.fullName().trim());
+        String firstName = normalizeName(request.firstName());
+        String lastName = normalizeName(request.lastName());
+        entity.setFirstName(firstName);
+        entity.setLastName(lastName);
+        entity.setFullName(firstName + " " + lastName);
         entity.setBirthDate(request.birthDate());
         entity.setSex(trimOrNull(request.sex()));
         entity.setEducation(trimOrNull(request.education()));
@@ -77,6 +86,10 @@ public class PatientService {
     private PatientEntity findActiveOwned(UUID id, UUID userUuid) {
         return patientRepository.findByIdAndUserUuidAndDeletedAtIsNull(id, userUuid)
                 .orElseThrow(() -> ApiException.notFound("Paciente no encontrado: " + id));
+    }
+
+    private String normalizeName(String value) {
+        return value.trim().replaceAll("\\s+", " ");
     }
 
     private String trimOrNull(String value) {

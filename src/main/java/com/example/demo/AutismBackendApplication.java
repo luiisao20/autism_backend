@@ -8,7 +8,8 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @SpringBootApplication
 @EnableJpaRepositories(basePackages = {
         "com.example.demo.users.repository",
-        "com.example.demo.patients.repository"
+        "com.example.demo.patients.repository",
+        "com.example.demo.evaluations.repository"
 })
 @EnableMongoRepositories(basePackages = "com.example.demo.pruebas.repository")
 public class AutismBackendApplication {

@@ -37,6 +37,12 @@ public class PatientEntity {
     @JoinColumn(name = "user_uuid", nullable = false)
     private UserEntity user;
 
+    @Column(name = "first_name", nullable = false, length = 120)
+    private String firstName;
+
+    @Column(name = "last_name", nullable = false, length = 120)
+    private String lastName;
+
     @Column(name = "full_name", nullable = false, length = 200)
     private String fullName;
 

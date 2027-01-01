@@ -97,6 +97,11 @@
       "codigo": "CRR",
       "nombre": "Conductas Restringidas, Repetitivas y Estereotipadas",
       "descripcion": null
+    },
+    {
+      "codigo": "FIL",
+      "nombre": "Ítem filtro de lenguaje",
+      "descripcion": "Determina si se aplican los ítems 2 al 7 (no suma al puntaje total)."
     }
   ],
   "items": [

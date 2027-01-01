@@ -683,6 +683,14 @@
           }
         ]
       }
+    },
+    {
+      "codigo": "OBS",
+      "nombre": "Observación clínica",
+      "descripcion": "Ítems de observación no asignados a un cuadrante sensorial específico.",
+      "metadata": {
+        "tipo": "observation"
+      }
     }
   ],
   "items": [

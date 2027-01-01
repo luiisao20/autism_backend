@@ -2,9 +2,9 @@ package com.example.demo.users.service;
 
 import com.example.demo.common.ApiException;
 import com.example.demo.security.JwtService;
+import com.example.demo.users.dto.AuthUserResponse;
 import com.example.demo.users.dto.CreateUserRequest;
 import com.example.demo.users.dto.LoginRequest;
-import com.example.demo.users.dto.LoginResponse;
 import com.example.demo.users.dto.UpdateUserRequest;
 import com.example.demo.users.dto.UserResponse;
 import com.example.demo.users.entity.UserEntity;
@@ -29,7 +29,9 @@ public class UserService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
-    public LoginResponse login(LoginRequest request) {
+    public record AuthSessionResult(String token, AuthUserResponse user) {}
+
+    public AuthSessionResult login(LoginRequest request) {
         String normalizedEmail = request.email().trim().toLowerCase();
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(normalizedEmail, request.password())
@@ -42,8 +44,13 @@ public class UserService {
             throw ApiException.forbidden("Usuario deshabilitado");
         }
 
-        String token = jwtService.generateToken(user.getUuid(), user.getEmail(), user.getRole().name());
-        return new LoginResponse(token, UserResponse.from(user));
+        String token = jwtService.generateToken(user.getUuid(), user.getRole().name());
+        return new AuthSessionResult(token, AuthUserResponse.from(user));
+    }
+
+    @Transactional(readOnly = true)
+    public AuthUserResponse getPublicProfile(UUID uuid) {
+        return AuthUserResponse.from(findEntity(uuid));
     }
 
     @Transactional

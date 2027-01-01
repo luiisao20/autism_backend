@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.gitattributes
+.vscode
+.idea
+.env
+.env.*
+target/
+bin/
+graphify-out/
+*.md
+*.log

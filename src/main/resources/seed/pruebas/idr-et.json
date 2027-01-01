@@ -60,24 +60,29 @@
   ],
   "subescalas": [
     {
+      "codigo": "ES",
       "nombre": "Espectro de Empatía",
-      "descripcion": null
+      "descripcion": "Grado y amplitud de situaciones y relatos con los que la persona empatiza (incluso ante dilemas morales complejos o vivencias ajenas a las propias). No mide intensidad, sino amplitud."
     },
     {
+      "codigo": "EX",
       "nombre": "Excitación de Empatía",
-      "descripcion": null
+      "descripcion": "Intensidad, fuerza o magnitud de las respuestas emocionales empáticas cuando se activa la sintonía con el estado ajeno."
     },
     {
+      "codigo": "EE",
       "nombre": "Empatía Emocional",
-      "descripcion": null
+      "descripcion": "Capacidad de sentir directamente las emociones de otras personas, reflejándolas y experimentando un eco emocional o resonancia vicaria."
     },
     {
+      "codigo": "EC",
       "nombre": "Empatía Cognitiva",
-      "descripcion": null
+      "descripcion": "«Pensar sobre el sentimiento»: comprensión intelectual de lo que vive el otro y capacidad para predecir cómo reaccionará, sin sentir necesariamente sus emociones."
     },
     {
+      "codigo": "AE",
       "nombre": "Acciones Empáticas",
-      "descripcion": null
+      "descripcion": "Empatía conductual: actos concretos de servicio, favores o apoyo tangible que van más allá de escuchar para aliviar activamente el estrés del otro."
     }
   ],
   "items": [

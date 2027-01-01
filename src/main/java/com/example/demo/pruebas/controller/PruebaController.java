@@ -23,43 +23,41 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PruebaController {
 
-    private final PruebaService pruebaService;
+  private final PruebaService pruebaService;
 
-    @GetMapping
-    public List<PruebaSummaryResponse> listarActivas() {
-        return pruebaService.listarActivas();
-    }
+  @GetMapping
+  public List<PruebaSummaryResponse> listarActivas() {
+    return pruebaService.listarActivas();
+  }
 
-    @GetMapping("/{pruebaId}")
-    public PruebaDocument obtenerActiva(@PathVariable String pruebaId) {
-        return pruebaService.obtenerActiva(pruebaId);
-    }
+  @GetMapping("/{pruebaId}")
+  public PruebaDocument obtenerActiva(@PathVariable String pruebaId) {
+    return pruebaService.obtenerActiva(pruebaId);
+  }
 
-    @GetMapping("/{pruebaId}/versiones")
-    public List<PruebaSummaryResponse> listarVersiones(@PathVariable String pruebaId) {
-        return pruebaService.listarVersiones(pruebaId);
-    }
+  @GetMapping("/{pruebaId}/versiones")
+  public List<PruebaSummaryResponse> listarVersiones(@PathVariable String pruebaId) {
+    return pruebaService.listarVersiones(pruebaId);
+  }
 
-    @GetMapping("/{pruebaId}/versiones/{version}")
-    public PruebaDocument obtenerVersion(@PathVariable String pruebaId, @PathVariable int version) {
-        return pruebaService.obtenerVersion(pruebaId, version);
-    }
+  @GetMapping("/{pruebaId}/versiones/{version}")
+  public PruebaDocument obtenerVersion(@PathVariable String pruebaId, @PathVariable int version) {
+    return pruebaService.obtenerVersion(pruebaId, version);
+  }
 
-    @PutMapping("/{pruebaId}")
-    public PruebaDocument crearNuevaVersion(
-            @PathVariable String pruebaId,
-            @Valid @RequestBody PruebaUpsertRequest request,
-            @AuthenticationPrincipal AuthenticatedUser currentUser
-    ) {
-        return pruebaService.crearNuevaVersion(pruebaId, request, currentUser.getUuid().toString());
-    }
+  @PutMapping("/{pruebaId}")
+  public PruebaDocument crearNuevaVersion(
+      @PathVariable String pruebaId,
+      @Valid @RequestBody PruebaUpsertRequest request,
+      @AuthenticationPrincipal AuthenticatedUser currentUser) {
+    return pruebaService.crearNuevaVersion(pruebaId, request, currentUser.getUuid().toString());
+  }
 
-    @PostMapping("/{pruebaId}/versiones/{version}/activar")
-    public PruebaDocument activarVersion(
-            @PathVariable String pruebaId,
-            @PathVariable int version,
-            @AuthenticationPrincipal AuthenticatedUser currentUser
-    ) {
-        return pruebaService.activarVersion(pruebaId, version, currentUser.getUuid().toString());
-    }
+  @PostMapping("/{pruebaId}/versiones/{version}/activar")
+  public PruebaDocument activarVersion(
+      @PathVariable String pruebaId,
+      @PathVariable int version,
+      @AuthenticationPrincipal AuthenticatedUser currentUser) {
+    return pruebaService.activarVersion(pruebaId, version, currentUser.getUuid().toString());
+  }
 }

@@ -63,17 +63,17 @@
     {
       "codigo": "EC",
       "nombre": "Empatía Cognitiva",
-      "descripcion": null
+      "descripcion": "Capacidad intelectual para inferir pensamientos, intenciones y perspectivas ajenas («Teoría de la Mente»)."
     },
     {
       "codigo": "EA",
       "nombre": "Empatía Afectiva",
-      "descripcion": null
+      "descripcion": "Resonancia emocional vicaria: capacidad de sentir compasión, alegría o tristeza ante las emociones del otro."
     },
     {
       "codigo": "ES",
       "nombre": "Empatía Somática",
-      "descripcion": null
+      "descripcion": "Respuesta física automática e inconsciente (neuronas espejo / interocepción) ante el dolor o estado corporal ajeno."
     }
   ],
   "items": [
