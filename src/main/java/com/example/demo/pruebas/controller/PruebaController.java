@@ -1,5 +1,6 @@
 package com.example.demo.pruebas.controller;
 
+import com.example.demo.common.PageResponse;
 import com.example.demo.pruebas.document.PruebaDocument;
 import com.example.demo.pruebas.dto.PruebaSummaryResponse;
 import com.example.demo.pruebas.dto.PruebaUpsertRequest;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -26,8 +28,10 @@ public class PruebaController {
   private final PruebaService pruebaService;
 
   @GetMapping
-  public List<PruebaSummaryResponse> listarActivas() {
-    return pruebaService.listarActivas();
+  public PageResponse<PruebaSummaryResponse> listarActivas(
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "100") int size) {
+    return pruebaService.listarActivas(page, size);
   }
 
   @GetMapping("/{pruebaId}")

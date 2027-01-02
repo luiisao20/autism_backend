@@ -1,6 +1,7 @@
 package com.example.demo.users.service;
 
 import com.example.demo.common.ApiException;
+import com.example.demo.common.PageResponse;
 import com.example.demo.security.JwtService;
 import com.example.demo.users.dto.AuthUserResponse;
 import com.example.demo.users.dto.CreateUserRequest;
@@ -11,13 +12,14 @@ import com.example.demo.users.entity.UserEntity;
 import com.example.demo.users.entity.UserStatus;
 import com.example.demo.users.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -73,10 +75,13 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public List<UserResponse> listUsers() {
-        return userRepository.findAll().stream()
-                .map(UserResponse::from)
-                .toList();
+    public PageResponse<UserResponse> listUsers(int page, int size) {
+        Sort sort = Sort.by(
+                Sort.Order.asc("lastName").ignoreCase(),
+                Sort.Order.asc("name").ignoreCase()
+        );
+        Pageable pageable = PageResponse.toPageable(page, size, sort);
+        return PageResponse.from(userRepository.findAll(pageable), UserResponse::from);
     }
 
     @Transactional(readOnly = true)

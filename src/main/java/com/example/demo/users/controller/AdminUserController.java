@@ -1,5 +1,6 @@
 package com.example.demo.users.controller;
 
+import com.example.demo.common.PageResponse;
 import com.example.demo.users.dto.CreateUserRequest;
 import com.example.demo.users.dto.UpdateUserRequest;
 import com.example.demo.users.dto.UpdateUserStatusRequest;
@@ -15,10 +16,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -35,8 +36,11 @@ public class AdminUserController {
     }
 
     @GetMapping
-    public List<UserResponse> list() {
-        return userService.listUsers();
+    public PageResponse<UserResponse> list(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return userService.listUsers(page, size);
     }
 
     @GetMapping("/{uuid}")

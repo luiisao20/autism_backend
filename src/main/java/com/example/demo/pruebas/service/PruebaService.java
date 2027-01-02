@@ -1,11 +1,14 @@
 package com.example.demo.pruebas.service;
 
 import com.example.demo.common.ApiException;
+import com.example.demo.common.PageResponse;
 import com.example.demo.pruebas.document.PruebaDocument;
 import com.example.demo.pruebas.dto.PruebaSummaryResponse;
 import com.example.demo.pruebas.dto.PruebaUpsertRequest;
 import com.example.demo.pruebas.repository.PruebaRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -20,10 +23,9 @@ public class PruebaService {
 
     private final PruebaRepository pruebaRepository;
 
-    public List<PruebaSummaryResponse> listarActivas() {
-        return pruebaRepository.findAllByActivaTrueOrderByPruebaIdAsc().stream()
-                .map(PruebaSummaryResponse::from)
-                .toList();
+    public PageResponse<PruebaSummaryResponse> listarActivas(int page, int size) {
+        Pageable pageable = PageResponse.toPageable(page, size, Sort.by(Sort.Direction.ASC, "pruebaId"));
+        return PageResponse.from(pruebaRepository.findAllByActivaTrue(pageable), PruebaSummaryResponse::from);
     }
 
     public PruebaDocument obtenerActiva(String pruebaId) {

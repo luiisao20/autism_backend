@@ -1,17 +1,24 @@
 package com.example.demo.patients.service;
 
 import com.example.demo.common.ApiException;
+import com.example.demo.common.PageResponse;
 import com.example.demo.patients.dto.PatientRequest;
 import com.example.demo.patients.dto.PatientResponse;
 import com.example.demo.patients.entity.PatientEntity;
 import com.example.demo.patients.repository.PatientRepository;
 import com.example.demo.users.entity.UserEntity;
 import com.example.demo.users.repository.UserRepository;
+import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,11 +30,31 @@ public class PatientService {
     private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
-    public List<PatientResponse> listByUser(UUID userUuid) {
-        return patientRepository.findAllByUserUuidAndDeletedAtIsNullOrderByCreatedAtDesc(userUuid)
-                .stream()
-                .map(PatientResponse::from)
-                .toList();
+    public PageResponse<PatientResponse> listByUser(UUID userUuid, String query, int page, int size) {
+        Sort sort = Sort.by(
+                Sort.Order.asc("lastName").ignoreCase(),
+                Sort.Order.asc("firstName").ignoreCase()
+        );
+        Pageable pageable = PageResponse.toPageable(page, size, sort);
+
+        Specification<PatientEntity> spec = (root, cq, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("user").get("uuid"), userUuid));
+            predicates.add(cb.isNull(root.get("deletedAt")));
+
+            if (query != null && !query.isBlank()) {
+                String pattern = "%" + query.trim().toLowerCase() + "%";
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.get("firstName")), pattern),
+                        cb.like(cb.lower(root.get("lastName")), pattern),
+                        cb.like(cb.lower(root.get("fullName")), pattern)
+                ));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        Page<PatientEntity> result = patientRepository.findAll(spec, pageable);
+        return PageResponse.from(result, PatientResponse::from);
     }
 
     @Transactional(readOnly = true)
@@ -70,7 +97,8 @@ public class PatientService {
         entity.setBirthDate(request.birthDate());
         entity.setSex(trimOrNull(request.sex()));
         entity.setEducation(trimOrNull(request.education()));
-        entity.setInformantName(trimOrNull(request.informantName()));
+        entity.setInformantName(trimOrNull(request.informantName()))
+        ;
         entity.setInformantRelationship(trimOrNull(request.informantRelationship()));
         entity.setInstitution(trimOrNull(request.institution()));
         return PatientResponse.from(patientRepository.save(entity));
